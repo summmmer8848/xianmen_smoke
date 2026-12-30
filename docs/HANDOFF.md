@@ -3,9 +3,10 @@
 ## 2026-12-31 · Git 仓库初始化
 
 - 已通过 ModMind 版本管理工具确认本地 Git 仓库已初始化，当前分支为 `main`。
-- 当前未配置远程仓库，`remotes` 查询为空，`origin` URL 不存在。
-- 本地源仓库位置为 `D:\\ModMind Projects\\xianmen_smoke`，可用 `file:///D:/ModMind%20Projects/xianmen_smoke` 表示。
-- 未创建提交，未添加或推送远程仓库。后续如需远程 URL，需要用户提供或指定托管地址后再配置。
+- 已配置 GitHub 远程 `origin`：`https://github.com/summmmer8848/xianmen_smoke.git`。
+- 首个提交 `453d20e21b2a40277487ad9d96d1a253c0e5f22a` 已推送，远程 `main` 回读一致，工作区干净。
+- 因 GitHub 单文件限制，将 `pack/reference/xunxian-0.3.0.zip` 从版本索引排除并加入 `.gitignore`，本机文件保留未删除。
+- 本轮未构建、未启动客户端或服务端。
 
 ## 2026-12-31 · 虚空画符复验
 
