@@ -1,0 +1,130 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": true
+  },
+  "materials": {
+    "wash": {
+      "blend": "alpha",
+      "fragment_shader": "lumenfx:core/effect",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "textures": {
+        "Sampler0": "xianmen:textures/glaive/source/source_trail_alpha.png"
+      }
+    },
+    "core": {
+      "blend": "additive",
+      "fragment_shader": "lumenfx:core/effect",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "textures": {
+        "Sampler0": "xianmen:textures/glaive/source/source_glow11.png"
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "case_slash_stamp",
+      "renderer": "sprite",
+      "material": "wash",
+      "local_space": false,
+      "duration": 1.2,
+      "loop": false,
+      "max_particles": 20,
+      "rate": 0,
+      "lifetime": 0.17,
+      "width": 0.18,
+      "height": 0.08,
+      "color": [
+        0.14,
+        0.17,
+        0.2,
+        {
+          "keys": [
+            {
+              "time": 0,
+              "value": 0.42
+            },
+            {
+              "time": 0.3,
+              "value": 0.26
+            },
+            {
+              "time": 1,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "drag": 3,
+      "shape": {
+        "type": "point"
+      },
+      "rotation": {
+        "min": 0,
+        "max": 6.28
+      },
+      "distance_spacing": 0.12,
+      "movement_threshold": 0.05,
+      "size_over_life": {
+        "keys": [
+          {
+            "time": 0,
+            "value": 0.25
+          },
+          {
+            "time": 0.2,
+            "value": 1
+          },
+          {
+            "time": 1,
+            "value": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_blade_glint",
+      "renderer": "sprite",
+      "material": "core",
+      "local_space": false,
+      "duration": 1.2,
+      "loop": false,
+      "max_particles": 18,
+      "rate": 0,
+      "lifetime": 0.18,
+      "width": 0.09,
+      "height": 0.09,
+      "color": [
+        0.9,
+        0.96,
+        1,
+        {
+          "keys": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.12,
+              "value": 0.9
+            },
+            {
+              "time": 1,
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "drag": 3,
+      "shape": {
+        "type": "point"
+      },
+      "distance_spacing": 0.16,
+      "movement_threshold": 0.05
+    }
+  ]
+}

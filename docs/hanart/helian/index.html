@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉艺 64× · 树叶与光影实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#202d28;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1350px;margin:auto;padding:26px 3%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}h1{font:600 clamp(22px,3vw,33px) "SimSun",serif;margin:0}small{font-size:13px;letter-spacing:2px;color:#856448}nav{margin:18px 0 12px}button{font:inherit;color:inherit;cursor:pointer;padding:5px 12px;border-radius:5px;border:1px solid #bfc6ba;background:#faf9f5}button[aria-pressed=true]{background:#1c5047;color:#fff;border-color:#1c5047}figure{position:relative;margin:0;aspect-ratio:16/9;background:#283634;overflow:hidden;--cut:50%;touch-action:pan-y;cursor:ew-resize}img{width:100%;height:100%;position:absolute;left:0;top:0;user-select:none;pointer-events:none}#new{clip-path:inset(0 0 0 var(--cut))}i{background:white;position:absolute;left:var(--cut);width:2px;top:0;bottom:0;box-shadow:0 0 5px #0007}i:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);padding:3px 7px;border-radius:22px;background:#fff;color:#283634;font:22px sans-serif}b{position:absolute;top:10px;padding:4px 10px;background:#0e201ede;color:white;border-radius:3px;font-weight:400;font-size:clamp(11px,1.3vw,15px)}#left{left:10px}#right{right:10px}.row{margin-top:12px;justify-content:space-between}input{flex:1;accent-color:#1c5047}p{margin:12px 0 0;color:#52605a}footer{margin-top:14px;padding-top:12px;border-top:1px solid #d6d6ca;color:#52605a;font-size:13px}
+</style>
+<main>
+<header><div><small>INFITE_HanArt　/　1.0.5　/　64×</small><h1>汉艺 · 树叶与光影实测</h1></div><div class="row" id="modes"></div></header>
+<nav id="scenes"></nav>
+<figure id="view"><img id="old" alt="对照画面"><img id="new" alt="当前画面"><b id="left"></b><b id="right">Helian · 精美</b><i></i></figure>
+<div class="row"><span>全看当前设置</span><input type="range" id="split" value="50" min="0" max="100" step=".1" aria-label="切换两组设置的显示范围"><span>全看对照组</span></div>
+<p id="note"></p>
+<footer>此页记录优化光影性能前的树叶对照。<br>独立测试世界 · Minecraft 1.21.1 · NeoForge 21.1.268 · Sodium 0.8.15 · Iris 1.8.14 beta 1<br>两侧均使用全局「快速」画质，固定在正午晴天。拖动分隔线可比较同一视角，风动和阴影会随帧变化。<br><a href="../index.html">查看汉艺跨版本实测记录</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const names=['橡树叶近景','枝叶轮廓','九种树叶','方块状态','地面与墙面']
+let mode=0,scene=0
+function buttons(id,labels,cb){labels.forEach((n,i)=>{const b=document.createElement('button'); b.textContent=n; b.onclick=()=>{cb(i);show()}; el(id).append(b)})}
+buttons('modes',['树叶质量','光影对比'],i=>mode=i)
+buttons('scenes',names,i=>scene=i)
+function show(){
+ for(const [id,i] of [['modes',mode],['scenes',scene]])[...el(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ el('left').textContent=mode?'MakeUp · 精美':'Helian · 快速'
+ el('old').src=(mode?'makeup-fancy':'helian-fast')+'/fixed'+scene+'.png'
+ el('new').src='helian-fancy/fixed'+scene+'.png'
+ for(const [target,label] of [['old','left'],['new','right']])el(target).alt=el(label).textContent+' · '+names[scene]
+ const note=mode?'两侧均使用精美树叶。左侧为原来的 MakeUp Ultra Fast 9.6b，右侧为当时的 Helian Sundial Lite。':'两侧均开启 Helian。左侧树叶质量跟随全局快速画质，右侧单独设为精美。'
+ el('note').textContent=note+['观察开花杜鹃上方，叶片之间应能看到背后的竹子和墙面。','对照每一簇叶片的外缘。','比较树冠顶部和侧面的叶片间隙。','对照不同距离属性和持久状态下的叶片边缘。','可在「光影对比」中比较墙面受光、地面阴影和草沙交界。'][scene]
+}
+const v=el('view'),s=el('split');s.oninput=()=>v.style.setProperty('--cut',s.value+'%');
+function drag(e){const r=v.getBoundingClientRect();s.value=(e.clientX-r.left)*100/r.width;s.oninput()}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);drag(e)};v.onpointermove=e=>{if(v.hasPointerCapture(e.pointerId))drag(e)};show()
+</script></html>

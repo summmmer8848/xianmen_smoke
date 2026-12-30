@@ -1,0 +1,113 @@
+{
+  "title": "当前法术特效与 Photon 场景源索引",
+  "inventory": {
+    "indexed": 200,
+    "atlasSpells": 190,
+    "legacySpells": 10,
+    "shapes": {
+      "BOLT": 37,
+      "SLASH": 36,
+      "WARD": 42,
+      "RESTORE": 15,
+      "STEP": 12,
+      "FIELD": 23,
+      "FALL": 12,
+      "BURST": 13
+    },
+    "sharedWindup": "Scripture.tick 的 ENCHANTED_HIT 凝气已放进各场景，未重复计数。Scripture.BOOKS 的 0–5 为心法与功法，不进入施放特效分支。",
+    "sourcePaths": [
+      "src/main/java/cn/xianmen/cultivation/Scripture.java",
+      "src/main/java/cn/xianmen/cultivation/SpellPort.java",
+      "src/main/java/cn/xianmen/cultivation/SpellInk.java",
+      "src/main/java/cn/xianmen/cultivation/Folio.java",
+      "src/main/resources/xianmen/dao/spells.json"
+    ],
+    "scope": "以法术轮盘中可施放的本宗与图集法术为准。阵法持续脉冲、法器、突破和妖兽能力另有触发入口。"
+  },
+  "files": [
+    {
+      "path": "effects/photon-001-015.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-016-030.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-031-045.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-046-060.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-061-075.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-076-090.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-091-105.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-106-120.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-121-135.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-136-150.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-151-165.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-166-180.json",
+      "count": 15
+    },
+    {
+      "path": "effects/photon-181-190.json",
+      "count": 10
+    },
+    {
+      "path": "effects/photon-legacy-06-15.json",
+      "count": 10
+    }
+  ],
+  "verification": {
+    "photonSceneInspectPassed": 200,
+    "noAssetWarning": 10,
+    "atlasWarning": 190,
+    "savedScenesReadBack": 200,
+    "nativeProjectsConfirmed": 0,
+    "detail": "已逐条调用 Photon scene inspect。190 张原始 PNG 由项目文件清单逐一对照，抽查第一张为 192×1152。当前专员工单会话的 Photon 纹理解析对这些引用均发出不可用 PNG 告警。",
+    "workbench": {
+      "indexedScenes": 200,
+      "verifiedSaves": 200,
+      "savesWithWarnings": 0,
+      "directory": "photon/scenes",
+      "readBack": [
+        "shufa-001",
+        "shufa-190",
+        "legacy-06"
+      ]
+    }
+  },
+  "conversion": {
+    "usage": "每个 entries[].scene 是可传给 Photon scene inspect 或 preview 的完整 v1 场景对象。源文件为场景数据集合。",
+    "atlas": "保留原资源 ID，按 1 列×6 行选择静态 glyph。BOLT、SLASH、BURST 的飞行和 FALL 使用第 2 行，冲击第 3 行，WARD 与 FIELD 第 4 行，STEP 第 5 行，RESTORE 第 1 行。未使用的第 6 行仍保留在原图集。",
+    "limits": [
+      "Photon 的关键帧和粒子曲线近似 Java 的每帧计算、面片角度、透明度和连续时间。FIELD 用贴图粒子加地面半径环作参照，地面贴图的朝向需要在原生编辑器复核。",
+      "使用固定的示例手部与施法落点，通常将远程展示范围限定到 12 格。数据中保留实际 range、radius、dash。游戏原逻辑用准星、碰撞和目标决定落点。",
+      "旧版用 Photon 基础粒子的颜色与运动近似 Minecraft 原生粒子的材质、物理和生命周期。条件性伤害命中在静态场景中使用示例点。"
+    ]
+  }
+}

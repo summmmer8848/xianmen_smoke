@@ -1,0 +1,2 @@
+# Limit early mod initialization on shared and laptop CPUs.
+maxThreads = 4

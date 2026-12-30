@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "xianmen:dark_iron_ore",
+    "xianmen:sun_copper_ore",
+    "xianmen:sky_jade_ore",
+    "xianmen:moon_silver_ore",
+    "xianmen:storm_crystal_ore"
+  ]
+}

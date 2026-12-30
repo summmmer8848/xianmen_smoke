@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "xianmen_workshop:block/post",
+    "top": "xianmen_workshop:block/post_top",
+    "bottom": "minecraft:block/deepslate_tiles"
+  }
+}

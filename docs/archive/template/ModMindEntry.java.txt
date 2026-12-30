@@ -1,0 +1,12 @@
+package dev.modmind.xianmen_smoke;
+
+import net.neoforged.fml.common.Mod;
+
+@Mod(ModMindEntry.MOD_ID)
+public final class ModMindEntry {
+    public static final String MOD_ID = "xianmen_smoke";
+
+    public ModMindEntry() {
+        System.out.println("[ModMind] " + "MC修仙模组制作" + " initialized");
+    }
+}

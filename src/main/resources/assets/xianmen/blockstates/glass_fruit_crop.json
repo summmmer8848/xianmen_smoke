@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "xianmen:block/glass_fruit_crop_0"
+    },
+    "age=1": {
+      "model": "xianmen:block/glass_fruit_crop_1"
+    },
+    "age=2": {
+      "model": "xianmen:block/glass_fruit_crop_2"
+    }
+  }
+}

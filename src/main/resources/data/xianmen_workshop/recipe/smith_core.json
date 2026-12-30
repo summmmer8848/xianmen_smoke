@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_workshop:forge"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "xianmen_cultivation:low_stone"
+    }
+  ],
+  "result": {
+    "id": "xianmen_workshop:smith_core"
+  }
+}

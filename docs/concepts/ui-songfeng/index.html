@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>松风朱印 · 界面精修</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f0ede6;color:#302e29;width:min(96vw,calc(177.77vh - 240px),1920px);min-width:min(720px,96vw);font:15px/1.5 MiSans,"Microsoft YaHei",sans-serif}
+header,nav,footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{padding:20px 0 15px}
+h1{margin:0;font:600 23px 'FZYaSong-M-GBK',SimSun,serif;letter-spacing:2px}
+h1::before{content:'B';display:inline-block;background:#ae3925;color:#fffaf3;font:16px/28px Georgia;text-align:center;vertical-align:3px;width:28px;border-radius:3px;transform:rotate(-4deg);margin-right:13px}
+a{color:#693225;text-underline-offset:4px}
+nav{justify-content:flex-start;gap:5px}
+nav a{padding:6px 15px;text-decoration:none;color:#403931;font-size:14px;border-radius:4px}
+nav a:hover{background:#decfc1}
+body:not(:has(:target)) a[href="#J"]:not(.hit),
+body:has(#J-focus:target) nav a[href="#J-focus"],
+body:has(#J-empty:target) nav a[href="#J-empty"],
+body:has(#K:target) nav a[href="#K"],
+body:has(#NPC:target) nav a[href="#NPC"],
+body:has(#HUD:target) nav a[href="#HUD"],
+body:has(#J:target) nav a[href="#J"]{background:#963722;color:#fffdf9}
+section{display:none;scroll-margin-top:130px}
+section:last-child,section:target{display:block}
+section:target ~ section:last-child{display:none}
+figure{margin:0;position:relative;box-shadow:0 12px 35px #6b351417;isolation:isolate}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hit{position:absolute;display:block}
+.hit:focus-visible{outline:3px solid #15625e;outline-offset:3px}
+.slot{left:84.89%;top:44.8%;width:8.85%;height:16.65%;border-radius:47%}
+.slot:hover,.slot:focus-visible{background:radial-gradient(ellipse,#0000 42%,#efaa4b40 57%,#0000 69%)}
+.act{left:85.12%;top:84.45%;width:10.2%;height:6.5%}
+.act:hover{background:#ffefa421}
+footer{padding:15px 3px;font-size:14px;color:#51483f}
+small{display:block;color:#665f56;font-size:12px;letter-spacing:.05em;margin:3px 0 15px}
+@media(max-width:780px){header{padding-top:14px}nav a{padding:5px 7px}footer{font-size:13px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<h1>松风朱印</h1>
+<nav aria-label="查看界面">
+<a href="#J">J 个人</a>
+<a href="#J-focus">长生佩选中</a>
+<a href="#J-empty">卸下后</a>
+<a href="#K">K 宗门</a>
+<a href="#NPC">NPC 人物</a>
+<a href="#HUD">HUD 血条</a>
+</nav>
+</header>
+<main>
+<section id="J-focus" aria-label="长生佩选中">
+<figure>
+<img alt="长生佩选中界面概念图" width="1920" height="1080" src="J-focus.png"/>
+<a class="hit slot" href="#J-empty" aria-label="卸下长生佩" title="卸下长生佩"></a>
+<a class="hit act" href="#J-empty" aria-label="卸下长生佩"></a>
+</figure>
+<footer>长生佩使「体」增加 3 点。点佩饰或右下方的「点击卸下」，查看属性变化。<a href="J-focus.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+<section id="J-empty" aria-label="卸下后">
+<figure>
+<img alt="卸下后界面概念图" width="1920" height="1080" src="J-empty.png"/>
+<a class="hit slot" href="#J-focus" aria-label="戴回长生佩" title="戴回长生佩"></a>
+<a class="hit act" href="#J-focus" aria-label="戴回长生佩"></a>
+</figure>
+<footer>气血上限从 86 降至 80。点空位或右下方的「点击佩戴」，可戴回长生佩。<a href="J-empty.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+<section id="K" aria-label="K 宗门">
+<figure>
+<img alt="K 宗门界面概念图" width="1920" height="1080" src="K.png"/>
+
+</figure>
+<footer>左侧查看宗门和仓储，右侧查看门人、工单及今日消耗。<a href="K.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+<section id="NPC" aria-label="NPC 人物">
+<figure>
+<img alt="NPC 人物界面概念图" width="1920" height="1080" src="NPC.png"/>
+
+</figure>
+<footer>春禾的工单和交易条件同屏显示，可直接对照物品数量。<a href="NPC.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+<section id="HUD" aria-label="HUD 血条">
+<figure>
+<img alt="HUD 血条界面概念图" width="1920" height="1080" src="HUD.png"/>
+
+</figure>
+<footer>背景来自项目已有山门截图。血条、任务、地图与快捷栏为概念叠加。<a href="HUD.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+<section id="J" aria-label="J 个人">
+<figure>
+<img alt="J 个人界面概念图" width="1920" height="1080" src="J.png"/>
+<a class="hit slot" href="#J-focus" aria-label="选中长生佩" title="选中长生佩"></a>
+</figure>
+<footer>点右侧绿色的长生佩查看详情，再点一次卸下。仅演示长生佩，其他游戏控件为静态示意。<a href="J.png" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+</section>
+</main>
+<small>界面概念图　 /　 1920 × 1080　 /　 角色为方块比例示意，交互仅影响本图册。</small>
+</body></html>

@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_dj_a",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.59,
+        0
+      ],
+      "scale": [
+        0.1762,
+        0.1762,
+        0.1762
+      ]
+    }
+  }
+}

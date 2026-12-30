@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "xianmen_farming:block/loam"
+      }
+    },
+    {
+      "when": {
+        "age": "1|2|3"
+      },
+      "apply": {
+        "model": "xianmen_farming:block/leaf1"
+      }
+    },
+    {
+      "when": {
+        "age": "4|5|6"
+      },
+      "apply": {
+        "model": "xianmen_farming:block/leaf2"
+      }
+    },
+    {
+      "when": {
+        "age": "7"
+      },
+      "apply": {
+        "model": "xianmen_farming:block/leaf3"
+      }
+    }
+  ]
+}

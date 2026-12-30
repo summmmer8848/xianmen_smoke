@@ -1,0 +1,70 @@
+{
+  "adaptation": "Selected OBJ and diffuse maps adapted for 1.21.1. Geometry, material names, resolution and placement changed. No original classes included.",
+  "sources": [
+    {
+      "file": "d6d0444c-Hanart_mod2.3.0.jar",
+      "sha256": "e7b75c56a81e76e2ca3fcf678c0fb38d33a95e1196435fbb68944cdebde27324",
+      "namespace": "hanart_mod",
+      "source": "Minecraft 1.20.1 Forge 47",
+      "notice": "modLoader=\"javafml\"\r\nloaderVersion=\"[47,)\"\r\nlicense=\"Academic Free License v3.0\"\r\n\r\n[[mods]]\r\nmodId=\"hanart_mod\"\r\nversion=\"1.0.0\"\r\ndisplayName=\"HanArt_mod\"\r\ncredits=\"Created using mod maker MCreator - https://mcreator.net/about\"\r\ndisplayURL=\"https://mcreator.net\"\r\nauthors=\"MAX_王Yy, MCreator\"",
+      "assets": [
+        "qhc_1",
+        "qhc_2x",
+        "shidenga",
+        "wapianaaa",
+        "bijia",
+        "pingfeng",
+        "zuoshizhi",
+        "youshizhi",
+        "shenkan",
+        "sanyantongxuanding",
+        "guzheng",
+        "jiutan",
+        "madai",
+        "luokuanga",
+        "shuanpan",
+        "huolu",
+        "zhuyi",
+        "beikaomuyi",
+        "fangzhuo",
+        "yuanzhuo"
+      ]
+    },
+    {
+      "file": "a806804b-shidatianwang-1.jar",
+      "sha256": "1feee28cb41e1eaa7f82e92d918c75992135a6d60a0ffbd87c2991e3aba55a86",
+      "namespace": "dj",
+      "source": "Minecraft 1.20.1 Forge 47",
+      "notice": "modLoader=\"javafml\"\r\nloaderVersion=\"[47,)\"\r\nlicense=\"Academic Free License v3.0\"\r\n\r\n[[mods]]\r\nmodId=\"dj\"\r\nversion=\"1.0.0\"\r\ndisplayName=\"DJ\"\r\ncredits=\"Created using mod maker MCreator - https://mcreator.net/about\"\r\ndisplayURL=\"https://mcreator.net\"\r\nauthors=\"123, MCreator\"",
+      "assets": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "file": "806fc121-zhiwu.jar",
+      "sha256": "31d9e23c4e13a60b76884abc477c7d0b666279f7349f1ac24a78fff06848b583",
+      "namespace": "dda",
+      "source": "Minecraft 1.20.1 Forge 47",
+      "notice": "modLoader=\"javafml\"\r\nloaderVersion=\"[47,)\"\r\nlicense=\"Academic Free License v3.0\"\r\n\r\n[[mods]]\r\nmodId=\"dda\"\r\nversion=\"1.0.0\"\r\ndisplayName=\"dda\"\r\ncredits=\"Created using mod maker MCreator - https://mcreator.net/about\"\r\ndisplayURL=\"https://mcreator.net\"\r\nauthors=\"123, MCreator\"",
+      "assets": [
+        "aa",
+        "ba"
+      ]
+    },
+    {
+      "file": "7531bff0-rain_mod.jar",
+      "sha256": "036b75d15ebbccdc1a01933d93b9210f57ee53c1245fe99070a90dbb345d2c03",
+      "namespace": "zhiwu_inf",
+      "source": "Minecraft 1.20.1 Forge 47",
+      "notice": "modLoader=\"javafml\"\r\nloaderVersion=\"[47,)\"\r\nlicense=\"Academic Free License v3.0\"\r\n\r\n[[mods]]\r\nmodId=\"zhiwu_inf\"\r\nversion=\"1.0.0\"\r\ndisplayName=\"zhiwu_inf\"\r\ncredits=\"Created using mod maker MCreator - https://mcreator.net/about\"\r\ndisplayURL=\"https://mcreator.net\"\r\nauthors=\"123, MCreator\"",
+      "assets": [
+        "meihua",
+        "shitou_2",
+        "songshu_1"
+      ]
+    }
+  ]
+}

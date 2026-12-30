@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_hanart_mod_youshizhi",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.461,
+        0
+      ],
+      "scale": [
+        0.3174,
+        0.3174,
+        0.3174
+      ]
+    }
+  }
+}

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演武台 · 试刀 | 仙门战斗交互分镜</title>
+<style>
+:root{color-scheme:dark;--ink:#0e2023;--silk:#f8e9ce;--gold:#eccb88;--mist:#b4cbc7;--jade:#87d8c5;--wash:#214248;--kai:STKaiti,KaiTi,"Songti SC",serif}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;color:var(--silk);background:radial-gradient(ellipse at 50% 0,#1f3639,transparent 75%),var(--ink);font:15px/1.6 "Microsoft YaHei",sans-serif}main{width:min(1200px,95vw,150vh);margin:auto;padding:0 0 30px}
+header,nav,.transport,.keys,.note,.brand,.top{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:13px 0}.brand{gap:15px}
+h1,h2,p{margin:0}h1{font:normal 38px/1.25 STXingkai,var(--kai);white-space:nowrap}.stamp{background:#a74f39;color:#ffe7bc;font:19px/1.08 var(--kai);padding:4px 3px;border:1px solid #dd8866;outline:1px solid #a74f39;outline-offset:2px}
+.subtitle{font:18px/1.5 var(--kai);color:var(--mist)}button{font:inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap;border:none;background:none;color:var(--mist);padding:7px 12px;border-radius:3px}button:hover{color:white;background:#ffffff12}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--jade);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+nav{gap:4px}nav button{padding:5px 10px;font-size:14px}nav button[aria-pressed=true]{background:var(--wash);color:var(--jade)}.stage{position:relative;isolation:isolate;overflow:hidden;outline:1px solid #adc8b94a;box-shadow:0 14px 46px #06131278;background:#344b49}
+canvas{display:block;width:100%;aspect-ratio:2.22}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 75px #081b233d}.top{justify-content:space-between;color:#fff4d9;font:19px var(--kai);position:absolute;top:4%;left:3%;right:3%;text-shadow:0 1px 4px #0b1b24,0 0 14px #08232b}#phase{padding:7px 32px;background:linear-gradient(90deg,transparent,#102829ce 18%,#102829ce 82%,transparent);text-align:center;letter-spacing:3px}#order{font:16px var(--kai)}#tag{font:14px "Microsoft YaHei";letter-spacing:1px}.keys{position:absolute;z-index:1;bottom:0;left:0;width:100%;padding:4.5% 3% 1.8%;justify-content:center;background:linear-gradient(transparent,#0b1b21ac 74%,#0b1b21d0)}.keys button,.keyhint{color:#fff3d9;background:#0c262dda;padding:5px 11px;border:1px solid #fff2c561;font:19px var(--kai);box-shadow:0 1px 15px #0719245c}.keys button.on,.keys button:active{background:var(--gold);color:var(--ink)}kbd{font:14px 'Microsoft YaHei';padding:0 5px 0 0;color:var(--jade)}button.on kbd{color:#163031}#call{color:#fff3d9;font:20px/1.4 var(--kai);text-shadow:0 2px 6px #001214}.transport{gap:16px;background:#122b30;position:relative;padding:12px 16px}.mainButton{padding:8px 22px;background:var(--gold);font-weight:bold;color:#182b2c;border-radius:2px}.mainButton:hover{background:var(--silk);color:#12242a}#play{font-size:16px;color:var(--silk);min-width:82px;padding:8px 5px}#time{color:var(--mist);font:14px Consolas,monospace;white-space:nowrap}.track{position:relative;height:32px;flex:1;display:flex;align-items:center}.track:before{content:'';height:3px;background:#456063;width:100%}#bar{background:var(--jade);height:3px;position:absolute;left:0}.pin{width:8px;height:8px;background:var(--gold);transform:translateX(-50%) rotate(45deg);position:absolute;top:12px}.pin.minor{width:2px;height:10px;top:11px;transform:none;background:var(--mist)}input[type=range]{appearance:none;background:transparent;position:absolute;width:100%;margin:0;height:30px;cursor:ew-resize}input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:18px;border-radius:1px;background:#fdf5dd;box-shadow:0 0 5px #162729}input[type=range]::-moz-range-thumb{width:10px;height:18px;border-radius:1px;background:#fdf5dd}
+.chapters{display:flex;margin:12px 0;gap:4px;justify-content:space-between}.chapters button{flex:1;font:20px var(--kai);border-bottom:2px solid #325056;padding:11px 2px}.chapters b{font:14px Consolas;color:#8eb4ad;margin-right:10px}.chapters button.active{color:var(--gold);border-color:var(--gold)}.note{align-items:flex-start;gap:24px;padding:5px 0;justify-content:space-between}.note h2{color:var(--jade);font:23px/1.45 var(--kai);white-space:nowrap}.note p{flex:1;max-width:74ch;color:#cadad5}#stat{font:14px/1.8 'Microsoft YaHei';color:var(--gold);text-align:right}footer{color:#9bb8b4;font-size:13px;margin:12px 0}a{color:var(--jade);text-decoration:underline;text-underline-offset:4px}.off{display:none!important}
+@media(max-width:900px){main{width:96vw}header{padding:10px 4px}.subtitle,.chapters b{display:none}.keys{gap:5px}.transport{gap:8px;padding:8px}#call{font-size:17px}.note{flex-wrap:wrap;gap:6px 12px}.note p{min-width:60%}#stat{text-align:left}.chapters button{font-size:17px}.top{font-size:16px}}
+@media(max-width:610px){body{font-size:14px}h1{font-size:27px}.brand{gap:8px}.stamp{font-size:14px}nav button{padding:4px;font-size:12px}.top{left:0;right:0;justify-content:center;font-size:15px;top:2%}#order,#tag{display:none}#phase{padding:3px 22px}.stage canvas{aspect-ratio:1.44}.keys{flex-wrap:wrap;padding:7% 1% 2%;gap:3px 7px}.keys button{font-size:16px;padding:3px 9px}#call{font-size:15px;text-align:center;padding:0 3px}.keys:not(.auto) #call{width:100%}.transport{flex-wrap:wrap;justify-content:space-between}.track{order:-1;min-width:100%;height:23px}.pin{top:8px}.pin.minor{top:6px}#play{min-width:60px;font-size:14px}.mainButton{padding:8px 14px}.chapters{gap:2px;margin:4px 0 10px}.chapters button{font-size:16px}.note{display:block;padding:4px}.note h2{font-size:19px}.note p{margin:.3em 0}footer{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+details{margin:18px auto 0;padding:0;background:#152f32;color:#e0e9e3}summary{cursor:pointer;color:var(--gold);font:23px/1.55 var(--kai);padding:15px 20px}article{padding:5px clamp(12px,4vw,58px) 40px;line-height:1.95;overflow-wrap:anywhere}article p,article li{margin:.7em 0}article h2{font:30px/1.4 var(--kai);margin:38px 0 10px;color:var(--silk)}article h2:first-child{margin-top:10px}article h3{font:23px/1.5 var(--kai);color:var(--jade)}article strong{color:#f7da9d}article code{font:14px/1.55 Consolas,monospace;color:#bcf1e4}.table{overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;min-width:660px;text-align:left;font-size:14px}td,th{padding:11px;border-bottom:1px solid #355259;vertical-align:top}th{background:#244447;color:var(--jade);white-space:nowrap}td:first-child{min-width:110px;max-width:230px;color:var(--silk);font-weight:bold}article ul,article ol{padding-left:1.5em}.back{display:block;text-align:right}summary:focus-visible{outline:2px solid var(--jade)}@media(max-width:600px){summary,article h3{font-size:20px}article h2{font-size:23px}table{min-width:560px;font-size:13px}td,th{padding:8px}}</style>
+<main id="board">
+<header><div class="brand"><span class="stamp">仙<br>門</span><h1>演武台</h1><div class="subtitle">偃月试锋 · 战斗分镜</div></div>
+<nav><button id="sound" aria-pressed="false">音效 关</button><button id="speed" aria-pressed="false">慢放 ×½</button><button id="steady" aria-pressed="false">稳镜</button></nav></header>
+<div class="stage"><canvas id="c" aria-label="两位方块武者在山间演武台上对招，金色为甲士，青色为掌门"></canvas>
+<div class="top"><span id="order">掌门　›　甲士　›　掌门</span><span id="phase"></span><span id="tag">自动演示</span></div>
+<div class="keys auto" id="keys"><span id="call"></span><button data-k="KeyF" class="off"><kbd>F</kbd>催劲</button><button data-k="Space" class="off"><kbd>空格</kbd>闪避</button><button data-k="KeyK" class="off"><kbd>K</kbd>招架</button></div></div>
+<div class="transport"><button id="play">▶ 播放</button><span id="time"></span><div class="track" id="track"><span id="bar"></span><input type="range" aria-label="分镜时间轴" step=".05" min="0" max="220" value="0" id="seek"></div><button class="mainButton" id="trial">亲自试招</button></div>
+<div class="chapters" id="chapters"></div>
+<div class="note"><h2 id="heading"></h2><p id="note"></p><span id="stat"></span></div>
+<footer>交互分镜 · 动作与场景为原创示意，按键和时间供试调。点击章节或拖动时间轴可看自动演示。<a href="#plan" id="read">阅读完整方案</a></footer>
+<details id="plan"><summary>仙门回合战斗方案与可行性</summary><article><h2>仙门回合战斗方案 · 演武台</h2>
+<p>2026-12-29　|　Minecraft Java 1.21.1　|　NeoForge 21.1.268　|　方案待确认</p>
+<p><strong>建议先做一场能反复挑战的单人切磋。</strong> 平时照常挖矿、经营、挥刀。主动挑战守山甲士后，镜头越过掌门肩头，玩家选招、看刀、按时还击。第一场重点观察玩家关掉大部分提示后，能否看懂两刀的节奏，以及是否愿意再试一次。</p>
+<p><a href="#board">打开 11 秒交互分镜</a>　·　先播放，再开音效点「亲自试招」。F 催劲，空格闪避，K 招架。试招从第 3 秒开始，慢放用于练习，稳镜用于对照。点章节或拖时间轴返回自动演示。</p>
+<p>分镜是离线网页，使用原创方块角色、场景和合成提示音。它演示了构图、打击时点与输入分支。界面预选了偃月四式，未模拟选招菜单、属性、网络和真实伤害。下文所有新名称、按键、数值、估期和验收线均为建议。</p>
+<h2>一、先决定战斗在哪里发生</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>玩家体验</th>
+<th>工程代价</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在原有实时招式里加按键提示</td>
+<td>连击有参与感，怪物仍能随时打断</td>
+<td>小，缺少候招、站位和敌方回合</td>
+<td>可单独练动作，难以达到这次目标</td>
+</tr>
+<tr>
+<td>自研限定遭遇</td>
+<td>指定演武台、秘境首领或精英才切入，野外手感保留</td>
+<td>中，需要接管这一场的镜头、输入、行动和结算</td>
+<td><strong>推荐。固定平地先做 1 对 1</strong></td>
+</tr>
+<tr>
+<td>以 MineTurn 为底改造</td>
+<td>已有行动队列、战术位移、数据包和参战管理</td>
+<td>中到高，要协调现有按键、普攻、灵力、状态与双方镜头</td>
+<td>如果以后重视走位、地形、增援，值得单独试接</td>
+</tr>
+<tr>
+<td>任意地形遇敌自动入战、多人小队</td>
+<td>全世界战斗一致</td>
+<td>高，洞穴遮挡、飞行怪、旁观干扰、掉线恢复都要处理</td>
+<td>第一场验收后再评估</td>
+</tr>
+</tbody></table></div>
+<p><strong>可行性分开看。</strong> 固定场地、选招、行动序、我方动作与事件切镜的可行性高。敌人的可读前摇、招架反馈与不同帧率下的公平性需要打磨。大世界多人是另一项工程。当前没有可靠依据给出“还原百分比”。</p>
+<h2>二、一场切磋怎么演</h2>
+<p>以山巅石台为样例，掌门在画面左侧，甲士在右侧。开局用背侧视角建立方位，镜头始终在两人连线的同一侧。画面边缘沿用清竹界面的纸色字、青色状态线和少量金色强调。敌方回合的画面中心留给手腕和兵器，飘字靠受击者外侧。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分镜时间</th>
+<th>玩家看到什么</th>
+<th>玩家做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–1.60 秒</td>
+<td>越肩看甲士，左上预告行动顺序，手边展开「刀法、术法、守势、退出」</td>
+<td>正式单人版在这里等选择。分镜自动选刀法</td>
+</tr>
+<tr>
+<td>1.60–4.90 秒</td>
+<td>侧移跟刀，横斩、回削、旋刺、蓄力落刀一镜连贯</td>
+<td>第四刀落下前按 F 催劲。失手保留基础四击，成功强化最后一击</td>
+</tr>
+<tr>
+<td>4.90–6.70 秒</td>
+<td>甲士踏入、提肩，镜头在刃鸣前停稳，露出刀尖和双方脚步</td>
+<td>第一刀可闪可架。看不准时优先闪</td>
+</tr>
+<tr>
+<td>6.70–8.30 秒</td>
+<td>第一次接触后压刀、停顿、再起，第二刀在 7.90 秒落下</td>
+<td>等第二次提示重新按。第一击的按住状态不会自动挡住第二击</td>
+</tr>
+<tr>
+<td>8.30–10.00 秒</td>
+<td>全架成功才切低角度，9.10 秒回身一刀。其余分支退开</td>
+<td>不再追加按键，混合闪架仍可全程无伤</td>
+</tr>
+<tr>
+<td>10.00–11.00 秒</td>
+<td>归位，镜头回肩后，更新行动序</td>
+<td>继续选招，或切磋结束后回到探索</td>
+</tr>
+</tbody></table></div>
+<p>正式版可以压缩重复归位和空镜。反复对战时只保留出手前可读的动作、命中和必要退场。常规攻击给轻微推进，只有成功反击或终结才值得换镜。首次教学可开收圈，熟练后允许只留动作、刃鸣与刀光。保留减震、稳镜、高对比提示及可重绑按键。</p>
+<h3>能选什么，为什么要换招</h3>
+<ul>
+<li><strong>首轮练习</strong>用偃月四式和守势。守势可降低下一组受击损失，供不擅长精确输入的玩家观察敌人。甲士先有一招双斩，第二招改成明显举刀、延后落下的重劈，避免练成固定节拍。</li>
+<li><strong>第二轮战术</strong>再接九霄雷狱与金阙护阵。示例循环为普攻积势、三雷耗势、护阵保命。若甲士握刀蓄力，提前打出三雷可破势，选择护阵则能更安全地观察动作。先用一场内的临时资源试平衡，避免额外永久养成和灵力、行动点双重扣费。</li>
+<li><strong>第三轮扩展</strong>可让甲士架起两面浮符。玩家在行动前进入短暂过肩瞄准，用飞剑点符换取破绽，再决定主招。给键鼠和不愿瞄准的玩家提供相同的目标轮选。弱点用独立局部碰撞体，服务端验证射线与遮挡。多人及弟子协战另测。</li>
+</ul>
+<h3>输入怎么判</h3>
+<p>这些数字是分镜初值。以 20 TPS 标称速度换算，1 tick 为 50 ms。设 H 为命中时刻，左端包含，右端不含。动作提示早于最窄窗口，玩家有时间预判。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>判定区间</th>
+<th>成功结果</th>
+<th>失败结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F 催劲</td>
+<td>[H−5, H)，250 ms</td>
+<td>强化末击</td>
+<td>普通末击</td>
+</tr>
+<tr>
+<td>空格闪避</td>
+<td>[H−6, H)，300 ms</td>
+<td>这一击无伤</td>
+<td>这一击正常结算</td>
+</tr>
+<tr>
+<td>K 招架</td>
+<td>[H−3, H)，150 ms</td>
+<td>这一击无伤，计入连架</td>
+<td>这一击正常结算</td>
+</tr>
+</tbody></table></div>
+<p>分镜第 91、134、158 刻为三个输入目标。第 84、127、151 刻发出声音提示，至命中均有 350 ms。收圈期间第一次匹配的按键决定本击选择。收圈从 H−13 开始，收圈内过早输入会锁定失败，圈外按键忽略，长按与重复事件不叠加。两击都招架才在第 182 刻反击一次。正式版建议单独记录早、晚与未按，先看实测分布再调宽度。<strong>11 秒是剪辑样例，选招没有 1.6 秒硬限时。</strong></p>
+<h2>三、参考资料中最有用的部分</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>对仙门的启发与适用边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.expedition33.com/post/your-first-look-at-gameplay-from-clair-obscur-expedition-33">Sandfall 官方战斗介绍</a> · <a target="_blank" rel="noopener noreferrer" href="https://news.xbox.com/en-us/2024/08/28/clair-obscur-expedition-33-combat-breakdown-preview/">Xbox 战斗拆解</a></td>
+<td>行动顺序影响选择，进攻时机改变收益，防御提供宽闪避与窄招架，完整招架一组才反击。自由瞄准可以处理场上弱点。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.asoundeffect.com/clair-obscur-expedition-33-game-audio/">音效团队访谈</a></td>
+<td>搜索 “anticipate and parry”。在不同武器的破空声上叠加清晰、可识别的提示，蓄力声提前交代来招。可用静音和关闭收圈两种方式分别测试可读性。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/scarsty/kys-cpp/blob/f7204c6bdef154d31e73c03d99e6d988f0ff605c/doc/%E6%88%98%E6%96%97%E6%A8%A1%E5%BC%8F33%E5%8F%B7%E8%BF%9C%E5%BE%81%E9%98%9F.md">你提供的 kys-cpp 指定提交</a></td>
+<td>在已有 BattleScene 上附加攻防窗口、盾和追击。适合借鉴演出位移与逻辑站位分离。该稿的获盾、随机反击属于它自己的规则，文末也明确缺少自由瞄准和弱点。仙门仍需补回合调度。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/Pixnop/camera-tweaks">你提供的 Pixnop/camera-tweaks</a></td>
+<td>面向原作的 Linux 配置及 UE4SS 脚本，关注 FOV、视角、镜距和复位。可借鉴用户选项，缺少招式分镜调度，不能直接接 NeoForge。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.curseforge.com/minecraft/mc-mods/turn-based-expedition-steve">Turn Based: Expedition Steve / Stagefall</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.curseforge.com/minecraft/mc-mods/turn-based-expedition-steve/files/10542907">发布文件</a></td>
+<td>与目标最近的玩法先例。作者介绍原地拉镜、真假动作、响铃预告和连架反击。核对到的是 1.20.1 Forge 文件，项目页多人说明前后不一致。先看演示，不能据此承诺当前集成或联机。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/Matuvent/mineturn">MineTurn</a></td>
+<td>1.21.1、NeoForge 21.1.251、Java 21。重点读行动排序、状态时钟、锁定接口与已知限制。战术移动和全局接管范围较大，作者将其标为原型。</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-immersive-battles">Cobblemon Immersive Battles</a> · <a target="_blank" rel="noopener noreferrer" href="https://modrinth.com/project/cmdcam">CMDCam</a></td>
+<td>前者按战斗事件安排机位，依赖 Cobblemon。后者适合预演跟随、变焦和轨迹。仙门可自行按命中点驱动运镜，保留一个镜头控制者。</td>
+</tr>
+</tbody></table></div>
+<p>外部模组按作者资料评估，没有安装或运行。项目建议保留仙门自己的美术、动作、音效和界面，新增资源公开分发前单独核对来源。</p>
+<h2>四、与实际工程怎样衔接</h2>
+<p>ModMind 的 <code>external-mcp/mcp-config.json</code> 启动本机连接服务。项目目录配置、最近项目和 <code>modmind.project.json</code> 指向 <code>D:\ModMind Projects\xianmen_smoke</code>，<code>gradle.properties</code> 确认 Java 21 和 NeoForge 21.1.268。当前文档工作区的 README 仍描述 21.1.251 六个 JAR。开发和验证按前者单工程进行，两个目录的产物不可混用。</p>
+<p>下表以 <code>src/main/java/cn/xianmen/</code> 为相对根。已核对的是源码行为，本轮没有启动 Minecraft。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>现有入口</th>
+<th>当前能力和限制</th>
+<th>接入建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sect/Sky.java:33–53,119–154</code>、<code>sect/Book.java</code></td>
+<td>本地 RemotePlayer 镜头、切换与复位已有样例。俯瞰会因受伤、腾空等情况中止，还会保存山门机位</td>
+<td>共用镜头借用与归还方法，战斗有独立生命周期，不写山门相机数据</td>
+</tr>
+<tr>
+<td><code>cultivation/GlaiveSequence.java</code>、<code>GlaiveCombo.java</code></td>
+<td>四段长度 14/12/17/23 刻，段内命中 9/6/13/16。实时逻辑依赖朝向、触及距离、目标和第四击范围扫描</td>
+<td>连续播放共 66 刻，在 9/20/39/59 命中。分镜从第 32 刻出刀。复用动作采样，战斗服务端按锁定目标和命中编号判一次</td>
+</tr>
+<tr>
+<td><code>cultivation/GlaiveComboFx.java:60–105</code>、<code>GlaiveRig.java</code></td>
+<td>相机离开玩家，普通左键处理会返回。现有播放起点跟收包后的玩家 tick 走，刀尖世界位置从真实玩家坐标计算</td>
+<td>用战斗界面单独收输入。模型、装备、双手握点、刀光、脚底阴影与目标提示共同应用演出偏移。只移动模型会让特效留在原地</td>
+</tr>
+<tr>
+<td><code>cultivation/SpellWheel.java</code>、<code>Folio.java:88–136</code>、<code>Scripture.java:134–157</code></td>
+<td>非暂停轮盘、当前页八槽、已学与装配校验可借用。C、F、K 等已有用途</td>
+<td>进入专用界面后按战斗状态解释键位，退出清空按下队列。K 只用于这份网页试招，游戏里避开宗门簿或允许重绑</td>
+</tr>
+<tr>
+<td><code>cultivation/SpellPort.java</code>、<code>FiveArts.java:32–90</code>、<code>ArtEffects.java</code>、<code>GrandSky.java</code></td>
+<td><code>spells.json</code> 有 21 条扩展记录，前面另有旧招。019 九霄雷狱前摇 7 刻，释放后第 10/26/42 刻尝试落雷。原逻辑用视线选点、范围搜敌和实时计时</td>
+<td>复用三段节奏与画面。另传参战目标锚点，只筛本场目标。禁止同时启动实时施法队列。阵法按回合消耗，等待选招期间不多跳治疗</td>
+</tr>
+<tr>
+<td><code>cultivation/Cultivation.java:361–418</code>、<code>EntryEvents.java</code>、<code>EntryTriggers.java</code></td>
+<td>有体修耗气、减伤、概率闪避、护体、受击反伤和吸血等事件，直接调用 <code>attack</code> 或 <code>hurt</code> 有副作用</td>
+<td>训练使用临时气血，不触发真实死亡、掉落、耐久、熟练度或轮回。正式版需单独确认被动闪避如何参与，避免双扣气、双伤害和反击递归</td>
+</tr>
+<tr>
+<td><code>cultivation/Beasts.java:60–95</code>、<code>SpiritMantle.java:24–49</code>、<code>core/DaoModel.java:124</code></td>
+<td>现有灵兽可绘制关键帧，部分特殊攻击由周期事件触发。已有 GeckoLib、LumenFX、Photon 依赖</td>
+<td>先做专用甲士，制作待机、预备、两次出刀、受击、复位姿势。灵兽接入时显式隔离其周期攻击。光效不能替敌人交代起手</td>
+</tr>
+<tr>
+<td><code>cultivation/Channel.java</code>、<code>Cultivation.action</code></td>
+<td>已有双向消息。常用请求只传两个整数，未表达场次、行动、击次</td>
+<td>独立定义战斗消息。服务端拒绝场内普通攻击、施法和换装绕行，正常探索路径保持原样</td>
+</tr>
+</tbody></table></div>
+<h3>战斗状态、镜头和伤害共用一份时序</h3>
+<ol>
+<li><strong>开战。</strong> 先用隔离测试世界的平整空台，只允许自愿进入。检查双方在同一维度、站位安全、无待选词条、施法残留、打坐、突破、骑乘或俯瞰。给本场和参战者分配 ID，记录需要归还的输入与相机状态。仅接管参战双方，世界时钟、门人、作物照常运行。场外攻击、掉入危险地形或外来传送先结束切磋，外来伤害按原规则处理，防止借切磋获得无敌。</li>
+<li><strong>轮到谁。</strong> 首版掌门与甲士交替，每次一个主行动。等待选择时冻结本场回合效果，选择后校验资源和目标，再依次执行预备、逐击判定、追击或反击、收势、检查胜负。每击后检查倒地并取消余击。多人小队再引入速度排序，平手固定按入场顺序。预览和实际结算使用同一队列。</li>
+<li><strong>一个动作的约定。</strong> 服务端下发场次、行动序号、施招者、目标、动作 ID、起始刻和各击时点。客户端在同一时间线上采样骨骼、镜头、提示、音效与特效，低帧率跨过关键点时按经过的区间处理。客户端只报按下的动作、击次与输入序号，不提交伤害、成功标志或任意坐标。过期、越权及重复请求丢弃。命中按“场次＋行动＋击次＋目标”去重。反击另记来源且不能再触发反击。</li>
+<li><strong>节拍与网络。</strong> 单人先实测按键到服务器的偏差，渲染按部分刻插值。150 ms 只有 3 个标称 tick，不能照搬网页的毫秒判定。局域网前需预发动作表、同步时钟，依照实测往返延迟设有上限的补偿与确认期。若波动超过预算，放宽辅助档或暂缓开放联机。服务端卡顿时让动作随逻辑时钟放慢，避免画面先斩完再倒扣血。</li>
+<li><strong>场地与镜头。</strong> 训练台用固定逻辑站位，角色在已检查的空地范围内做演出位移，不每帧传送实体。镜头以双方脚底连线建立局部坐标，瞄准上身中点。先检查目标到机位和相机近裁剪面四角的遮挡，必要时缩臂、抬高、退回同侧安全双人景。防守窗口内禁止越轴、绕圈和突变 FOV。命中顿挫只影响局部表现，别暂停全服。</li>
+<li><strong>退出和容错。</strong> 胜负、Esc 退出、失焦策略、断线、死亡、换维度、目标消失和世界卸载都要有明确路径。幂等清理会话和临时敌人，撤销本场输入锁、特效、临时姿势、镜头与 HUD。归还镜头前检查归属，避免覆盖其他界面接手的视角。超时及重登清残留，训练场不写长期玩家数据。</li>
+</ol>
+<p>可参考 NeoForge 1.21.1 的<a target="_blank" rel="noopener noreferrer" href="https://docs.neoforged.net/docs/1.21.1/gui/screens/">屏幕生命周期</a>、<a target="_blank" rel="noopener noreferrer" href="https://docs.neoforged.net/docs/1.21.1/misc/keymappings/">GUI 按键映射</a>和<a target="_blank" rel="noopener noreferrer" href="https://docs.neoforged.net/docs/1.21.1/networking/payload/">网络消息注册</a>。如果新敌人采用 GeckoLib 4，可用<a target="_blank" rel="noopener noreferrer" href="https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-%28Geckolib4%29/fc57db1ae8dbf4bbba44d74e29f68e086beb7673">动画关键帧回调</a>触发声音和粒子。伤害仍以服务端的时序为准。</p>
+<h2>五、实施顺序与验收</h2>
+<p>以下是一个熟悉该工程的开发者、可复用玩家动作、敌人先用简化模型时的粗估。各阶段为新增工作量，模型精修、全术法转换、多人和发布兼容另计。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>工作量</th>
+<th>必须看到的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A · 机位实验</td>
+<td>1–2 人日</td>
+<td>在隔离存档借用镜头，玩家自己持刀。越肩、侧面、回肩三段能切换，连续进出 20 次无残留。若刀光与武器错位，先修锚点</td>
+</tr>
+<tr>
+<td>B · 单场闭环</td>
+<td>4–7 人日</td>
+<td>一个临时甲士、一套偃月、守势、双击、两次防御和一次反击。按键区间边界、连按、提前、漏按、混合防御和提前击倒均有可重放记录</td>
+</tr>
+<tr>
+<td>C · 首场精修</td>
+<td>5–10 人日</td>
+<td>加第二种敌招、三雷和护阵、独立敌人动作、声音提示、减震设置。无光影与现用光影各录一次，实测再决定微调</td>
+</tr>
+<tr>
+<td>D · 扩展</td>
+<td>完成 C 后估算</td>
+<td>先验证瞄准破符或一名弟子协战，最后做野外和多人。不要同时扩到全怪物、全招式和全地形</td>
+</tr>
+</tbody></table></div>
+<p><strong>建议第一个里程碑定在 A+B，约 5–9 人日。</strong> 最值得先判断的是摄像机离开玩家后，当前持刀动作、光效与判定能否对上，以及敌方第二刀能否凭起手读懂。若这两点没通过，暂缓扩招。</p>
+<h3>验收时怎么判</h3>
+<ul>
+<li><strong>操作和节奏。</strong> 固定回放测试窗口左边界、右边界、重复输入、旧行动包和卡帧。双架只反击一次，闪加架不反击，漏一击只结算该击。检查 30/60/高帧率下音画时差，目标是稳定 20 TPS 时视觉触点与逻辑命中相差不超过 1 tick。</li>
+<li><strong>可读性。</strong> 先看教学，再关掉收圈做十次双斩，记录每刀早晚和误按原因。加做静音测试。若只有盯 UI 才能防住，先改前摇、停顿和构图。</li>
+<li><strong>隔离。</strong> 在相邻位置放一名非参战门人和一只普通怪，验证第四刀、反击和范围术法不会误伤。选招停 30 秒不多扣临时资源，阵法不多跳。退出后检查真实生命、耐久、熟练度和掉落。</li>
+<li><strong>恢复。</strong> 第一、第三人称各试进入、退出、切世界、断线、失焦和目标消失。恢复原视角、准星、HUD、C/F 轮盘、K 宗门簿、V 俯瞰与探索态左键连击。光影开关各测一次。</li>
+<li><strong>联机另验。</strong> 后续在专服双端模拟不同延迟和抖动，分别统计画面落点、输入抵达、权威结果和误判。当前网页不提供这些结论。</li>
+</ul>
+<h3>本次验证边界</h3>
+<p>已核对本地工程元数据、上述源码、招式表和依赖声明。浏览器分镜检查 0–220 共 221 个整数时点、五种窗口尺寸、播放暂停、跳转、稳镜、慢放与音效开关。模拟双架、闪架混合、双闪、抢按、过期、漏按和重复输入七组序列。实机手感、着色器、多端和音频设备延迟仍需游戏内复核。本次未改游戏实现，未构建或启动 Minecraft。</p>
+<p><strong>待确认的设计取舍</strong>包含首期是否只覆盖主动切磋和秘境、训练成果是否影响真实角色、概率闪避如何转入手动防御，以及后续先做弱点瞄准还是弟子协战。以上未写入游戏规则或任务书。</p>
+<a class="back" href="#board">回到分镜</a></article></details></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('c'), ctx=canvas.getContext('2d',{alpha:false});
+const {PI,sin,cos,min,max,abs,sqrt,pow}=Math, tau=PI*2,clamp=(a,l=0,h=1)=>max(l,min(h,a)),mix=(a,b,t)=>a+(b-a)*t;
+function smooth(a,b,x){let q=clamp((x-a)/(b-a));return q*q*(3-2*q)}
+function pulse(t,d){return clamp(1-abs(t)/d)}
+let W,H,scale,cam,shapes=[],t=0,running=false,slow=false,muted=true,stable=matchMedia('(prefers-reduced-motion:reduce)').matches,manual=false,results={};
+const add=(a,b)=>a.map((n,i)=>n+b[i]),sub=(a,b)=>a.map((n,i)=>n-b[i]),mul=(a,k)=>a.map(n=>n*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1)),lerp=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
+let seed=33;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function path(points,col,fill=true,width=1){ctx.beginPath();for(let i=0;i<points.length;i++)ctx.lineTo(...points[i]);if(fill){ctx.closePath();ctx.fillStyle=col;ctx.fill()}else{ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke()}}
+function circle(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=col;ctx.fill()}
+function glow(x,y,r,col){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');circle(x,y,r,g)}
+function line(a,b,col,w=1){path([a,b],col,false,w)}
+function lens(eye,goal,f){const z=unit(sub(goal,eye)),x=unit(cross(z,[0,1,0])),y=cross(x,z);cam={eye,x,y,z,f:f*min(H,W/2.03),cy:H*.51}}
+function project(p){const d=sub(p,cam.eye),z=dot(d,cam.z),k=cam.f/max(z,.03);return [W/2+k*dot(d,cam.x),cam.cy-k*dot(d,cam.y),z]}
+function pt(p){const a=project(p);return [a[0],a[1]]}
+function world(poly,col,stroke){let ps=poly.map(project);if(ps.some(a=>a[2]<.05))return;let ps2=ps.map(a=>a.slice(0,2));path(ps2,col);if(stroke)path([...ps2,ps2[0]],stroke,false,1)}
+function line3(a,b,c,w=1){if(project(a)[2]>.08&&project(b)[2]>.08)line(pt(a),pt(b),c,w)}
+function backdrop(){
+ seed=4971;
+ const u=H/540, drift=cam.z[0]*W*.15,sky=ctx.createLinearGradient(0,0,0,H*.74);
+ sky.addColorStop(0,'#427378');sky.addColorStop(.39,'#acc3a7');sky.addColorStop(.68,'#f7d093');sky.addColorStop(1,'#c4a880');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const sx=W*.59-drift,sy=H*.256;
+ glow(sx,sy,180*u,'#ffdea3d9');circle(sx,sy,46*u,'#fff2c0');
+ for(let i=0;i<47;i++){let x=rnd()*W,y=H*(.12+rnd()*.32),len=(30+rnd()*230)*u;path([[x-len,y],[x,y-rnd()*4*u],[x+len*.4,y+1],[x-len*.7,y+u]],'#ffe8b028')}
+ for(let i=0;i<7;i++){let x=sx+u*(68+i*23)+t*.07,y=sy+(-.4-rnd())*27*u,v=3+2*sin(.15*t+i);path([[x-10*u,y-u*v],[x-3*u,y-1],[x,y+2*u],[x+4*u,y-u],[x+10*u,y-u*v],[x+3*u,y+2*u],[x,y+4*u]],'#344d49')}
+ function pine(x,y,h,col){path([[x-h*.035,y],[x,y-h],[x+h*.035,y]],col);for(let j=0;j<5;j++){let a=h*(.15+j*.035),b=y-h*(.97-j*.14);path([[x,b],[x-a*.5,b+h*.19],[x-a,b+h*.32],[x,b+h*.26],[x+a,b+h*.31],[x+a*.3,b+h*.17]],col)}}
+ function pagoda(x,y,h,col){for(let i=0;i<5;i++){let yy=y-i*h*.183,w=h*(.268-.028*i);ctx.fillStyle=col;ctx.fillRect(x-w*.5,yy-h*.18,w,h*.224);for(let k=-1;k<=1;k++){ctx.fillStyle='#ffe195a9';ctx.fillRect(x+w*k*.3-1,yy-h*.08,h*.032,h*.065)}
+ path([[x-w*1.2,yy-h*.24],[x-w*.87,yy-h*.2],[x-w*.3,yy-h*.33],[x,yy-h*.41],[x+w*.3,yy-h*.33],[x+w*.87,yy-h*.2],[x+w*1.2,yy-h*.24],[x+w*.95,yy-h*.13],[x-w*.95,yy-h*.13]],col)}
+ line([x,y-h],[x,y-1.35*h],col,2*u);circle(x,y-1.23*h,2.8*u,col)}
+ for(let layer=0;layer<4;layer++){
+  const ink=['#93a99d','#6b918b','#48767a','#2c555b'][layer],o=drift*(1+layer*.52);
+  let ridge=x=>{let q=(x+o)/W;return H*(.31+layer*.09+.048*sin(18*q+layer)+.07*cos(12*q+layer*1.4)+.024*cos(42*q+layer)+.015*sin(94*q)+.074*cos((q-.46)*6))};
+  let p=[];for(let x=-2;x<=W+5;x+=4)p.push([x,ridge(x)+rnd()*6*u]);path([[0,H],...p,[W,H]],ink);
+  if(layer===1||layer===2){let x=W*(layer===1?.915:.24)-o;pagoda(x,ridge(x)+6*u,layer===1?77*u:53*u,ink)}
+  if(layer>=2)for(let i=0;i<110;i++){let x=rnd()*W;pine(x,ridge(x)+10*u,(10+rnd()**2*44)*u,ink)}
+  let fog=ctx.createLinearGradient(0,H*(.25+layer*.09),0,H*(.55+layer*.09));fog.addColorStop(0,'#ebd5a000');fog.addColorStop(1,layer===3?'#81a5a5':'#ebd9b4bf');ctx.fillStyle=fog;ctx.fillRect(0,0,W,H);
+ }
+}
+function floor(){
+ const ground=ctx.createLinearGradient(0,H*.39,0,H);ground.addColorStop(0,'#9fafa1');ground.addColorStop(.45,'#758f86');ground.addColorStop(1,'#2c4851');
+ // Draw continuous stone in front of the far parapet.
+ let corners=[[-14,0,-4.2],[6,0,-4.2],[6,0,12],[-14,0,12]],floorPoly=[];
+ for(let i=0;i<4;i++){
+  let a=corners[i],b=corners[(i+1)%4],z=project(a)[2],d=project(b)[2],near=.14;
+  if(z>=near)floorPoly.push(pt(a));
+  if((z<near)!==(d<near))floorPoly.push(pt(lerp(a,b,(near-z)/(d-z))));
+ }
+ path(floorPoly,ground);
+ seed=765;
+ for(let x=-9;x<6;x++)for(let z=-4;z<5;z++){
+ const v=rnd();world([[x,0,z],[x+1,0,z],[x+1,0,z+1],[x,0,z+1]],v>.6?'#edddaa0b':'#132d3509','#183f4635')}
+ for(let r of [1.43,1.48,3.06,3.15])for(let i=0;i<90;i++){
+ let p=n=>[r*sin(tau*n/90),.008,r*cos(tau*n/90)];line3(p(i),p(i+1),'#ffe3a56e',H*.002)}
+ for(let i=0;i<24;i++){let ang=i*PI/12;line3([3.04*sin(ang),.01,3.04*cos(ang)],[2.84*sin(ang),.01,2.84*cos(ang)],'#efd49d91',H*.005)}
+ for(let i=0;i<90;i++){let x=rnd()*10-5,z=rnd()*6-3;world([[x,.02,z],[x+.06,.02,z+.09],[x+.13,.02,z+.05],[x+.07,.02,z]],i%2?'#d29f58ac':'#703f319c')}
+ for(let j=-6;j<4;j++){
+ const x=j*1.5;
+ for(let y of [.135,.53])box([x+.75,y,-4.1],[1.52,.085,.13],'#486465');
+ box([x,.38,-4.1],[.19,.76,.19],'#435e60');box([x,.72,-4.1],[.28,.10,.27],'#9c9e87');
+ if(j%3==0){box([x,.98,-4.1],[.21,.44,.21],'#ffca73');box([x,1.23,-4.1],[.44,.09,.44],'#33474b');box([x,1.32,-4.1],[.24,.11,.24],'#4b5d5d')}
+ }
+ for(let j=0;j<=6;j++){
+  let z=-4.1+j*1.5;
+  for(let y of [.135,.53])box([6,y,z+.75],[.13,.085,1.52],'#486465');
+  box([6,.38,z],[.19,.76,.19],'#435e60');box([6,.72,z],[.28,.10,.27],'#9c9e87');
+  if(j%3==0){box([6,.98,z],[.21,.44,.21],'#ffca73');box([6,1.23,z],[.44,.09,.44],'#33474b');box([6,1.32,z],[.24,.11,.24],'#4b5d5d')}
+ }
+ flush();
+ for(let j=-3;j<=3;j+=3){let q=project([j*1.5,.98,-4.1]);if(q[2]>0)glow(q[0],q[1],H*.076,'#ffe68a93')}
+}
+const ex=[1,0,0],ey=[0,1,0],ez=[0,0,1],basis=[ex,ey,ez];
+function shade(hex,k){let n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,n>>8&255,n&255].map((a,i)=>clamp(Math.round(a*k+(k<1?[0,5,9][i]:0)),0,255)).join(',')+')'}
+function box(c,size,col,ax=basis){
+ const v=ax.map((a,i)=>mul(a,size[i]/2));
+ for(let i=0;i<3;i++){
+  let sign=dot(sub(cam.eye,c),ax[i])>0?1:-1,n=mul(ax[i],sign),p=add(c,mul(v[i],sign)),r=v[(i+1)%3],s=v[(i+2)%3];
+  let poly=[sub(sub(p,r),s),add(sub(p,s),r),add(add(p,r),s),add(sub(p,r),s)].map(project);
+  if(poly.some(q=>q[2]<.1))continue;
+  let k=.91+n[1]*.32-n[2]*.045+n[0]*.15;
+  shapes.push([dot(sub(p,cam.eye),cam.z),poly.map(q=>q.slice(0,2)),shade(col,k)])}}
+function flush(){shapes.sort((a,b)=>b[0]-a[0]);for(let [z,p,col] of shapes){path(p,col);path([...p,p[0]],col,false,.55)}shapes=[]}
+function beam(a,b,w,d,col){let u=unit(sub(b,a)),r=unit(cross(u,abs(u[2])>.96?ex:ez));box(lerp(a,b,.5),[w,Math.hypot(...sub(a,b)),d],col,[r,u,cross(r,u)])}
+function shadow(x,z,r){
+ for(let n=1;n<6;n++){let p=[];for(let i=0;i<22;i++)p.push([x+cos(i*tau/22)*r*n/5,.01,z+.54*sin(i*tau/22)*r*n/5]);world(p,'#10212637')}}
+const hits=[41,52,71,91,134,158,182],events=[91,134,158];
+function outcome(h){return manual?results[h]?.kind:(h===91?'boost':'parry')}
+function counter(){return outcome(134)==='parry'&&outcome(158)==='parry'}
+function curve(t,keys){for(let i=1;i<keys.length;i++){let [a,x]=keys[i-1],[b,y]=keys[i];if(t<=b)return mix(x,y,smooth(a,b,t))}return keys.at(-1)[1]}
+function choreo(t){
+ let px=-2.22+2.33*(smooth(32,41,t)-smooth(93,105,t)),bx=2.14-2.31*(smooth(119,133,t)-smooth(183,198,t));
+ let recoil=0,dodge=0,guard=0,stagger=0;
+ for(let h of hits){if(h===182&&!counter())continue;
+  let d=t-h,impact=d>=0?sin(clamp(d/8)*PI):0;
+  if(h===134||h===158){
+   if(outcome(h)==='dodge')dodge+=smooth(-4,0,d)-smooth(0,7,d);
+   else if(outcome(h)==='parry'){guard+=smooth(-3,0,d)-smooth(1,6,d);stagger+=impact*.14}
+   else recoil+=impact*.34;
+  }else stagger+=impact*(h===182?.68:h===91&&outcome(91)==='boost'?.43:.19);
+ }
+ let react=counter()?smooth(166,181,t)-smooth(184,198,t):0;
+ let pa=curve(t,[[0,.95],[26,.78],[36,1.81],[41,.04],[45,-.49],[49,-.43],[52,.02],[58,1.19],[64,1.67],[71,.08],[75,-.53],[80,1.12],[85,2.02],[88,1.92],[91,-.03],[95,-.52],[106,.72],[164,.73],[175,counter()?1.92:.81],[182,counter()?0:.77],[187,counter()?-.46:.8],[199,.9],[220,.94]]);
+ let ba=curve(t,[[0,.67],[106,.79],[119,1.62],[129,1.78],[134,-.04],[138,-.52],[142,-.44],[149,2.14],[154,2.02],[158,.02],[162,-.49],[170,1.16],[187,.92],[197,.63],[220,.74]]);
+ let thrust=pulse(t-41,6)+pulse(t-52,6)+pulse(t-71,7)+pulse(t-91,7)+react;
+ let dash=smooth(32,37,t)-smooth(39,45,t)+smooth(94,98,t)-smooth(99,106,t);
+ const p={x:px-recoil-.64*dodge+.16*react,z:.08+.4*dodge,s:1,ang:mix(pa,1.37,guard)-dodge*.6,lean:.04+.22*thrust-.72*recoil-.26*dodge+.09*guard+.15*dash,reach:.5+thrust*.16+guard*.17,step:dash*.13+.11*thrust,sg:1};
+ const b={x:bx+stagger,z:-.09,s:1.17,ang:ba-stagger*.49,lean:.06+.23*(pulse(t-134,6)+pulse(t-158,6))-.48*stagger,reach:.46,step:.08+.11*pulse(t-134,9),sg:-1};
+ return {p,b}
+}
+function fighter(o,boss){
+ let {x,z,s,sg,lean,ang,reach,step}=o;
+ const ink=boss?'#262934':'#163644',coat=boss?'#77392c':'#20877e',edge=boss?'#e69643':'#74d7b9',gold=boss?'#ffbe66':'#efd283',skin=boss?'#35323a':'#edb882',hair='#15242d',light=boss?'#ffdd80':'#cef4df';
+ const pos=(a,h,d)=>[x+sg*s*a,h*s,z+d*s];
+ let bend=step*.7+abs(lean)*.27+.012*sin(.13*t);
+ const body=(a,h,d)=>pos(a+lean*(h-.74),h-bend,d);
+ const cube=(a,h,d,w,v,l,c)=>box(body(a,h,d),[w*s,v*s,l*s],c);
+ for(let k of [-1,1]){
+  let u=k*(.28+step),foot=pos(u,.09,-k*.153),knee=pos(u*.63+.102,.445-bend*.65,-k*.14),hip=body(0,.85,-k*.127);
+  box(foot,[s*.32,s*.18,s*.21],ink);beam(foot,knee,.192*s,.195*s,ink);
+  beam(lerp(foot,knee,.72),lerp(foot,knee,.85),.2*s,.20*s,gold);
+  beam(knee,hip,.216*s,.21*s,coat);
+ }
+ cube(0,1.075,0,.39,.645,.532,coat);
+ cube(-.08,.785,0,.40,.225,.56,ink);cube(.02,.916,0,.44,.118,.59,ink);cube(.02,.96,0,.46,.04,.602,gold);
+ cube(.221,.91,0,.076,.1,.13,gold);cube(-.17,1.23,0,.18,.376,.56,ink);
+ for(let j=0;j<3;j++)cube(.157-j*.061,1.304-j*.119,.268,.113,.115,.035,j===0?gold:edge);
+ cube(0,1.45,0,.43,.12,.56,ink);
+ // The head, crown and cloth turn with the feet.
+ cube(.016,1.729,0,.54,.54,.55,skin);cube(-.089,1.77,0,.38,.51,.575,hair);
+ cube(.008,1.96,0,.59,.18,.607,hair);cube(.235,1.836,0,.134,.129,.59,hair);
+ for(let k of [-1,1]){cube(.294,1.735,k*.129,.034,.062,.087,boss?light:hair);cube(.115,1.77,k*.277,.10,.259,.038,hair)}
+ if(boss){
+  cube(.284,1.56,0,.085,.192,.5,ink);cube(.021,1.953,0,.644,.064,.67,gold);
+  cube(-.029,2.09,0,.43,.147,.48,'#40353a');cube(0,2.188,0,.233,.091,.27,gold);
+  for(let k of [-1,1]){let a=body(.043,1.94,k*.29),b=body(.07,2.12,k*.43),c=body(-.096,2.38,k*.49);beam(a,b,.109*s,.104*s,gold);beam(b,c,.066*s,.07*s,gold)}
+  cube(0,1.472,0,.526,.1,.62,coat);
+ }else{
+  cube(-.116,2.108,0,.254,.19,.27,hair);cube(-.109,2.058,0,.27,.058,.28,gold);
+  cube(-.273,1.52,0,.205,.48,.395,hair);cube(-.308,1.29,-.052,.124,.246,.282,hair);
+ }
+ for(let k of [-1,1]){
+  let a=body(-.24,1.42,k*.208),b=body(-.59-.26*step,1.26+k*.058+.067*sin(t*.16),k*.18),c=body(-.93-.4*step,.965+.114*sin(t*.13+k)+step,k*.115);
+  beam(a,b,.049*s,.109*s,coat);beam(b,c,.038*s,.112*s,k==1?edge:coat)
+ }
+ let center=body(reach,1.13,.235),dir=[sg*cos(ang),sin(ang),0],perp=[-sg*sin(ang),cos(ang),0],shaft=(l,b=0)=>add(center,add(mul(dir,l*s),mul(perp,b*s)));
+ let end=boss?1.08:1.34;
+ beam(shaft(-.89),shaft(end-.43),.063*s,.063*s,boss?'#572f29':'#472d24');
+ for(let i of [-.89,-.33,.38,end-.48])beam(shaft(i),shaft(i+.07),.088*s,.088*s,gold);
+ for(let k of [-1,1]){
+  let shoulder=body(0,1.338,.325*k),hand=shaft(-k*.212),elbow=lerp(shoulder,hand,.45);elbow[1]-=.186*s;elbow[2]+=k*.124*s;
+  beam(shoulder,elbow,.199*s,.217*s,coat);beam(elbow,hand,.171*s,.181*s,ink);beam(lerp(elbow,hand,.58),lerp(elbow,hand,.72),.188*s,.193*s,gold);
+  box(hand,[s*.16,s*.175,s*.177],boss?ink:skin);
+  box(shoulder,[s*.309,s*.22,s*.216],boss?'#514240':coat);box(add(shoulder,[0,.075*s,0]),[s*.337,s*.054,s*.233],gold)
+ }
+ for(let i=0;i<6;i++){
+  let h=(end-.43)+i*.09,m=i<4?.087+i*.022:.145-(i-3)*.046,w=boss?m*1.35:m,off=.019*i-.008*(i-2)**2;
+  box(shaft(h,off),[.108*s,w*2*s,.077*s],boss?'#bc6444':'#499a9b',[dir,perp,ez]);
+  box(shaft(h,off-w),[.108*s,.045*s,.081*s],light,[dir,perp,ez])
+ }
+ flush();
+ return shaft(end)
+}
+function camera(){
+ const push=smooth(28,42,t)-smooth(94,108,t),guard=smooth(109,122,t)-smooth(185,204,t),finish=counter()?smooth(164,177,t)-smooth(183,197,t):0;
+ let ar=clamp(1.97-W/H,0,.65),focus=[-.82+1.91*push-.34*guard,1.23+.09*push+.115*finish,.06];
+ let eye=[-5.42+4.97*push+3*guard+2.27*finish,1.94-.36*push-.36*guard-.65*finish,2.74+2.47*push+2.25*guard-.36*finish];
+ if(stable){eye=[-.68,2.14,6.6];focus=[0,1.16,0]}
+ let hit=0;if(!stable)for(let h of hits)if(h!==182||counter())hit+=pulse(t-h,3.2)*(h===182?.075:.034);
+ lens(eye,focus,(stable?1.25:1.24+push*.102+guard*.09-finish*.032+hit)*(1+ar*.24))
+}
+function blade(o){let v=o.ang;return [o.x+o.sg*o.s*(o.reach+o.lean*.39+(o.sg>0?1.34:1.08)*cos(v)),o.s*(1.13-o.step*.7-abs(o.lean)*.27+(o.sg>0?1.34:1.08)*sin(v)),o.z+.235*o.s]}
+function trail(h,b){
+ let key=b?'b':'p',points=[],edge=[];
+ for(let i=0;i<15;i++){let n=t-i*.235,o=choreo(n)[key],a=blade(o);
+  points.push(pt(a));edge.push(pt(add(a,[-o.sg*cos(o.ang)*.35,-sin(o.ang)*.35,0])))}
+ ctx.save();ctx.globalAlpha=pulse(t-h-1,5)*.83;
+ path([...points,...edge.reverse()],b?'#ffac5469':'#8cffe87a');path(points,b?'#ffd398':'#cdfded',false,4*scale);ctx.restore()
+}
+function sparks(h,b){
+ let d=t-h,pr=outcome(h),gold=b&&pr==='parry',miss=b&&!pr||pr==='miss',col=gold?'#ffdf80':miss?'#ff6644':'#94ffea';
+ if(b&&pr==='dodge')return;
+ let p=choreo(h),v=pt(blade(b?p.b:p.p));
+ if(gold)v=pt([p.p.x+.9,1.16,.3]);
+ let [x,y]=v;
+ seed=8308;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(1-d/8)**2;
+ let r=(gold?137:h===182?160:95)*scale;glow(x,y,r,col);circle(x,y,6*scale,'#fffce0');
+ for(let i=0;i<29;i++){let a=rnd()*tau,s=r*(.1+1.4*rnd())*(d*.24+.16),vx=s*cos(a),vy=s*sin(a);line([x+vx*.5,y+vy*.5],[x+vx,y+vy+scale*.5*d*d],col,scale*rnd()*4)}
+ ctx.restore()
+}
+function frame(){
+ camera();backdrop();floor();
+ const {p,b}=choreo(t);shadow(p.x,p.z,.85);shadow(b.x,b.z,1.13);
+ let near=project([b.x,1,b.z])[2]<project([p.x,1,p.z])[2];
+ if(near){fighter(p,false);fighter(b,true)}else{fighter(b,true);fighter(p,false)}
+ for(let h of hits){
+ if(h===182&&!counter())continue;
+ let boss=h===134||h===158;
+ if(abs(t-h)<5)trail(h,boss);
+ if(t>=h&&t<h+8)sparks(h,boss)}
+ seed=259;for(let i=0;i<27;i++){
+ let x=((rnd()*W*1.4+t*(.24+rnd()*.67)*scale)%(W*1.4)-W*.12),y=((rnd()*H+t*(rnd()+.26)*scale)%H);
+ let v=(3+5*rnd())*scale;ctx.save();ctx.translate(x,y);ctx.rotate(t*.036+i);path([[-v,0],[0,-.4*v],[v*1.55,0],[.2*v,.42*v]],i%2?'#ffe190bb':'#d28044c9');ctx.restore()}
+ // Shrinking guide sits below the weapon so that it never hides the wind-up.
+ let h=events.find(n=>t>=n-13&&t<n),sz=max(13,scale*22);
+ if(h){let d=h-t,x=W/2,y=H*.702;
+ let r=sz*(1+d*.075),col=d<=(h===91?5:3)?'#ffdb80':d<=6&&h!==91?'#92ffda':'#fff2d9';
+ circle(x,y,sz*1.1,'#102b32d9');ctx.beginPath();ctx.arc(x,y,sz,0,tau);ctx.lineWidth=1.5;ctx.strokeStyle='#f5e4b6';ctx.stroke();
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.lineWidth=3;ctx.strokeStyle=col;ctx.stroke();
+ ctx.fillStyle=col;ctx.textAlign='center';ctx.font='bold '+sz+'px KaiTi';ctx.fillText(h===91?'劲':h===134?'壹':'贰',x,y+sz*.35)}
+}
+function fit(){
+ const r=canvas.getBoundingClientRect(),k=min(1.6,devicePixelRatio,1640/r.width);canvas.width=Math.round(r.width*k);canvas.height=Math.round(r.height*k);ctx.setTransform(k,0,0,k,0,0);W=r.width;H=r.height;scale=H/540;render()
+}
+const shots=[
+ [0,'候招','肩后定式','掌门在左，守山甲士在右。正式对局在这里等你选招。分镜预选偃月四式，播放后自动进入出刀。','可拖动时间轴看落点'],
+ [32,'出刀','侧移跟刀','肩后镜头滑到侧前方，让出整条刀路。四段连打只在收尾要求一次输入，失手仍保留基础攻击。','第 41、52、71、91 刻命中'],
+ [98,'读招','看敌人抬肩','甲士踏步后镜头停稳。听见刃鸣先看起手，青圈入闪避区，金圈入招架区。按慢放可练节奏。','第 127、151 刻响刃鸣'],
+ [134,'再防','第二击慢半拍','头一刀落下后别急着连按。看甲士先压低刀口再举刀，等第二声刃鸣。两次招架才能追击。','每击闪避 300 ms · 招架 150 ms'],
+ [166,'还击','双架还锋','两次都招架成功，才切低机位突出掌门这一刀。若选闪避或漏接，镜头保持原位等双方撤开。','反击只结算一次'],
+ [200,'归位','交还控制','回到原来的轴线。正式对局继续到下一次选招，切磋结束才恢复探索视角和按键。','11 秒 · 220 刻']
+];
+const keys=[...document.querySelectorAll('[data-k]')],say={boost:'催劲',dodge:'闪避',parry:'招架',miss:'过早'};
+for(let h of hits){const n=document.createElement('span');n.className='pin'+(h<91?' minor':'');n.style.left=h/2.2+'%';$('track').prepend(n)}
+for(let [n,label] of shots){
+ let b=document.createElement('button');b.innerHTML='<b>'+(n/20).toFixed(2)+'</b>'+label;b.onclick=()=>scrub(n);$('chapters').append(b)}
+function describe(){
+ let h=events.find(n=>t>=n-13&&t<n),last=events.filter(n=>n<=t).pop(),f=outcome(last);
+ if(t>=166){
+  if(manual&&t>=200)return events.map(n=>say[outcome(n)]||(n===91?'平斩':'受击')).join(' · ');
+  return t>=200?'收势　·　重回选招':counter()?'双架成功　·　回身反击':'未连架　·　双方收势'
+ }
+ if(h){
+  let d=h-t;
+  if(manual&&results[h])return say[results[h].kind]+'　·　已提交';
+  if(h===91)return d<=5?'催劲　·　现在':'收刀蓄势　·　准备催劲';
+  return d<=3?'招架或闪避':d<=6?'可闪避　·　稍后招架':h===134?'第一击　·　看抬肩':'第二击　·　看刀尖'
+ }
+ if(last&&t-last<8){
+  return (say[f]||(last===91?'平斩':'受击'))+(last===91?'　·　落刀':f==='parry'?'　·　铮！':f==='dodge'?'　·　避开':'　·　未防住')
+ }
+ return t<32?'偃月四式　／　锁定守山甲士':t<78?'横斩　·　回削　·　旋刺':t<118?'守山甲士　／　将出二连斩':t<134?'踏步起手　·　看刀势':'刀势停顿　·　等第二击'
+}
+function render(){
+ frame();
+ let i=shots.findLastIndex(v=>t>=v[0]),s=shots[i];
+ $('order').textContent=t>=98&&t<166?'甲士　›　掌门　›　甲士':'掌门　›　甲士　›　掌门';
+ $('phase').textContent=i===4&&!counter()?'双方收势':s[2];$('tag').textContent=manual?'试招中':'自动演示';
+ $('call').textContent=describe();
+ $('play').textContent=running?'Ⅱ 暂停':t>=220?'↻ 重播':'▶ 播放';
+ $('seek').value=t;$('time').textContent=(t/20).toFixed(2)+' / 11 s';$('bar').style.width=t/2.2+'%';
+ $('trial').textContent=manual?'重新试招':'亲自试招';
+ $('keys').classList.toggle('auto',!manual||t>=166);
+ for(let key of keys){let attack=key.dataset.k==='KeyF';key.classList.toggle('off',!manual||t>=166||attack!==(t<99));
+  key.classList.toggle('on',events.some(h=>h>t&&t>=h-(attack?5:key.dataset.k==='KeyK'?3:6)&&(h===91)===attack&&!results[h]))}
+ Array.from($('chapters').children).forEach((b,j)=>b.classList.toggle('active',i===j));
+ $('heading').textContent=manual?(t>=200?'试招结果':'练习中'):s[2];
+ $('note').textContent=manual?(t<99?'看到「劲」字圆环变金时按 F 催劲。接着用空格闪避，或按 K 招架两刀。每击只收一次按键。':t<166?'空格闪避较宽松，K 招架收得更晚。每刀前先听刃鸣，金圈亮起再招架。':counter()?'两刀都架住了。反击由整组防守触发，和第四刀是否催劲无关。':'闪避能避伤，只有两次精准招架可反击。点击重新试招，或开慢放练习。'):s[3];
+ $('stat').textContent=manual?events.map((n,i)=>['劲','壹','贰'][i]+' '+(results[n]?say[results[n].kind]+' −'+Math.round((n-results[n].at)*50)+'ms':t>=n?(n===91?'平斩':'受击'):'…')).join('　'):s[4]
+}
+let ac;
+function noise(kind){
+ if(!ac||muted)return;
+ const cue=kind==='cue',metal=kind==='metal',tone=ac.createOscillator(),env=ac.createGain(),now=ac.currentTime;
+ tone.type=cue||metal?'sine':'triangle';tone.frequency.value=cue?2480:metal?1510:165;
+ tone.frequency.exponentialRampToValueAtTime(cue?1330:metal?1150:39,now+.103);
+ env.gain.setValueAtTime(.0001,now);env.gain.exponentialRampToValueAtTime(cue?.068:metal?.09:.14,now+.004);env.gain.exponentialRampToValueAtTime(.0001,now+(metal?.32:.15));tone.connect(env);env.connect(ac.destination);tone.start();tone.stop(now+.35)
+}
+let start=0,origin=0,raf;
+function pause(){running=false;cancelAnimationFrame(raf);render()}
+function scrub(n){manual=false;results={};t=+n;pause()}
+function advance(){
+ let before=t;t=min(220,origin+(performance.now()-start)/(slow?100:50));
+ for(let n of [84,127,151,...hits])if(before<n&&n<=t&&(n!==182||counter()))noise(!hits.includes(n)?'cue':(outcome(n)==='parry'||n===182)?'metal':'impact');
+}
+function loop(){if(!running)return;advance();if(t>=220)running=false;render();if(running)raf=requestAnimationFrame(loop)}
+function run(){cancelAnimationFrame(raf);origin=t;start=performance.now();running=true;loop()}
+function press(code){
+ if(!manual||!running)return;advance();
+ let h=events.find(n=>t>=n-13&&t<n);
+ if(!h||results[h]||(code==='KeyF')!==(h===91))return;
+ let kind=code==='KeyF'?'boost':code==='Space'?'dodge':'parry';
+ let size={boost:5,dodge:6,parry:3}[kind];results[h]={at:t,kind:h-t<=size?kind:'miss'};render()
+}
+$('play').onclick=()=>{if(running)return pause();if(t>=220)scrub(0);run()};
+$('seek').oninput=e=>scrub(e.target.value);
+$('trial').onclick=()=>{t=60;manual=true;results={};run()};
+$('sound').onclick=()=>{if(!ac)ac=new AudioContext();ac.resume();muted=!muted;$('sound').textContent=muted?'音效 关':'音效 开';$('sound').setAttribute('aria-pressed',!muted);noise('cue')};
+$('steady').onclick=()=>{stable=!stable;$('steady').setAttribute('aria-pressed',stable);render()};
+$('steady').setAttribute('aria-pressed',stable);
+$('speed').onclick=()=>{slow=!slow;$('speed').setAttribute('aria-pressed',slow);if(running)run()};
+keys.forEach(k=>{k.onpointerdown=e=>{e.preventDefault();press(k.dataset.k)};k.onclick=e=>{if(!e.detail)press(k.dataset.k)}});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(manual&&running&&['Space','KeyK','KeyF'].includes(e.code)){e.preventDefault();if(!e.repeat)press(e.code)}
+ if(e.code==='Escape'&&running)pause()
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+$('read').onclick=()=>{pause();$('plan').open=true};if(location.hash==='#plan')$('plan').open=true;new ResizeObserver(fit).observe(canvas);fit();
+</script></html>

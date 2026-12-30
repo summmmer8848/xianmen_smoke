@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "xianmen:block/court/garden_hanart_mod_beikaomuyi",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "xianmen:block/court/garden_hanart_mod_beikaomuyi",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "xianmen:block/court/garden_hanart_mod_beikaomuyi",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "xianmen:block/court/garden_hanart_mod_beikaomuyi",
+      "y": 90
+    }
+  }
+}

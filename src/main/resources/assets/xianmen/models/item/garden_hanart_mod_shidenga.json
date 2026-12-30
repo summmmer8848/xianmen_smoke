@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_hanart_mod_shidenga",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -2.724,
+        0
+      ],
+      "scale": [
+        0.4095,
+        0.4095,
+        0.4095
+      ]
+    }
+  }
+}

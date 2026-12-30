@@ -1,0 +1,8 @@
+{
+  "performance": {
+    "chunk_builder_threads": 2
+  },
+  "quality": {
+    "leaves_quality": "FANCY"
+  }
+}

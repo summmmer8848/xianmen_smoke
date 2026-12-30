@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.xianmen.sect.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SkyClouds", "NewSummit", "SummitPack"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

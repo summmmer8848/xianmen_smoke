@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_cultivation:qi_powder"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "xianmen_cultivation:vein_crystal"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:foundation_pill"
+  }
+}

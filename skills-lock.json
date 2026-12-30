@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "lumenfx-vfx": {
+      "commit": "6ec20236d90b799c646ea6341d67d2e21b784fef",
+      "computedHash": "92578862a858e44a3b4632e3a85a6db84ee40026b7fad77d443febaafe6d785f",
+      "skillPath": "skills/lumenfx-vfx/SKILL.md",
+      "source": "kltyton/LumenFX",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

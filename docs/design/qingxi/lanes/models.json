@@ -1,0 +1,666 @@
+{
+  "2": {
+    "name": "清溪城 · 望楼 · 上阁",
+    "source": "05ff79ef",
+    "base": 0,
+    "notes": "取望楼上阁，移除高石台与检修夹层",
+    "id": "75d26d6e-f72e-4165-a5d0-c4713b00064f"
+  },
+  "3": {
+    "name": "清溪城 · 池书宅",
+    "source": "e3cbdd31",
+    "base": 1,
+    "notes": "",
+    "id": "ca4ecce2-b6c9-497b-99cb-d1512a97d914"
+  },
+  "4": {
+    "name": "清溪城 · 府学",
+    "source": "15295ca2",
+    "base": 0,
+    "notes": "",
+    "id": "6c9e50f5-f112-4fb5-bbe8-4b7f61b87d35"
+  },
+  "5": {
+    "name": "清溪城 · 水巷别院",
+    "source": "9f3952f0",
+    "base": 3,
+    "notes": "",
+    "id": "ae96cc82-0868-4b07-ac03-dd64c67e2bf7"
+  },
+  "6": {
+    "name": "清溪城 · 北镖局",
+    "source": "2cb80475",
+    "base": 0,
+    "notes": "",
+    "id": "5d9d4675-0174-4df7-be46-b5c4370a93a3"
+  },
+  "7": {
+    "name": "清溪城 · 竹驿",
+    "source": "11329491",
+    "base": 0,
+    "notes": "",
+    "id": "0fb7ccd2-a16e-4845-866c-4e72ccf6a26e"
+  },
+  "8": {
+    "name": "清溪城 · 商队客栈",
+    "source": "b0e797e3",
+    "base": 0,
+    "notes": "",
+    "id": "e328f348-04ef-4788-88a8-786eb8b362c2"
+  },
+  "9": {
+    "name": "清溪城 · 巡防",
+    "source": "dc41d1bf",
+    "base": 1,
+    "notes": "",
+    "id": "65036801-a906-44d1-a8e0-8a364794d281"
+  },
+  "10": {
+    "name": "清溪城 · 铁铺",
+    "source": "a65ecb2b",
+    "base": 0,
+    "notes": "",
+    "id": "af3ba5d0-7649-4b75-8606-3e689d64e4e5"
+  },
+  "11": {
+    "name": "清溪城 · 修具",
+    "source": "ff75d9e1",
+    "base": 0,
+    "notes": "",
+    "id": "d92c0513-59af-41e8-b2f6-1d402484d4e3"
+  },
+  "12": {
+    "name": "清溪城 · 听雨酒楼",
+    "source": "f7b80478",
+    "base": 1,
+    "notes": "首层挑空，去除第11层内夹板，保留环梁",
+    "id": "e892241a-e3ad-4842-bfca-10891b43612a"
+  },
+  "13": {
+    "name": "清溪城 · 酿坊",
+    "source": "15a7c818",
+    "base": 0,
+    "notes": "",
+    "id": "e7ad14c6-f02f-4826-9b6e-eb49afa87a0d"
+  },
+  "14": {
+    "name": "清溪城 · 票号",
+    "source": "39da68ea",
+    "base": 1,
+    "notes": "",
+    "id": "e5e216bb-6136-4ad3-9bfd-f5c3efabc2cc"
+  },
+  "15": {
+    "name": "清溪城 · 药铺",
+    "source": "c3f877ce",
+    "base": 0,
+    "notes": "",
+    "id": "24363351-e23b-42b3-88d0-50c23daf8bd8"
+  },
+  "16": {
+    "name": "清溪城 · 曲茶楼",
+    "source": "98b7f45a",
+    "base": 0,
+    "notes": "",
+    "id": "354215f4-db67-4e9b-8db3-2ec2d8861668"
+  },
+  "17": {
+    "name": "清溪城 · 布棚",
+    "source": "176e0235",
+    "base": 0,
+    "notes": "",
+    "id": "b7f59bf9-be60-4994-8ea4-e94c96dabd91"
+  },
+  "18": {
+    "name": "清溪城 · 汤铺",
+    "source": "b0eb085b",
+    "base": 0,
+    "notes": "",
+    "id": "01782113-c4f5-4b1b-8fe3-8b0cf96730dd"
+  },
+  "19": {
+    "name": "清溪城 · 钟鼓楼",
+    "source": "9bb71c60",
+    "base": 0,
+    "notes": "",
+    "id": "5f207516-e210-42cd-8260-8d088c36504e"
+  },
+  "20": {
+    "name": "清溪城 · 东廊桥",
+    "source": "0e6ac487",
+    "base": 0,
+    "notes": "原长宽，桥头整格台阶换为朝向桥心的楼梯",
+    "id": "762fca44-26aa-415d-9a41-9c74eb5892f5"
+  },
+  "21": {
+    "name": "清溪城 · 菜市桥",
+    "source": "325f9de4",
+    "base": 0,
+    "notes": "原长宽，桥头整格台阶换为朝向桥心的楼梯",
+    "id": "50cb60fa-09f9-4daf-82b4-13fdc8622604"
+  },
+  "22": {
+    "name": "清溪城 · 菜园",
+    "source": "858ac2ab",
+    "base": 0,
+    "notes": "",
+    "id": "4b924151-3aaf-46ce-ad5b-76b0963f6e80"
+  },
+  "23": {
+    "name": "清溪城 · 粮庄",
+    "source": "12f4ee95",
+    "base": 0,
+    "notes": "",
+    "id": "39832dc7-b34b-4a00-a993-6fbea97a8bb5"
+  },
+  "24": {
+    "name": "清溪城 · 竹里院",
+    "source": "08def673",
+    "base": 0,
+    "notes": "",
+    "id": "e742453b-1d41-48c7-a58a-1c26d57840dc"
+  },
+  "25": {
+    "name": "清溪城 · 织造会",
+    "source": "34f2f40b",
+    "base": 0,
+    "notes": "",
+    "id": "eb4eb059-0028-4310-8f03-fa937b3c6467"
+  },
+  "26": {
+    "name": "清溪城 · 南铺",
+    "source": "d88f0a62",
+    "base": 0,
+    "notes": "",
+    "id": "c3625737-dfed-4e5c-bc04-80500ed4492e"
+  },
+  "27": {
+    "name": "清溪城 · 绸铺",
+    "source": "09c10a8e",
+    "base": 0,
+    "notes": "",
+    "id": "cd4ec24c-722d-4c73-ad2d-21f77f2940a5"
+  },
+  "28": {
+    "name": "清溪城 · 染布行",
+    "source": "8e79c320",
+    "base": 0,
+    "notes": "",
+    "id": "0dae6a76-20a4-463b-a3b7-3ff9743e4685"
+  },
+  "29": {
+    "name": "清溪城 · 樱木花船",
+    "source": "f0e08938",
+    "base": 4,
+    "notes": "船舷留双格登船口",
+    "id": "b26cd5c5-6dfd-4006-b182-7aa84fd371f2"
+  },
+  "30": {
+    "name": "清溪城 · 里坊院",
+    "source": "5cf04fd0",
+    "base": 0,
+    "notes": "",
+    "id": "5df4ce78-b769-4d7f-bf6c-640d92507ecd"
+  },
+  "31": {
+    "name": "清溪城 · 书院",
+    "source": "18bfbac1",
+    "base": 0,
+    "notes": "",
+    "id": "1bdc7680-5649-4cda-b835-a2dcf21867f3"
+  },
+  "33": {
+    "name": "清溪城 · 井亭",
+    "source": "b69b6900",
+    "base": 0,
+    "notes": "",
+    "id": "3781a5b6-cf85-497b-a2e2-441ff8b63365"
+  },
+  "34": {
+    "name": "清溪城 · 听曲亭",
+    "source": "3b173f48",
+    "base": 0,
+    "notes": "",
+    "id": "ff0bbbf3-0880-41ab-bcfa-c133ed0b2767"
+  },
+  "35": {
+    "name": "清溪城 · 河楼",
+    "source": "c7c90696",
+    "base": 1,
+    "notes": "首层挑空，去除第8层内夹板，保留环梁",
+    "id": "9b4a429e-fe3e-4566-be66-d4d154b21550"
+  },
+  "36": {
+    "name": "清溪城 · 东巡楼",
+    "source": "4a72fc3b",
+    "base": 2,
+    "notes": "首层挑空，去除第10层内夹板，保留环梁",
+    "id": "fe460c90-5095-4d71-91e1-3def5271a91a"
+  },
+  "37": {
+    "name": "清溪城 · 南市楼",
+    "source": "b59c41f5",
+    "base": 0,
+    "notes": "",
+    "id": "5ab3e193-e897-445b-8da1-aff7da0a4f2f"
+  },
+  "38": {
+    "name": "清溪城 · 彩铺",
+    "source": "d50e5c1a",
+    "base": 2,
+    "notes": "",
+    "id": "445100fe-a87e-466d-9716-0012b9a6562c"
+  },
+  "39": {
+    "name": "清溪城 · 会馆",
+    "source": "765f06dd",
+    "base": 0,
+    "notes": "",
+    "id": "14e51cdd-ed13-4a0f-8963-76181182f0d1"
+  },
+  "40": {
+    "name": "清溪城 · 坊楼",
+    "source": "4b34c164",
+    "base": 0,
+    "notes": "首层挑空，去除第8层内夹板，保留环梁",
+    "id": "62799a56-f87f-4d10-8689-749e9340c291"
+  },
+  "41": {
+    "name": "清溪城 · 祠堂",
+    "source": "d058e0ec",
+    "base": 0,
+    "notes": "",
+    "id": "5dfa0d38-1593-423f-abad-72df16f735d5"
+  },
+  "42": {
+    "name": "清溪城 · 临江竹园",
+    "source": "8477dcaa",
+    "base": 5,
+    "notes": "",
+    "id": "3ca207bf-ff86-410b-b2c8-66d57b1bd3c9"
+  },
+  "44": {
+    "name": "清溪城 · 城主府 · 重檐正殿",
+    "source": "320bf64b",
+    "base": 0,
+    "notes": "",
+    "id": "d1c31a97-c191-421f-96c0-44faf963f4b5"
+  },
+  "59": {
+    "name": "清溪城 · 十字街演武场",
+    "source": "game/q59",
+    "base": 0,
+    "notes": "",
+    "id": "d421e238-5d83-471b-bc0e-8fe1e0f3ea4c"
+  },
+  "60": {
+    "name": "清溪城 · 南门",
+    "source": "game/q60",
+    "base": -1,
+    "notes": "",
+    "id": "8b8ac584-868a-4e31-b2d3-a2ac3f7491e8"
+  },
+  "62": {
+    "name": "清溪城 · 东门",
+    "source": "game/q62",
+    "base": -1,
+    "notes": "",
+    "id": "b06d5f1b-9c8c-43ae-a388-2551a6325d1b"
+  },
+  "63": {
+    "name": "清溪城 · 城垣角楼",
+    "source": "game/q63",
+    "base": -1,
+    "notes": "",
+    "id": "af4a0a36-d149-4510-b21b-8968df713eab"
+  },
+  "red": {
+    "name": "清溪城 · 朱幡双挑路灯",
+    "id": "de3a137a-1e08-40dd-b621-9b93a0cb9518",
+    "base": -1,
+    "source": "ModMind"
+  },
+  "ivory": {
+    "id": "5914ef71-57cc-40a0-86eb-c02f10016554",
+    "base": -1,
+    "name": "清溪城 · 月白三悬路灯 · 街檐款",
+    "source": "月白三悬路灯窄街变体"
+  },
+  "well": {
+    "name": "清溪城 · 四柱翘檐水井",
+    "id": "8c323ae0-6a0f-4179-866e-6aae4d1f9d20",
+    "base": 0,
+    "source": "ModMind"
+  },
+  "s1": {
+    "name": "清溪城 · 竹影茶摊",
+    "source": "market-v2/stall01",
+    "base": -1,
+    "notes": "",
+    "goods": [],
+    "id": "a57ac24a-e494-44b4-99cd-742aef0b40d4"
+  },
+  "s2": {
+    "name": "清溪城 · 磨刀修器",
+    "source": "market-v2/stall02",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        3,
+        3,
+        0,
+        "diamond_pickaxe",
+        true
+      ],
+      [
+        2,
+        0,
+        1,
+        "iron_axe",
+        false
+      ],
+      [
+        3,
+        0,
+        1,
+        "iron_pickaxe",
+        false
+      ],
+      [
+        4,
+        0,
+        1,
+        "iron_shovel",
+        false
+      ]
+    ],
+    "id": "6614582a-4cff-4eae-bb6e-e46b548350b9"
+  },
+  "s3": {
+    "name": "清溪城 · 炊饼摊",
+    "source": "market-v2/stall03",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        3,
+        0,
+        1,
+        "bread",
+        false
+      ],
+      [
+        4,
+        0,
+        1,
+        "cooked_chicken",
+        false
+      ]
+    ],
+    "id": "524d91a3-3a0c-48bc-b3bb-298144e83468"
+  },
+  "s4": {
+    "name": "清溪城 · 醉仙酒摊",
+    "source": "market-v2/stall04",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        2,
+        0,
+        1,
+        "cooked_porkchop",
+        false
+      ],
+      [
+        4,
+        0,
+        1,
+        "cooked_rabbit",
+        false
+      ]
+    ],
+    "id": "b881ca67-0743-435b-a415-cc870ab45ebc"
+  },
+  "s5": {
+    "name": "清溪城 · 灵草香囊",
+    "source": "market-v2/stall05",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        1,
+        0,
+        0,
+        "poppy",
+        false
+      ],
+      [
+        2,
+        0,
+        0,
+        "fern",
+        false
+      ],
+      [
+        4,
+        0,
+        0,
+        "blue_orchid",
+        false
+      ],
+      [
+        5,
+        0,
+        0,
+        "azalea",
+        false
+      ]
+    ],
+    "id": "096ccdee-5215-472a-a605-a5280ef0cc3d"
+  },
+  "s6": {
+    "name": "清溪城 · 糖画摊",
+    "source": "market-v2/stall06",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        1,
+        2,
+        1,
+        "honeycomb",
+        true
+      ],
+      [
+        2,
+        2,
+        1,
+        "sugar",
+        true
+      ],
+      [
+        3,
+        2,
+        1,
+        "honey_bottle",
+        true
+      ],
+      [
+        1,
+        0,
+        1,
+        "cookie",
+        false
+      ],
+      [
+        3,
+        0,
+        1,
+        "pumpkin_pie",
+        false
+      ]
+    ],
+    "id": "4e5b0b12-d94c-416d-b5e7-e9b75d881365"
+  },
+  "s7": {
+    "name": "清溪城 · 时蔬瓜果",
+    "source": "market-v2/stall07",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        2,
+        0,
+        1,
+        "carrot",
+        false
+      ],
+      [
+        3,
+        0,
+        1,
+        "apple",
+        false
+      ],
+      [
+        4,
+        0,
+        1,
+        "sweet_berries",
+        false
+      ]
+    ],
+    "id": "e6c99159-dccd-4ec3-bfd4-2821ca8de153"
+  },
+  "s8": {
+    "name": "清溪城 · 河鲜鱼摊",
+    "source": "market-v2/stall08",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        2,
+        0,
+        2,
+        "cod",
+        false
+      ],
+      [
+        4,
+        0,
+        2,
+        "salmon",
+        false
+      ]
+    ],
+    "id": "1ed01f26-6b32-4a97-85f4-778d00be1bb9"
+  },
+  "s9": {
+    "name": "清溪城 · 锦绣油纸伞",
+    "source": "market-v2/stall09",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        4,
+        0,
+        1,
+        "string",
+        false
+      ],
+      [
+        5,
+        0,
+        1,
+        "red_dye",
+        false
+      ],
+      [
+        6,
+        0,
+        1,
+        "cyan_dye",
+        false
+      ]
+    ],
+    "id": "d2565630-23c2-477d-ad41-a5181273c8d0"
+  },
+  "s10": {
+    "name": "清溪城 · 墨香书画",
+    "source": "market-v2/stall10",
+    "base": -1,
+    "notes": "",
+    "goods": [
+      [
+        3,
+        0,
+        1,
+        "writable_book",
+        false
+      ]
+    ],
+    "id": "6aa8801f-7671-4b09-9ccb-3a6252faccb5"
+  },
+  "lotus": {
+    "name": "清溪城 · 荷花",
+    "source": "market-v2/lotus",
+    "base": 3,
+    "notes": "",
+    "id": "89d65ec3-abf1-43a3-88a5-62e0ca1f7f7d"
+  },
+  "pine": {
+    "name": "清溪城 · 青松",
+    "source": "garden",
+    "base": -1,
+    "notes": "",
+    "id": "d6b0c26a-ef72-45a6-a33b-505dd200b85f"
+  },
+  "sakura": {
+    "name": "清溪城 · 垂樱",
+    "source": "garden",
+    "base": -1,
+    "notes": "",
+    "id": "37fbba11-a8c5-4770-9c9a-4c1631f3ef4f"
+  },
+  "elm": {
+    "name": "清溪城 · 曲榆",
+    "source": "garden",
+    "base": -1,
+    "notes": "",
+    "id": "40a666fd-db10-4407-a3e0-0b59045e2c90"
+  },
+  "wall": {
+    "name": "清溪城 · 城墙标准段",
+    "source": "city/wall",
+    "base": -1,
+    "notes": "",
+    "id": "824593b1-7f13-485c-8467-b71874d5cb5e"
+  },
+  "sluice": {
+    "name": "清溪城 · 通航水门",
+    "source": "city/watergate",
+    "base": 2,
+    "notes": "",
+    "id": "c2fb2e87-c76b-4e8e-9741-e05129fb36d6"
+  },
+  "ting": {
+    "id": "cf2b344a-351f-4893-90e0-5f55e283ca32",
+    "name": "清溪城 · 揽月书亭",
+    "base": 0,
+    "source": "用户参考图"
+  },
+  "hui": {
+    "id": "b02314c1-d220-4837-9026-dd9e46b1015a",
+    "name": "清溪城 · 徽巷小宅",
+    "base": 0,
+    "source": "用户参考图"
+  },
+  "planter": {
+    "id": "d15ba6bd-762c-47d2-9a8e-577b266dea11",
+    "name": "清溪城 · 粉墙垂荫树池",
+    "base": 0,
+    "source": "用户参考图"
+  }
+}

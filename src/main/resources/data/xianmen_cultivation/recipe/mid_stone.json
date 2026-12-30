@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_cultivation:low_stone"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:low_stone"
+  }
+}

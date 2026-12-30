@@ -1,0 +1,7 @@
+import "lumen.cdl";
+fn on_ready() {
+  signal<string>("hit0").set("T + 20");
+  signal<string>("hit1").set("T + 25");
+  signal<string>("hit2").set("T + 30");
+}
+fn main() {}

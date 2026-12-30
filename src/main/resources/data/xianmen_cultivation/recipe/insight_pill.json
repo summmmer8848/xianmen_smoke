@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_cultivation:soul_pill"
+    },
+    {
+      "item": "xianmen_cultivation:wisdom_leaf"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:insight_pill"
+  }
+}

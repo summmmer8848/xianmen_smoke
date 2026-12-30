@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "xianmen_cultivation:low_stone"
+    }
+  ],
+  "result": {
+    "id": "xianmen_workshop:sun_fire"
+  }
+}

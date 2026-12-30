@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "model": "xianmen:models/block/court/garden_dj_b.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "xianmen:block/court/dj_b"
+  },
+  "ambientocclusion": false
+}

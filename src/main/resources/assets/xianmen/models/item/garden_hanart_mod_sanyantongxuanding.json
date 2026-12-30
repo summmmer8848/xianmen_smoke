@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_hanart_mod_sanyantongxuanding",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -4.258,
+        0
+      ],
+      "scale": [
+        0.2177,
+        0.2177,
+        0.2177
+      ]
+    }
+  }
+}

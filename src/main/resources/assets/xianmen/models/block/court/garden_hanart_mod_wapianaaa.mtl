@@ -1,0 +1,12 @@
+newmtl t0
+Ka 0 0 0
+Kd 1 1 1
+map_Kd xianmen:block/court/hanart_mod_wapianshi
+newmtl t1
+Ka 0 0 0
+Kd 1 1 1
+map_Kd xianmen:block/court/hanart_mod_muban
+newmtl t2
+Ka 0 0 0
+Kd 1 1 1
+map_Kd xianmen:block/court/hanart_mod_wapian

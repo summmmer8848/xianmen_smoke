@@ -1,0 +1,46 @@
+﻿{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/book"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "xianmen:reading_model": 1
+      },
+      "model": "xianmen:item/cultivation/manual"
+    },
+    {
+      "predicate": {
+        "xianmen:reading_model": 2
+      },
+      "model": "xianmen:item/cultivation/technique_green"
+    },
+    {
+      "predicate": {
+        "xianmen:reading_model": 3
+      },
+      "model": "xianmen:item/cultivation/technique_blue"
+    },
+    {
+      "predicate": {
+        "xianmen:reading_model": 4
+      },
+      "model": "xianmen:item/cultivation/technique_purple"
+    },
+    {
+      "predicate": {
+        "xianmen:reading_model": 5
+      },
+      "model": "xianmen:item/cultivation/technique_gold"
+    },
+    {
+      "predicate": {
+        "xianmen:reading_model": 6
+      },
+      "model": "xianmen:item/cultivation/technique_red"
+    }
+  ]
+}
+
+

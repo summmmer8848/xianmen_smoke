@@ -1,0 +1,15 @@
+_version = 6
+
+# Keep headroom for the integrated server, terrain generation and shaders.
+[common.multiThreading]
+    numberOfThreads = 2
+    threadRunTimeRatio = "0.55"
+
+[client.advanced.graphics.quality]
+    lodChunkRenderDistanceRadius = 192
+
+[common.worldGenerator]
+    generatorPlan = "SURFACE_THEN_CHUNKS"
+    chunkGeneratorMode = "FEATURES"
+    limitIfServerUnhealthy = true
+    surfaceRegenMaxDistancePercent = "0.35"

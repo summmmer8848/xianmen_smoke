@@ -1,0 +1,46 @@
+[
+ {
+  "x": 43,
+  "z": -183,
+  "origin": [
+   35,
+   49
+  ],
+  "rotation": 0,
+  "blocks": 60,
+  "cover": 12
+ },
+ {
+  "x": 54,
+  "z": -183,
+  "origin": [
+   39,
+   62
+  ],
+  "rotation": 0,
+  "blocks": 47,
+  "cover": 0
+ },
+ {
+  "x": 43,
+  "z": -159,
+  "origin": [
+   35,
+   76
+  ],
+  "rotation": 0,
+  "blocks": 47,
+  "cover": 0
+ },
+ {
+  "x": 54,
+  "z": -159,
+  "origin": [
+   39,
+   89
+  ],
+  "rotation": 180,
+  "blocks": 59,
+  "cover": 12
+ }
+]

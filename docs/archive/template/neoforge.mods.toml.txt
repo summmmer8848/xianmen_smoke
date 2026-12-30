@@ -1,0 +1,21 @@
+license="MIT"
+
+[[mods]]
+modId="xianmen_smoke"
+version="${version}"
+displayName="MC修仙模组制作"
+description='''Created with ModMind'''
+
+[[dependencies.xianmen_smoke]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.xianmen_smoke]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

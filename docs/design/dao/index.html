@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物道途 · 仙门交互预览</title>
+<style>
+@font-face{font-family:DaoTitle;src:url("../../../src/main/resources/assets/xianmen/font/title.ttf") format("truetype");font-display:swap}
+@font-face{font-family:DaoBody;src:url("../../../src/main/resources/assets/xianmen/font/body.ttf") format("truetype");font-display:swap}
+@font-face{font-family:DaoSub;src:url("../../../src/main/resources/assets/xianmen/font/subtitle.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#262f29;--jade:#22584b;--faint:#675a45;--seal:#9e3929;--gold:#a7864d;--rule:#a989535e;--wash:#31665313;--ivory:#f7efdd}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 58% 28%,#43534a,#182d29 70%,#10211f);color:var(--ink);font-family:DaoBody,"Kaiti SC",KaiTi,serif}
+main{width:min(95vw,168.888889vh);aspect-ratio:16/9;container-type:inline-size;background:#f5f0e4 url("../../../src/main/resources/assets/xianmen_cultivation/textures/gui/dao_paper.png") center/100% 100% no-repeat;box-shadow:0 1vw 4vw #04181188,0 0 0 1px #bc9f67,inset 0 0 4vw #ae874422;position:relative}
+.sheet{position:absolute;inset:0;font-size:1.25cqw;line-height:1.25}
+.sheet:before,.sheet:after{content:"";position:absolute;inset:.63cqw;border:1px solid #af915aa6;pointer-events:none}
+.sheet:after{inset:.88cqw;border-color:#a58d653b}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;position:relative;white-space:nowrap}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible{outline:.15cqw solid var(--seal);outline-offset:.08cqw}
+button:enabled:hover{color:var(--seal);background-color:#a9824514}
+[hidden]{display:none!important}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:3.2cqw/1 DaoTitle,KaiTi,serif;letter-spacing:.13em}
+h2{display:flex;align-items:center;gap:.78cqw;color:var(--jade);font:1.65cqw/2.35cqw DaoSub,KaiTi,serif;letter-spacing:.11em;white-space:nowrap}
+h2:before{content:"";width:.48cqw;height:.48cqw;background:var(--gold);outline:1px solid var(--gold);outline-offset:.12cqw;transform:rotate(45deg);margin:0 .17cqw}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ae8b50a6,var(--rule))}
+small,.minor{font-size:1.04cqw;color:var(--faint)}
+.row,header,.brand,nav,.tools,.meter,.pair,.book,.slot,.coin,.rate,.practice,.step{display:flex;align-items:center}
+.row,header,.pair,.rate,.practice{justify-content:space-between}
+header{position:absolute;inset:.97cqw 3.1cqw auto;height:5.45cqw;border-bottom:1px solid #a98853a3}
+.brand{gap:1cqw}
+.seal{writing-mode:vertical-rl;padding:.26cqw .13cqw;font:1cqw/1 DaoSub,KaiTi,serif;letter-spacing:.1em;color:var(--ivory);background:var(--seal);border-radius:.17cqw;outline:1px solid var(--seal);outline-offset:.12cqw;transform:rotate(-3deg)}
+nav{position:absolute;height:100%;left:29%;width:43%}
+nav button{width:25%;height:100%;font:1.63cqw DaoSub,KaiTi,serif;letter-spacing:.24em;text-indent:.24em}
+nav button[aria-pressed=true]{color:var(--seal);background:linear-gradient(transparent 35%,#ad4d3010)}
+#pointer{position:absolute;width:18%;left:3.5%;height:.17cqw;bottom:-.08cqw;background:linear-gradient(90deg,transparent,var(--seal) 24% 76%,transparent);pointer-events:none}
+#pointer:after{content:"";position:absolute;left:50%;top:50%;width:.54cqw;height:.54cqw;transform:translate(-50%,-50%) rotate(45deg);border:.12cqw solid #f7efdb;background:var(--seal)}
+.tools{gap:1.2cqw;font-size:1.08cqw;color:var(--faint)}
+.preview{color:var(--seal);letter-spacing:.06em;border:1px solid #9e39298c;padding:.27cqw .58cqw}
+#reset{padding:.28cqw .35cqw;display:flex;align-items:center;gap:.4cqw}
+#reset svg{width:1.1cqw;height:1.1cqw}
+.columns{position:absolute;inset:7.65cqw 3.1cqw 10.65cqw;display:grid;grid-template-columns:29.5% 34% 36.5%}
+.column{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.column+.column{padding-left:2.45cqw;border-left:1px solid var(--rule)}
+.column:not(:last-child){padding-right:2.45cqw}
+section{position:relative}
+section.focus h2{color:var(--seal)}
+section.focus h2:before{background:var(--seal);outline-color:var(--seal)}
+.minor{margin-left:auto;letter-spacing:.04em;font-family:DaoBody,KaiTi,serif}
+h2 .minor{order:1}
+.pair{height:2.12cqw}
+.pair span:last-child{color:var(--jade)}
+.pair+.pair{border-top:1px dotted #9d875039}
+.meter{height:2.45cqw;gap:1.13cqw}
+.meter>span:first-child{letter-spacing:.15em}
+.meter>span:last-child{text-align:right;min-width:5.7cqw}
+.track{flex:1;height:.56cqw;position:relative;background:#b6a68244;box-shadow:inset 0 0 0 1px #85633228}
+.fill{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--pigment,var(--jade)),color-mix(in srgb,var(--pigment,var(--jade)),#f3e0ae 26%));background-color:var(--pigment,var(--jade))}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#faf3e3a6 calc(10% - 1px) 10%)}
+#blood{--pigment:#a3392b}
+#progress{--pigment:#976724}
+.statList{margin-top:.43cqw}
+.portrait{height:27.2cqw;position:relative}
+.figure{position:absolute;left:1.4cqw;width:22.55cqw;bottom:0;height:24.2cqw}
+.identity{position:absolute;right:4.2cqw;top:.15cqw;max-height:26cqw;display:flex;flex-direction:row-reverse;gap:.7cqw;align-items:flex-start;writing-mode:horizontal-tb}
+.identity span{writing-mode:vertical-rl;font:1.95cqw/1 DaoSub,KaiTi,serif;color:var(--jade);letter-spacing:.06em;max-inline-size:26cqw;overflow-wrap:anywhere;text-orientation:upright}
+.identity small{writing-mode:vertical-rl;letter-spacing:.08em}
+.gear{display:flex;flex-direction:column;position:absolute;bottom:1.3cqw;gap:.95cqw}
+.gear.right{right:0}
+.gear span{display:grid;place-items:center;width:3.32cqw;height:3.32cqw;border:1px solid #987c45a6;background:#faf5e6df;border-radius:50%;box-shadow:inset 0 0 0 .19cqw #f9f4e7,inset 0 0 0 .25cqw #c2a77693;color:#725730}
+.gear svg{width:2cqw;height:2cqw;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:.3cqw 2cqw;margin:.6cqw 0 .9cqw}
+.traits .pair{border:0}
+#books{height:9.25cqw}
+#arts{height:12.7cqw}
+#realm{height:12.55cqw}
+.book{width:100%;height:3.18cqw;gap:1.05cqw;text-align:left;border-bottom:1px dotted var(--rule)}
+.book svg{width:1.65cqw;height:1.95cqw;color:var(--jade)}
+.book small{margin-left:auto;font-size:1.15cqw}
+.book:after{content:"";width:.47cqw;height:.47cqw;border:solid var(--gold);border-width:1px 1px 0 0;transform:rotate(45deg);margin-right:.46cqw}
+.book span{color:var(--faint);font-size:1.1cqw}
+.choices,.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.61cqw}
+.slots{margin-top:.68cqw}
+.slot,.choices button,.secondary{justify-content:center;background:#ad8d4810;border:1px solid var(--rule);gap:.54cqw}
+.slot{height:3.32cqw}
+.slot svg{width:1.9cqw;height:1.9cqw;color:var(--jade);stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.slot.empty{border-style:dashed;background:transparent;color:var(--faint)}
+.slot.chosen,.choices button[aria-pressed=true],.coin[aria-pressed=true]{background:var(--wash);border-color:#4073619e;color:var(--jade)}
+.choices{height:3.22cqw;margin:.25cqw 0 .45cqw}
+.caption{font-size:1.08cqw;color:var(--faint);line-height:2.3cqw}
+.caption button{color:var(--seal);padding:0 .3cqw}
+#arts .caption{line-height:2.02cqw}
+#arts.edit .slot{height:2.12cqw;font-size:1.09cqw}
+#arts.edit .slot svg{width:1.42cqw;height:1.42cqw}
+#arts.edit .slots{gap:.26cqw;margin-top:.24cqw}
+#arts.edit .caption{line-height:1.85cqw}
+#pool{display:grid;grid-template-columns:repeat(4,1fr);gap:.24cqw;margin-top:.28cqw}
+#pool button{height:1.85cqw;font-size:1.06cqw;border-bottom:1px solid var(--rule);background:#9571390b}
+#pool button[aria-pressed=true]{color:var(--seal);border-color:var(--seal)}
+.stage{display:flex;align-items:center;justify-content:center;gap:1.95cqw;height:3.72cqw;font:1.83cqw DaoSub,KaiTi,serif}
+.stage svg{width:5.4cqw;stroke:var(--gold);fill:none}
+#next{color:var(--jade)}
+#realm .meter{height:2.15cqw}
+.action{margin-top:.8cqw;font-size:1.13cqw;color:var(--faint)}
+.primary{height:3.2cqw;min-width:9.45cqw;padding:0 1.15cqw;font:1.42cqw DaoSub,KaiTi,serif;letter-spacing:.14em;text-indent:.14em;color:var(--ivory);background:var(--jade);outline:1px solid #dbc195aa;outline-offset:-.32cqw;clip-path:polygon(.35cqw 0,calc(100% - .35cqw) 0,100% .35cqw,100% calc(100% - .35cqw),calc(100% - .35cqw) 100%,.35cqw 100%,0 calc(100% - .35cqw),0 .35cqw)}
+.primary:enabled:hover,.primary:focus-visible{background:#347364;color:white;outline-color:#fff}
+#rise{background-color:var(--seal)}
+#rise:enabled:hover{background-color:#b64a32}
+footer{position:absolute;inset:auto 2.2cqw 1.6cqw;height:8.63cqw;padding:.21cqw 1.1cqw;background:linear-gradient(90deg,#bf9b5010,#c29c5423,#bf9b5010);border-block:1px solid #ab895482}
+.rate{height:4.18cqw;gap:1.46cqw}
+.rate h2{width:13.3cqw}
+.coin{flex:1;height:3.18cqw;border:1px solid transparent;gap:.75cqw;padding:0 .84cqw}
+.coin img{width:2.25cqw;image-rendering:pixelated}
+.coin span{margin-left:auto}
+.practice{height:3.86cqw}
+.step{gap:.66cqw}
+.step button{width:2.18cqw;height:2.18cqw;border:1px solid var(--rule);font:1.55cqw/1 serif}
+#count{min-width:2.8cqw;text-align:center}
+#cost{width:8.9cqw}
+#manaGain{color:var(--jade)}
+#xpGain{color:var(--seal)}
+#start{min-width:12.4cqw}
+#notice{position:absolute;bottom:10.02cqw;left:50%;transform:translate(-50%,50%);background:#243e36;color:#fff6e3;letter-spacing:.06em;padding:.53cqw 1.6cqw;box-shadow:0 .18cqw .9cqw #15271d25;pointer-events:none;white-space:nowrap;z-index:1}
+#notice:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #pointer{transition:left 360ms cubic-bezier(.215,.61,.355,1)}
+  .fill{transition:transform 550ms cubic-bezier(.215,.61,.355,1)}
+  .fill.enter{transition-duration:820ms;transition-delay:110ms}
+  .reveal{animation:rise 440ms cubic-bezier(.215,.61,.355,1) backwards}
+}
+@keyframes rise{from{opacity:.32;transform:translateY(.8cqw)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.columns{inset:9cqw 10cqw 4cqw;grid-template-columns:44% 56%}
+#stats .pair{height:2.65cqw}
+#cultivation{position:absolute;inset:9cqw 20cqw 12cqw;display:grid;align-items:center}
+#books,#arts,#realm{height:auto}
+#cultivation:has(#books:not([hidden])),#cultivation:has(#arts:not([hidden])){inset:8cqw 16cqw 4cqw}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin:.8cqw 0}
+.tiles button,#pool button{border:1px solid var(--rule);height:4.4cqw;background:#ad8d4810}
+.tiles small{display:block;margin-top:.22cqw}
+.tiles button[aria-pressed=true]{color:var(--jade);background:var(--wash)}
+#arts .guide{width:17cqw;text-align:center;line-height:2.5cqw}
+#arts .secondary{padding:.55cqw 1cqw}
+#selected,#page{color:var(--seal)}
+#slots{position:relative;width:30cqw;height:24cqw;display:grid;place-items:center}
+#slots:before{content:"";position:absolute;width:21cqw;height:20cqw;border:1px solid var(--gold);border-radius:50%}
+#slots .slot{position:absolute;transform:translate(-50%,-50%);width:8.3cqw;height:3cqw;font-size:1.13cqw;background-color:#f5f0e4}
+#slots .chosen{background:var(--jade);color:white;border-color:var(--gold)}
+#pool button{height:2.8cqw}
+.sheet:has(#cultivation:not([hidden]) #realm[hidden]) #notice{bottom:2.4cqw}
+#realm .stage{height:8cqw}
+.stage span{min-width:0;max-width:24cqw;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+.stage svg{flex-shrink:0}
+#wheel{position:fixed;inset:0;background:#10211fc9;display:grid;place-items:center;z-index:5}
+#ring{width:63vmin;aspect-ratio:1;border-radius:50%;position:relative;color:var(--ivory);box-shadow:0 0 0 2px var(--gold),0 0 0 1vmin #112722cc}
+#ring span,#ring strong{position:absolute;transform:translate(-50%,-50%);font:3vmin DaoSub,serif;left:50%}
+#ring strong{top:50%;width:34%;aspect-ratio:1;display:grid;place-content:center;text-align:center;background:var(--ivory);color:var(--ink);border-radius:50%;font-size:2.6vmin}
+</style>
+</head>
+<body>
+<main aria-label="人物道途交互预览">
+<div class="sheet">
+<header>
+  <div class="brand"><h1>人物道途</h1><span class="seal">仙门</span></div>
+  <nav aria-label="道途分区">
+    <button aria-controls="attributes" aria-pressed="true">属性</button>
+    <button aria-controls="books">功法</button>
+    <button aria-controls="arts">招式</button>
+    <button aria-controls="realm practice">突破</button>
+    <i id="pointer"></i>
+  </nav>
+  <div class="tools">
+    <span class="preview">交互演示 · 不写存档</span>
+    <button id="reset" title="恢复第3境·柳筋境示例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8.5 8.5 0 1 1 2 7M4 4v7h7"/></svg>重置</button>
+  </div>
+</header>
+<div class="columns" id="attributes">
+<div class="column" id="profile">
+  <div class="portrait">
+    <svg class="figure" viewBox="0 0 320 350" role="img" aria-label="松下执剑的青衣练气士">
+      <defs>
+        <linearGradient id="robe" x1="0" y1="0" x2=".88" y2=".48">
+          <stop stop-color="#243d39"/><stop offset=".58" stop-color="#376457"/><stop offset="1" stop-color="#708a73"/>
+        </linearGradient>
+        <linearGradient id="silk"><stop stop-color="#99aca0"/><stop offset="1" stop-color="#fff7e0"/></linearGradient>
+        <radialGradient id="mist"><stop stop-color="#f9f3df"/><stop offset="1" stop-color="#f9f3df" stop-opacity="0"/></radialGradient>
+        <radialGradient id="ground"><stop stop-color="#2b4438" stop-opacity=".46"/><stop offset="1" stop-color="#223d32" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="159" cy="169" rx="164" ry="169" fill="url(#mist)"/>
+      <circle cx="161" cy="162" r="108" fill="none" stroke="#b49961" opacity=".72"/>
+      <path d="M61 131A105 105 0 0 1 231 84M258 122A105 105 0 0 1 166 267" fill="none" stroke="#b6975d" stroke-width="2" opacity=".6"/>
+      <circle cx="220" cy="95" r="20" fill="#b34d38" opacity=".75"/>
+      <path d="M194 117q17-7 67-6l-30 2 13 1zm-4-9 29-3 22 2z" fill="#f4eddc"/>
+      <path d="M67 92q8 0 11 6 2-6 13-8-9 4-13 11zM87 79l7 3 7-5-7 8zM213 54l5 3 11-6-11 9z" fill="#34483e"/>
+      <ellipse cx="158" cy="325" rx="119" ry="13" fill="url(#ground)"/>
+      <g fill="#1d2c28">
+        <path d="M113 294l-1 22-14 7q-7 9 40 1l3-31zm67 3 5 27q49 6 40-3l-18-7-4-25z"/>
+        <path d="M139 62C99 69 129 118 56 129q30 2 44-7-15 18-52 17 46 9 70-16-20 24-43 26 46-1 74-48z"/>
+        <path d="M148 49C117 30 112 84 78 55q14 19 41 3-20 21-50 19 41 7 62-21z"/>
+      </g>
+      <path d="M139 79l33 12 19 55 17 78 25 78q-44 20-118 8l-57-10q52-65 66-147z" fill="url(#silk)" stroke="#506558"/>
+      <path d="M155 174l37 1q-6 34 28 120l-22-13 8 21-32-35 13 36-34-3z" fill="#789589" opacity=".73"/>
+      <path d="M129 92q-15 4-29 34l-24 51q12 2 30-3-28 79-77 122 34 2 58-9l-17 17q57 14 91-11l17-96-6-34-18-68z" fill="url(#robe)" stroke="#25473e"/>
+      <path d="M52 287q45-19 75-88-22 66-40 79l40-27-28 38q23-3 51-45l-8 40-21 13q18-28-39 3l17-22z" fill="#1e3b36" opacity=".77"/>
+      <path d="M145 172q-11 69-39 98 35-36 51-85l-17 85 28-91z" fill="#94a68a" opacity=".55"/>
+      <path d="M79 301q41 4 78-14l16-101m-127 105q38-12 70-73" fill="none" stroke="#d6b978" stroke-width="1.6"/>
+      <path d="M144 71l19 4-1 15 11 11-6 28-29-39z" fill="#dcc499"/>
+      <path d="M139 55l32-5 4 13-1 5 4 7-4 1-4 9-14-2-13-10z" fill="#f5dcb6" stroke="#62543a"/>
+      <path d="M163 65l10 1-5 2zM168 71l5-1-4 2zM167 78l6 1-4 1z" fill="#46352b"/>
+      <path d="M129 90q11-12 6-23-15-31 11-32-13-23 9-23 18 3 5 23 14 2 17 22l-12-6q-7 14-16 13 3 21-31 40l17-26zm35-41q-10 13-2 39-13-20-6-35z" fill="#172c29"/>
+      <path d="M147 22l-4 11 17 1 1-12-9 6z" fill="#a38445"/>
+      <path d="M125 36l50-6-50 9zm6 7 23-5-13 9z" fill="#d5b873"/>
+      <path d="M139 78l-12 17 38 51 10-48-8-9-5 24z" fill="#f8edd0"/>
+      <path d="M135 84l31 50 5-23m-3 31 7-39 10 48" fill="none" stroke="#365c50" stroke-width="4"/>
+      <path d="M114 107q12-24 34 0l9 26 39 18-21 62q-38-14-74-54z" fill="url(#robe)" stroke="#28443b"/>
+      <path d="M121 114l30 35 30 5-31 2-35-19 38 45-32-20 46 42-51-33-7-19z" fill="#203e39" opacity=".62"/>
+      <path d="M181 146l16 6-18 64-16-6z" fill="#183e36" stroke="#d2ae6b" stroke-width="2"/>
+      <path d="M186 153l-11 45m-3-4 15-31-10 9" fill="none" stroke="#d6b875"/>
+      <path d="M181 179q-50 14-84 0-28-9-42 19 17-20 39-9 21 14 67 1-21 16-53 17 45 4 76-22z" fill="#913828"/>
+      <g transform="translate(207 170) rotate(-35)">
+        <path d="M-4-40h8v47h-8z" fill="#223f36" stroke="#a98648" stroke-width="2"/>
+        <path d="M-5 6H5l-2 125-4 14-4-16z" fill="#f9f2da" stroke="#57756a"/>
+        <path d="M-5 6h5v133l-4-18z" fill="#73938a"/>
+        <path d="M-19 2l15-4 4-5 4 5 15 4-5 4-14-1-13 1zM-6-43H6v6H-6z" fill="#c49c54" stroke="#674d28"/>
+      </g>
+      <path d="M194 153l9 2 4 8-6 5-10-4z" fill="#f1d4a4" stroke="#705339"/>
+      <path d="M98 230q-46 5-51 32 13-24 51-32m100 25 27 29-29-43z" fill="#395d51"/>
+    </svg>
+    <div class="identity"><span id="current">第3境·柳筋境</span><small>清溪城 · 练气士</small></div>
+    <div class="gear" id="armor"></div><div class="gear right" id="relics"></div>
+  </div>
+  <section>
+    <h2>先天资质</h2>
+    <div class="traits">
+      <div class="pair"><span>种族</span><span>人族</span></div>
+      <div class="pair"><span>灵根</span><span>木灵根</span></div>
+      <div class="pair"><span>体质</span><span>凡体</span></div>
+      <div class="pair"><span>寿元</span><span id="life">87 年</span></div>
+    </div>
+  </section>
+</div>
+<div class="column" id="stats">
+  <section class="focus" id="base">
+    <h2>基础属性</h2>
+    <div class="statList">
+      <div class="meter"><span>气血</span><div class="track"><i class="fill" id="blood"></i></div><span id="hp">76 / 87</span></div>
+      <div class="meter"><span>灵气</span><div class="track"><i class="fill" id="energy"></i></div><span id="mp">24 / 50</span></div>
+      <div class="meter"><span>真气</span><div class="track"></div><span class="minor">无</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>战斗属性</h2>
+    <div class="statList">
+      <div class="pair"><span>近战倍率</span><span>1.0 ×</span></div>
+      <div class="pair"><span>术法倍率</span><span id="magic">1.1 ×</span></div>
+      <div class="pair"><span>肉身减伤</span><span id="guard">3%</span></div>
+      <div class="pair"><span>防具护甲</span><span>6</span></div>
+      <div class="pair"><span>移动速度</span><span id="movement">100%</span></div>
+      <div class="pair"><span>闪避概率</span><span>0%</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>修炼属性</h2>
+    <div class="statList">
+      <div class="pair"><span>修炼效率</span><span id="speed">1.2 ×</span></div>
+
+      <div class="pair"><span>自然回灵</span><span>0 / 秒</span></div>
+    </div>
+  </section>
+</div>
+</div>
+<div id="cultivation" hidden>
+  <section id="books">
+    <h2>已装备功法<small class="minor" id="capacity"></small></h2>
+    <div id="bookList" class="tiles"></div>
+    <p class="caption">点击上方功法卸下 · 凡人一格，每升一个大境多一格，双修取较高境界</p>
+    <h2>已学功法<small class="minor">点击装备 · 仅装备时生效</small></h2>
+    <div id="choices" class="tiles"></div>
+    <h2>参悟与精研<small class="minor">演示免消耗 · 不自动装备</small></h2>
+    <div id="study" class="tiles"></div>
+  </section>
+  <section id="arts">
+    <h2>招式轮盘<small class="minor">翻页即启用 · 仅当前页可施放</small></h2>
+    <div class="row">
+      <div class="guide"><button id="prev" class="secondary">‹ 上一页</button>
+        <p id="page"></p><button id="forward" class="secondary">下一页 ›</button></div>
+      <div id="slots"><button id="clear" class="secondary">清空此格</button></div>
+      <div class="guide">按住 C 移动选招<br>松开 C 后按 F 释放
+        <p id="selected" aria-live="polite"></p></div>
+    </div>
+    <h2 id="artLabel">已学招式</h2>
+    <div id="pool"></div>
+    <div class="row caption"><span id="artHint"></span><button id="learn">参悟未学 ›</button></div>
+  </section>
+  <section id="realm">
+    <h2>境界突破<button class="minor" id="detail">查看增益</button></h2>
+    <div class="stage">
+      <span id="from">第3境·柳筋境</span>
+      <svg viewBox="0 0 100 20" aria-hidden="true"><path d="M0 10h97L79 3m18 7-18 7M41 10l8-5 8 5-8 5z" stroke-width="1.7"/></svg>
+      <span id="next">第4境·骨气境</span>
+    </div>
+    <div class="meter"><span>修为</span><div class="track"><i class="fill" id="progress"></i></div><span id="xp">68 / 80</span></div>
+    <div class="row action"><span id="gap"></span><button id="rise" class="primary">突破</button></div>
+  </section>
+</div>
+<footer id="practice" hidden>
+  <div class="rate">
+    <h2>借物修行</h2>
+    <button class="coin"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAB40lEQVRYhdWXvUoEQQzH79kGBF9COBCu9Rm03srS2ncYsLfwBa6wtBe2Eq5Sss7v+JvNzn64d+JA2I+7SX6TSTLZzea/jXR5/VmTkxptHp460dF+HDrZv70ff18VJhXDZoSRn19DMQjk1xCpKGCFamh3cx9KBLUIJAXG1dD29rF7Z1e9H4KZBZEkoBiqFCiMIxHsIohUVs54OXzvOQYuru46qd0DwlyFmGS8LQCmgCvvxzyA6FwAyJDRaM/FjazCB+FQDPiMwLhux+BWpLJ63UN1p8/7mphxTUv0UStCgKYUGCX2AEPpp2J6PAAQWiNC9ysAgQWAXe39WBB7ANMRAfyASCXlME5QAcDzHACbowD2TIz1tiE5AIIK40s9AAS6JgNsS3QbvabZXA94HQCYnh5AKxnw5wB5xS3QGKoC7MukNYPQ67DfsNEDaIR8rTREBwWoWg0bB+ALES6cIgpA7gMQFqJoG3wp1qo2RXSOgvXcz7CXVCt/GPFuyWEEgJbk6omYRYkeqX6FteMY48wFqGq8BqHupPHQe21IFHK2cRtEaNSEjnnA77mCL+oL80AnrAVG730m6MoXd8Y56Ps5971E/1vl+2AnjYbJUBfkO6BVv45SkWj1uj1n+05M5/w4PeX4AnGqp7H452WCAAAAAElFTkSuQmCC">雪花钱<span id="coin0"></span></button>
+    <button class="coin"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAB3ElEQVRYhdWXvW3DUAyEvQM7L+E+RRovkQGyQgBtkDYzeIA0qtMHyAJOkx0cuFdAQWccTuSTngQLiABC/n338df0bvffLnt86Eq2ieil+7lZ+/vZW3M+3QfGhsNcBKLH99fQHAK2GsJI2I2F9s9PoUVQi0AsEI8Er913b4e3l94ymCoIC3KtojjYH390XzcAf7wawiTfkSi8ZgC/u2maFGKWeDsA+AF+KAMoRCQOQ0Tw3D+bQhjlPfIgqwENOwwRcuNz0lTYhLj2fcm8DQHBxemvp1GwoehKAFn7qecKAAieEWH4LwTAefXn7pnfp4pYATgN6ZCyxHtALAXgYkUR+jmjNFgCwL29FADiVQDXobq5x2sBeFZwJHDOCKClDtAv+b0WAPUDR6oADlS9KKAlKdDhVARozqcRAFfwUgBA4ExojABMICC+pg05BVyM4TQ0AdBBhOqdYwzAr2NpSSdhUwDgbWeOaS0xWAqwH4Q0DbpswFDd2UhW8SKAX/6Grl68cOjPL8LK9YKw866A0BfFSxDskQ4oCOuOwFNwtrhfqNAMgr3SZYUBWLx6S7YCBBcnh34q54s342Ow90dFxn2+WjzqDvYq24JYeHbOa1f1yHtOz+b/E22LP6f3vP4AhyE4nEeHCuoAAAAASUVORK5CYII=">小暑钱<span id="coin1"></span></button>
+    <button class="coin"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAB6ElEQVRYhdWXMU4DMRBFc4yRIpo0NPScAETBBbgAJ6BBHABxEDq63IAmLQXnoArVFkaz2h/9/B17jZeshKWRsnHW/3lmPJ6sVv9t2MVNKtkiorvvr4Ol/fZgJ4GxYTEXgOjt23toEcyfCKf99kjo7Oo+NP5N9/HQWxOIBeIstL576g3zeFaYJggLYs3Cm+fX3iAOEXzPIOyNagiTeOeEEXOI50DwDIgq8TQA+AL+GYswBHbHAtHvAOHzny+XeQijuCPmvPNc4uVM32UvhBAm4uw+/xyd+5Lp+3jOesGGpMvt3uemqqCbv+c7ZQD2AmpE6P4dAXBckQs1WawAyCEFOFrLMrtHZrcCIBzqhVEYLADwRbjytXog8sIkQKICMweAqyUn5uP1+Rgg0Qngl+bmADbyK4D1QM6xmxMCTuZqgA2V3VYALs9cmkMAEwhNnjkhYPFsNbSJMszX7pQxAF/V2UJUU4r5ZNQY9w1Yz9cYuR/Dv/TJyAvabNReRgyAfMoC+PCJ6PxzOEpXL/cCOEns+qK4QnAVVHFuQiCs7ZnGvUrcBzKUd6k5oQUGEBpzBmvqCzvaLcdX27MoTzTmzZ1xJ71eqTtSsGbx6HT4DabXa5SIEK6Oec3gjgcwbBDkHS/2P9GW+HN6yvED6GQOtyWbYD0AAAAASUVORK5CYII=">谷雨钱<span id="coin2"></span></button>
+    <button class="coin"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAB5ElEQVRYhdWXy03EQAyGtw8E0h45IBqghBxpwIVwTAdc90whiA5IC7mkhijIs/l3/zj25LUbiZGsDUNm/I1f4xwO/23I67HLyS5Ku/b3Kk15lqq4D4xAqSrpldZfL64oBGQzhLDiphwoOr0/uuJBrQIRRzkr+n57ciWCWQQhjq+x6c/HMZlXlSVTw/9NeZnTdzZBiPG3PkMx5PP5Ic3rb3rGHL2T1hjXTQIImR3KYVoPABARQLIKQehcCCHkd/hcF+D0eFbBySGY43d4D3ZH6AoxyvnUCcLmfU76NTZrMB8DtOcc54BjgCj9WNhiNnW5Rvjmb68AXkDp/FQQzwUYQIhRjrxmPy8F4LXYDwcZuUEcAM7zNRZQxVyilwM05WYL6H5ITwbQfcYATekCcN6vdcFqgM4UnqVByIE8DVAVuwQhdIwAxEDcIg2xHmU4Ww3FAIwKUR+9c4QB+B5ARsSVsCriUkwWmSN8YgYbmR9DJ6HUu0jsZRRdSnwZ8S/AQgAd+o9Bj9dfx7as2hy317HNJpg+qzwHkQOw/YBdu0i5DkSo14Ti70upNnlufc6d8qq+sA464agptZnAJ1/dGddO38/dkg08+95Nvg9Opi5EXRArnu3zpa26d3p2z+7fibLHx+k9xx801llWTjEEdwAAAABJRU5ErkJggg==">金精铜钱<span id="coin3"></span></button>
+  </div>
+  <div class="practice">
+    <div class="step"><span id="cost">投入雪花钱</span><button id="less" aria-label="减少一枚">−</button><span id="count">10</span><button id="more" aria-label="增加一枚">＋</button></div>
+    <span id="manaGain"></span><span id="xpGain"></span><small id="change"></small>
+    <button id="start" class="primary">开始静修</button>
+  </div>
+</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</div>
+</main>
+<div id="wheel" hidden>
+  <div id="ring">
+    <span></span>    <span></span>    <span></span>    <span></span>    <span></span>    <span></span>    <span></span>    <span></span>
+    <strong>松开 C<br>保留选择</strong>
+  </div>
+</div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const label = (id, value) => { byId(id).textContent = value; };
+const pressed = (node, value) => node.setAttribute('aria-pressed', String(value));
+const tabs = all('nav button');
+const coins = all('.coin');
+let noticeTimer;
+function say(message) {
+  clearTimeout(noticeTimer);
+  label('notice', message);
+  noticeTimer = setTimeout(() => label('notice', ''), 3200);
+}
+
+// Flush the previous style before replaying a CSS animation on the same element.
+function replay(node, name) {
+  if (node.classList.contains(name)) {
+    node.classList.remove(name);
+    void node.offsetWidth;
+  }
+  node.classList.add(name);
+}
+function reveal(node, delay = 0) {
+  node.style.animationDelay = delay + 'ms';
+  replay(node, 'reveal');
+}
+function moveMarker(tab) {
+  byId('pointer').style.left = (3.5 + tab * 25) + '%';
+}
+function meter(id, ratio, restart = false) {
+  const bar = byId(id);
+  if (!restart && bar.dataset.ratio === String(ratio)) return;
+  bar.dataset.ratio = String(ratio);
+  if (restart) {
+    bar.style.transition = 'none';
+    bar.style.transform = 'scaleX(0)';
+    void bar.offsetWidth;
+    bar.style.transition = '';
+  }
+  bar.classList.toggle('enter', restart);
+  bar.style.transform = 'scaleX(' + ratio + ')';
+}
+
+function icon(path) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
+}
+const equipment = [
+  ['冠','M5 19h14l2-12-5 5-4-9-4 9-5-5zM5 16h14M12 11v2'],
+  ['衣','M8 3l-6 5 3 6 3-2-1 9h10l-1-9 3 2 3-6-6-5-4 5zM8 3l7 10M16 3l-7 10M8 15h8'],
+  ['裤','M6 3h12l2 18h-6l-2-12-2 12H4zM6 6h12'],
+  ['靴','M8 3h10l-1 11 4 4v2H4v-4l5-3zM9 7h9M5 17h11'],
+  ['剑','M9 13L19 3l2 1-1 5-9 8zM6 11l7 8M9 16l-6 6M2 19l3 3M11 13l6-6'],
+  ['印','M5 12h14v6H5zM3 18h18v3H3zM10 12V9a4 4 0 114 0v3zM9 15h6'],
+  ['佩','M12 2v4m0 0a5 5 0 1 0 .01 0M12 9l2 2-2 2-2-2zM12 16v6m0-6-3 5m3-5 3 5'],
+  ['戒','M8 7a8 8 0 1 0 8 0M7 5l3-3h4l3 3-5 5zM9 10a5 5 0 1 0 6 0']
+];
+equipment.forEach(([name,path],i) => {
+  byId(i < 4 ? 'armor' : 'relics').innerHTML += '<span title="' + name + '" role="img" aria-label="' + name + '">' + icon(path) + '</span>';
+});
+const arts = [
+  ['飞剑',equipment[4][1]],
+  ['春回','M5 20Q17 10 17 8M7 17Q1 4 21 3q1 19-14 14zM11 14l1-6'],
+  ['焚心','M13 2q2 6-3 10L8 7Q-2 19 12 22 28 17 13 2zM12 14q-5 6 0 7 6-2 0-7z'],
+  ['凝霜','M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1'],
+  ['金钟','M3 17c7-3 0-13 9-13s2 10 9 13v2H3zM12 2v2m-4 10h8m-6 7h4'],
+  ['惊雷','M13 2L4 14h7l-1 8 10-13h-8z'],
+  ['御风','M4 15a4 4 0 0 1 3-7 5 5 0 0 1 10 1 4 4 0 1 1 0 7H7m-3 4h11M9 12h4'],
+  ['困龙','M12 2a9 9 0 1 0 .01 0M5 11h14M12 4v14M8 22h8']
+];
+const library = [
+  ['听泉经','回灵',10], ['长生箓','春回疗效',5], ['太虚篇','施法耗灵',-8],
+  ['庚金剑诀','飞剑伤害',6], ['行云步','移速',3], ['紫府真解','法强',8]
+];
+const artIds = [6,7,8,9,10,11,13,14];
+const artName = id => arts[artIds.indexOf(id)]?.[0] ?? '空位';
+
+let state;
+function buttons(id, length, css, handle) {
+  const parent = byId(id);
+  return Array.from({length}, (_, i) => {
+    const button = document.createElement('button');
+    button.className = css;
+    button.onclick = () => handle(i);
+    parent.appendChild(button);
+    return button;
+  });
+}
+// The preview covers 柳筋、骨气、铸炉 (major ranks 3–5).
+const manualLimit = () => 4 + state.stage;
+const bonus = id => state.manuals.includes(id) ? library[id][2] * state.levels[id] : 0;
+function toggleManual(id) {
+  if (!state.levels[id]) return;
+  if (state.manuals.includes(id)) state.manuals = state.manuals.filter(n => n !== id);
+  else if (state.manuals.length < manualLimit()) state.manuals.push(id);
+  else return say('功法格已满，请先卸下一本');
+  renderBooks();
+  renderStats();
+}
+const bookRows = buttons('bookList', 6, '', i => toggleManual(state.manuals[i]));
+const choices = buttons('choices', 6, '', toggleManual);
+const study = buttons('study', 6, '', id => {
+  if (state.levels[id] >= 5) return;
+  state.levels[id]++;
+  renderBooks();
+  renderStats();
+  say(library[id][0] + ' · 已习至 ' + state.levels[id] + ' 重');
+});
+function renderBooks() {
+  label('capacity', stages[state.stage].name + ' · ' + state.manuals.length + ' / ' + manualLimit());
+  bookRows.forEach((button,i) => {
+    const id = state.manuals[i];
+    button.hidden = i >= manualLimit();
+    button.disabled = id === undefined;
+    button.innerHTML = button.disabled ? '＋ 空位' : library[id][0] + ' · 卸下<small>' +
+      library[id][1] + ' ' + (bonus(id)>0?'+':'') + bonus(id) + '%</small>';
+  });
+  choices.forEach((button,id) => {
+    const [name, effect, amount] = library[id];
+    const level = state.levels[id], active = state.manuals.includes(id);
+    button.hidden = !level;
+    pressed(button, active);
+    button.innerHTML = name + ' · ' + level + ' 重<small>' + (active?'已装备':'装备') +
+      ' · ' + effect + (amount>0?'+':'') + amount * level + '%</small>';
+    study[id].disabled = level === 5;
+    study[id].textContent = (level === 5?'已满重':level?'精研':'参悟') + ' · ' + name;
+  });
+}
+const pageSlots = () => state.wheelSlots.slice(state.wheelPage*8, state.wheelPage*8+8);
+function place(node,i,rx,ry) {
+  const angle = i * Math.PI / 4;
+  node.style.left = (50 + rx * Math.sin(angle)) + '%';
+  node.style.top = (50 - ry * Math.cos(angle)) + '%';
+}
+function resetSelection() {
+  closeWheel();
+  state.selected = 0;
+  renderArts();
+}
+function setSlot(id) {
+  if (id && !state.known.includes(id)) return;
+  const offset = state.wheelPage * 8;
+  if (state.wheelSlots[offset + state.slot] === id) return;
+  const previous = pageSlots().indexOf(id);
+  if (id && previous >= 0) state.wheelSlots[offset + previous] = 0;
+  state.wheelSlots[offset + state.slot] = id;
+  resetSelection();
+}
+const slots = buttons('slots', 8, 'slot', i => {
+  state.slot = i;
+  state.learning = false;
+  renderArts();
+});
+const pool = buttons('pool', arts.length, '', i => {
+  const id = artIds[i];
+  if (!state.learning) return setSlot(id);
+  if (!state.known.includes(id)) state.known.push(id);
+  state.learning = false;
+  renderArts();
+  say('已参悟' + artName(id) + '，点选招式装入轮盘');
+});
+function renderArts() {
+  const page = pageSlots();
+  label('page', '第 ' + (state.wheelPage+1) + ' / 25 页');
+  byId('prev').disabled = state.wheelPage === 0;
+  byId('forward').disabled = state.wheelPage === 24;
+  byId('clear').disabled = !page[state.slot];
+  slots.forEach((button,i) => {
+    place(button,i,35,42);
+    button.classList.toggle('empty', !page[i]);
+    button.classList.toggle('chosen', i === state.slot);
+    pressed(button,i === state.slot);
+    button.textContent = (i+1) + ' · ' + artName(page[i]);
+  });
+  pool.forEach((button,i) => {
+    const id = artIds[i];
+    button.hidden = state.known.includes(id) === state.learning;
+    button.textContent = (state.learning?'参悟 · ':'') + artName(id);
+    pressed(button, page[state.slot] === id);
+  });
+  label('artLabel',state.learning?'未学招式 · 演示免消耗':'已学招式');
+  label('learn',state.learning?'返回已学':'参悟未学 ›');
+  byId('learn').disabled = !state.learning && state.known.length === arts.length;
+  label('artHint',state.learning?'参悟后可自行装入':'选中第 ' + (state.slot+1) + ' 格 · 点招式装入或移到此格，修改后需重新选招');
+  updateSelection();
+}
+function navigate(tab) {
+  closeWheel();
+  label('notice', '');
+  state.tab = tab;
+  const regions = ['attributes','books','arts','realm'];
+  byId('cultivation').hidden = tab === 0;
+  byId('practice').hidden = tab !== 3;
+  tabs.forEach((button,i) => {
+    pressed(button, i === tab);
+    byId(regions[i]).hidden = i !== tab;
+  });
+  moveMarker(tab);
+  renderBooks();
+  renderArts();
+  renderRealm();
+  reveal(byId(regions[tab]));
+}
+tabs.forEach((button,i) => { button.onclick = () => navigate(i); });
+function changePage(delta) {
+  const page = state.wheelPage + delta;
+  if (page < 0 || page >= 25) return;
+  state.wheelPage = page;
+  state.slot = 0;
+  state.learning = false;
+  resetSelection();
+}
+byId('prev').onclick = () => changePage(-1);
+byId('forward').onclick = () => changePage(1);
+byId('learn').onclick = () => { state.learning = !state.learning; renderArts(); };
+byId('clear').onclick = () => setSlot(0);
+byId('detail').onclick = () => { state.detail = !state.detail; renderRealm(); };
+
+// Fixed point tenths avoid rounding errors when deciding whether a breakthrough is ready.
+const stages = [
+  {name:'第3境·柳筋境', life:87, mana:50, magic:1.1, guard:3, regen:1, rate:12, need:800},
+  {name:'第4境·骨气境', life:90, mana:70, magic:1.4, guard:3.5, regen:1.3, rate:13, need:1200},
+  {name:'第5境·铸炉境', life:93, mana:100, magic:1.6, guard:4, regen:1.8, rate:15, need:1200}
+];
+const coinNames = ['雪花钱','小暑钱','谷雨钱','金精铜钱'];
+const face = [1,100,1000,10000];
+const last = () => state.stage === stages.length - 1;
+function renderRealm(restart = false) {
+  const stage = stages[state.stage];
+  const next = stages[state.stage + 1];
+  const gap = (stage.need - state.xp) / 10;
+  const detailed = state.detail;
+  label('from', stage.name);
+  label('next', next?.name ?? '预览终点');
+  label('xp', state.xp / 10 + ' / ' + stage.need / 10);
+  meter('progress', state.xp / stage.need, restart);
+  label('detail', detailed ? '收起' : '查看增益');
+  byId('detail').hidden = last();
+  label('gap', last() ? '预览至' + stage.name :
+    (gap ? '尚缺 ' + gap + ' 修为' : '修为已满') +
+    (detailed ? ' · 寿元 +3 年' : ''));
+  label('rise', last() ? '重演' : gap ? '突破' : '立即突破');
+  byId('rise').disabled = !last() && gap > 0;
+}
+function renderStats(restart = false) {
+  const stage = stages[state.stage];
+  label('current', stage.name);
+  label('life', stage.life + ' 年');
+  label('hp', '76 / ' + stage.life);
+  label('mp', state.mana + ' / ' + stage.mana);
+  label('magic', +(stage.magic * (1 + bonus(5)/100)).toFixed(3) + ' ×');
+  label('movement', (100 + bonus(4)) + '%');
+  label('guard', stage.guard + '%');
+  label('speed', stage.rate / 10 + ' ×');
+
+  meter('blood', 76 / stage.life, restart);
+  meter('energy', state.mana / stage.mana, restart);
+  renderRealm(restart);
+}
+function quote() {
+  const stage = stages[state.stage];
+  const gap = stage.need - state.xp;
+  const unit = face[state.coin];
+  const limit = last() ? 0 : Math.min(state.purse[state.coin], Math.ceil(gap / (unit * stage.rate)));
+  const count = Math.min(limit, Math.max(1, state.count));
+  const used = Math.min(count * unit, Math.ceil(gap / stage.rate));
+  return {count, limit, used, gain: Math.min(gap, used * stage.rate), change: count * unit - used};
+}
+function renderPurse() {
+  const q = quote();
+  state.count = q.count;
+  coins.forEach((button, i) => {
+    pressed(button, i === state.coin);
+    label('coin' + i, '× ' + state.purse[i]);
+    button.title = '每枚可引灵气 ' + face[i];
+    button.disabled = last() || state.purse[i] === 0;
+  });
+  label('cost', '投入' + coinNames[state.coin]);
+  label('count', q.count);
+  label('manaGain', '引入灵气 ' + q.used);
+  label('xpGain', '预计修为 +' + q.gain / 10);
+  label('change', q.change ? '找零 ' + q.change + ' 雪花钱' : '每枚 ' + face[state.coin] + ' 灵气');
+  byId('less').disabled = q.count <= 1;
+  byId('more').disabled = q.count >= q.limit;
+  byId('start').disabled = !q.count;
+  label('start', last() ? '预览结束' : state.xp === stages[state.stage].need ? '修为已满' : '开始静修');
+}
+coins.forEach((button,i) => {
+  button.onclick = () => {
+    if (state.coin === i) return;
+    state.coin = i;
+    state.count = 1;
+    renderPurse();
+  };
+});
+byId('less').onclick = () => { state.count--; renderPurse(); };
+byId('more').onclick = () => { state.count++; renderPurse(); };
+byId('start').onclick = () => {
+  const q = quote();
+  if (!q.count) return;
+  state.purse[state.coin] -= q.count;
+  state.purse[0] += q.change;
+  state.mana = Math.min(stages[state.stage].mana, state.mana + q.used);
+  state.xp += q.gain;
+  renderStats();
+  renderPurse();
+  say('静修得修为 ' + q.gain / 10 + (q.change ? ' · 找回雪花钱 ' + q.change : '') +
+    (state.xp === stages[state.stage].need ? ' · 可突破' : ''));
+};
+byId('rise').onclick = () => {
+  if (last()) return reset();
+  if (state.xp < stages[state.stage].need) return;
+  state.stage++;
+  state.xp = 0;
+  state.coin = Math.max(0, state.purse.findIndex(n => n > 0));
+  state.count = 999;
+  navigate(3);
+  renderStats();
+  renderPurse();
+  say('步入' + stages[state.stage].name + ' · 寿元增长三年');
+};
+// Only the arts demo handles combat keys. Selection follows the equipped art.
+const wheel = byId('wheel');
+const ring = byId('ring');
+let hover = -1;
+function updateSelection() {
+  if (!pageSlots().includes(state.selected)) state.selected = 0;
+  label('selected', state.selected ? '已选 · ' + artName(state.selected) : '尚未选招');
+}
+function highlight(index) {
+  hover = index;
+  ring.style.background = 'conic-gradient(from -22.5deg,' + slots.map((_,i) =>
+    (i === hover ? '#963c2b' : '#294940') + ' ' + i*45 + 'deg ' + (i*45+44.5) +
+    'deg,var(--gold) ' + (i*45+44.5) + 'deg ' + (i+1)*45 + 'deg').join(',') + ')';
+}
+function closeWheel() {
+  wheel.hidden = true;
+  hover = -1;
+}
+window.addEventListener('blur', closeWheel);
+wheel.addEventListener('mousemove', event => {
+  const rect = ring.getBoundingClientRect();
+  const x = event.clientX - rect.left - rect.width / 2;
+  const y = event.clientY - rect.top - rect.height / 2;
+  const r = Math.hypot(x,y) / rect.width;
+  const sector = Math.floor((Math.atan2(x,-y) * 180 / Math.PI + 382.5) % 360 / 45);
+  highlight(r < .17 || r > .5 || !pageSlots()[sector] ? -1 : sector);
+});
+wheel.addEventListener('contextmenu', event => {
+  event.preventDefault();
+  resetSelection();
+});
+window.addEventListener('keydown', event => {
+  if (state.tab !== 2 || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.code === 'Escape') return closeWheel();
+  if (event.code === 'KeyC' && wheel.hidden) {
+    all('#ring span').forEach((node,i) => {
+      place(node,i,35,35);
+      node.textContent = artName(pageSlots()[i]);
+    });
+    highlight(-1);
+    wheel.hidden = false;
+  }
+  if (event.code === 'KeyF' && wheel.hidden) {
+    updateSelection();
+    say(state.selected ? '演示释放 · ' + artName(state.selected) : '请先按住 C 选择招式');
+  }
+});
+window.addEventListener('keyup', event => {
+  if (event.code !== 'KeyC' || wheel.hidden) return;
+  if (hover >= 0) state.selected = pageSlots()[hover];
+  closeWheel();
+  updateSelection();
+});
+
+function reset() {
+  state = {
+    stage:0, xp:680, mana:24, coin:0, count:10, purse:[128,12,3,0],
+    tab:0, levels:[3,2,0,1,2,0], manuals:[0,3], detail:false,
+    wheelPage:0, wheelSlots:[6,7,8,...Array(197).fill(0)], known:[6,7,8,9,10],
+    slot:0, selected:0, learning:false
+  };
+  clearTimeout(noticeTimer);
+  label('notice', '');
+  navigate(0);
+  renderStats(true);
+  renderPurse();
+  all('header, .column, footer').forEach((part,i) => reveal(part,i * 65));
+}
+byId('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>

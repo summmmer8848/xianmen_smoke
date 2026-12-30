@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松樱河谷 · 清溪城 | 独立三维沙盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#c6dbd8;color:#fff9e8;font:14px "Microsoft YaHei",sans-serif;overflow:hidden}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,aside,#status{position:fixed;border:1px solid #c9b68785;background:linear-gradient(116deg,#102c2df7,#123738e8);box-shadow:0 6px 24px #09242140;border-radius:5px}
+header{top:18px;left:20px;padding:15px 20px;pointer-events:none}
+strong{font:30px KaiTi,STKaiti,serif;letter-spacing:3px;margin-right:10px}small{font:11px Georgia;color:#f8cf89;letter-spacing:2px}
+mark{display:inline-block;background:#ac472c;color:#fff1ce;margin-right:12px;font:16px KaiTi;padding:6px 5px;border:1px solid #ffcf80}
+p{margin:8px 0 0;font-size:12px;letter-spacing:1px;color:#e6ddc9}
+aside{right:20px;top:18px;display:flex;gap:5px;align-items:center;padding:8px}
+button,select{font:inherit;color:inherit;border:1px solid transparent;border-radius:3px;cursor:pointer;background:none;padding:8px 12px}
+select{background:#163638;border-color:#79908a;max-width:140px}button:hover{background:#385453}button.on{background:#f2dfb5;color:#143438}
+footer{bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:7px;display:flex;justify-content:center;flex-wrap:wrap;gap:3px}
+#status{top:50%;left:50%;transform:translate(-50%,-50%);padding:16px 26px}
+@media(max-width:880px){header{top:8px;left:8px;padding:9px}strong{font-size:21px}small,p{display:none}aside{right:8px;top:64px;padding:4px}button,select{font-size:12px;padding:7px 9px}footer{bottom:10px}}
+</style>
+<canvas id="world" aria-label="清溪城三维沙盘"></canvas>
+<header><mark>清溪</mark><strong id="caption">清溪城</strong><small>QINGXI · 02</small><p id="detail">独立三维预览</p><p>拖动旋转　右键平移　滚轮缩放　双击复位</p></header>
+<aside><select aria-label="定位投影建筑" id="loc"><option value="">定位建筑</option></select><button id="trees" class="on">山林</button><button id="restore">复位</button></aside>
+<footer id="views"></footer><div id="status">正在展开河谷与街巷…</div>
+<script>
+const [ng,nt,nf,lots]=__META__;
+const $=s=>document.getElementById(s),canvas=$('world')
+const places=[
+ ['清溪城','城墙内沿 432 × 408 格 · 58 处投影与演武场',0,91,0,774,.48,.77,48],
+ ['松樱河谷','方圆 4,480 格 · 北峰高 600 格',0,108,0,5990,.16,1.024,56],
+ ['东南谷口','循东江出谷 · 向西北回望',689,92,729,2670,.68,.63,52],
+ ['宗门前庭','南望约 1,300 格 · 设计视线',0,112,0,1311,-3.0182,.131,36],
+ ['北关长街','北门进城 · 沿中轴向南',0,93,-89,101,Math.PI,.32,60],
+ ['演武广场','台宽 24 格 · 两侧投影看棚',0,89,-12,62,.08,.91,53],
+ ['临江竹园','东南水院 · 投影原宽深 106 × 112 格',140,81,132,175,.37,.94,53],
+ ['东渠双桥','由江岸向城内回望',145,77,-30,155,1.96,1.11,53],
+ ['西府主院','西高东低 · 府院与望楼',-137,105,0,263,1.19,.72,52],
+ ['北水门','水面宽 11 格 · 拱顶净高 9 格',145.5,80,-202,37,2.87,.20,45],
+ ['东水门','墙顶步道宽 3 格 · 东渠通往外河',214,82,65.5,44,.94,.56,46],
+ ['墙顶步道','从城内看东水门 · 垛口内侧连续铺石',214,84,65.5,35,-2.46,.79,52]
+]
+let view,home,active=-1,woods=true,queued=false,render=null
+function refresh(){if(render&&!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}}
+function choose(i,custom){
+ active=i;let [label,sub,...v]=custom||places[i];home=v;view=v.slice()
+ $('caption').textContent=label;$('detail').textContent=sub
+ if(i>=0)$('loc').value=''
+ Array.from($('views').children).forEach((b,k)=>b.classList.toggle('on',i===k))
+ refresh()
+}
+places.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);$('views').append(b)})
+lots.forEach(([name],i)=>$('loc').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i+1)))
+$('loc').onchange=()=>{let j=Number($('loc').value)-1;if(j<0)return
+ let [name,x,y,z,w,d]=lots[j];choose(-1,[name,'投影占地 '+w+' × '+d+' 格',x+w/2,y+10,z+d/2,Math.max(56,Math.max(w,d)*1.58),.45,.62,55])}
+$('trees').onclick=()=>{$('trees').classList.toggle('on',woods=!woods);refresh()}
+canvas.ondblclick=$('restore').onclick=()=>{view=home.slice();refresh()}
+choose(Math.max(0,Math.min(places.length-1,parseInt(location.hash.slice(1))||0)))
+let pointers=new Map(),pan=false
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pan=e.button!==0||e.shiftKey}
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
+function zoom(t){view[3]=clamp(view[3]*t,5,8100);refresh()}
+canvas.onpointermove=e=>{
+ let a=pointers.get(e.pointerId);if(!a)return
+ let x=e.clientX,y=e.clientY,dx=x-a[0],dy=y-a[1],o=[...pointers].find(([k])=>k!==e.pointerId)
+ if(o){let [u,v]=o[1];zoom(Math.hypot(a[0]-u,a[1]-v)/Math.max(1,Math.hypot(x-u,y-v)))}
+ if(o||pan){let c=Math.cos(view[4]),s=Math.sin(view[4]),k=view[3]/innerHeight*(o?.4:.8)
+ view[0]+=(-dx*c-dy*s)*k;view[2]+=(dx*s-dy*c)*k}
+ else {view[4]-=dx*.006;view[5]=clamp(view[5]+dy*.005,.035,1.566)}
+ pointers.set(e.pointerId,[x,y]);refresh()
+}
+canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>{if(pointers.delete(e.pointerId))refresh()}
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-210,210)*.0013))}
+window.onresize=refresh
+async function init(){
+const gl=canvas.getContext('webgl2',{antialias:true,alpha:false})
+if(!gl)throw Error('请使用支持 WebGL 2 的浏览器并开启硬件加速')
+const binary=atob('__BINARY__')
+const stream=new Blob([Uint8Array.from(binary,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+const data=await new Response(stream).arrayBuffer()
+if(data.byteLength!==10*(ng+nt+nf))throw Error('数据长度异常，请重新打开完整文件')
+const program=gl.createProgram()
+function add(type,code){const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+add(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+layout(location=0)in vec3 pos;
+layout(location=1)in vec3 col;
+layout(location=2)in float info;
+uniform vec3 eye,side,up,dir;
+uniform vec2 lens;
+uniform int mode;
+out vec3 tint;
+out float depth;
+void main(){
+ vec3 p=pos*.25;
+ tint=col;
+ if(mode==1){
+   int layer=gl_VertexID/12;
+   int k=gl_VertexID/3%4;
+   int j=gl_VertexID%3;
+   float a=float((k+j)%4)*1.570796;
+   float radius=info*(layer==1?.275:.39);
+   p+=j==2?vec3(0.,info*(layer==1?1.12:.78),0.):vec3(cos(a)*radius,layer==1?info*.43:0.,sin(a)*radius);
+   tint*=j==2?1.24:(k==0||k==3?.78:1.);
+ }else if(mode==2){
+   int k=int(info);
+   vec2 v=vec2(gl_VertexID%2,gl_VertexID/2);
+   float o=(k%2==0)?1.:0.;
+   p=pos+(k<2?vec3(o,v):k<4?vec3(v.x,o,v.y):vec3(v,o));
+ }
+ vec3 delta=p-eye;
+ depth=dot(delta,dir);
+ gl_Position=vec4(vec2(dot(delta,side),dot(delta,up))*lens,depth*1.000047-0.44,depth);
+}`)
+add(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 tint;
+in float depth;
+uniform float haze;
+out vec4 color;
+void main(){
+ float d=max(0.,depth-haze);
+ float fog=clamp(1.-exp(-d*.000285),0.,.85);
+ color=vec4(mix(tint,vec3(.79,.864,.83),fog),1.);
+}`)
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+const U=k=>gl.getUniformLocation(program,k)
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+let N=Math.round(Math.sqrt(ng)),idx=new Uint32Array((N-1)*(N-1)*6),offset=0
+for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){let u=i+j*N;idx.set([u,u+1,u+N,u+1,u+N,u+N+1],offset);offset+=6}
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW)
+function bind(mode,start){
+ gl.uniform1i(U('mode'),mode)
+ gl.vertexAttribPointer(0,3,gl.SHORT,false,10,start*10);gl.vertexAttribPointer(1,3,gl.UNSIGNED_BYTE,true,10,start*10+6);gl.vertexAttribPointer(2,1,gl.UNSIGNED_BYTE,false,10,start*10+9)
+ for(let k=0;k<3;k++){gl.enableVertexAttribArray(k);gl.vertexAttribDivisor(k,mode?1:0)}
+}
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.785,.871,.889,1)
+render=()=>{
+ const res=Math.min(devicePixelRatio,1.6,2150/innerWidth)
+ let w=Math.round(innerWidth*res),h=Math.round(innerHeight*res)
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ const [x,y,z,r,t,b,fov]=view,ct=Math.cos(t),st=Math.sin(t),cb=Math.cos(b),sb=Math.sin(b)
+ const len=1/Math.tan(fov*Math.PI/360),scale=len*Math.min(1,w/h*1.17)
+ gl.uniform3f(U('eye'),x+r*st*cb,y+r*sb,z+r*ct*cb)
+ gl.uniform3f(U('dir'),-st*cb,-sb,-ct*cb)
+ gl.uniform3f(U('side'),ct,0,-st)
+ gl.uniform3f(U('up'),-st*sb,cb,-ct*sb)
+ gl.uniform2f(U('lens'),scale*h/w,scale)
+ gl.uniform1f(U('haze'),r*.81)
+ bind(0,0);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_INT,0)
+ if(woods && (r>180||Math.hypot(x,z)>120||b<.48)){bind(1,ng);gl.drawArraysInstanced(gl.TRIANGLES,0,r>2000?12:24,pointers.size?Math.ceil(nt/5):nt)}
+ bind(2,ng+nt);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nf)
+ if(gl.getError()!==gl.NO_ERROR)throw Error('显卡绘制失败')
+}
+render();$('status').hidden=true
+}
+init().catch(e=>{$('status').textContent=e.message;console.error(e)})
+</script></html>

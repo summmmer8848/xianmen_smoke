@@ -1,0 +1,10 @@
+.gradle/
+build/
+run/
+run-*/
+logs/
+.modmind/
+.work/
+work/
+.gradle-cloud-storage-test/
+pack/reference/xunxian-0.3.0.zip

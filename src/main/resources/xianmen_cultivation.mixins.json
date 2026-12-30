@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"cn.xianmen.cultivation.mixin","compatibilityLevel":"JAVA_21","mixins":["HealthRange","RitualLock"],"client":["ScreenFonts","ContainerFonts","GuiFonts","TrueTypeGlyphProviderMixin","CastArmPose","GlaivePress","GlaiveHeldItem","GlaiveSkin","GlaiveArmor"],"injectors":{"defaultRequire":1}}

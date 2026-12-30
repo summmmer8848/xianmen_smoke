@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>仙门 · 三版界面对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(96vw,max(750px,calc(177.77vh - 285px)),1920px);padding:18px 0;background:#efede7;color:#293531;font:14px/1.5 MiSans,"Microsoft YaHei",sans-serif;--ink:#97311e}
+body:has(#B:checked){background:#e9e6df;--ink:#59452d}
+body:has(#C:checked){background:#e6ece7;--ink:#125956}
+header,nav,footer,fieldset{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+h1{font:600 21px FZYaSong-M-GBK,"SimSun",serif;letter-spacing:2px;margin:0;color:var(--ink)}
+nav{margin:15px 0}
+a{color:var(--ink);text-underline-offset:4px}
+fieldset{background:#ffffff91;padding:3px;border:none;margin:0;gap:4px;border-radius:6px;flex-wrap:nowrap;min-width:0}
+fieldset label{flex:1;position:relative;text-align:center}
+input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+span{padding:7px 18px;display:block;white-space:nowrap;border-radius:4px}
+input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+input:hover+span{background:#00000009}
+input:checked+span{background:var(--ink);color:white}
+figure{margin:0;position:relative;display:none;box-shadow:0 8px 24px #171b1712}
+figure a{cursor:zoom-in}
+img{display:block;width:100%;height:auto}
+figure label{display:block;position:absolute;cursor:pointer}
+figure label:hover{box-shadow:0 0 0 1px #ac773a8f;background:#f2c56718}
+body:has(#A:checked):has(#J:checked):not(:has(#empty:checked)) #show-A-J,
+body:has(#A:checked):has(#K:checked) #show-A-K,
+body:has(#A:checked):has(#NPC:checked) #show-A-NPC,
+body:has(#A:checked):has(#HUD:checked) #show-A-HUD,
+body:has(#A:checked):has(#J:checked):has(#empty:checked) #show-A-empty,
+body:has(#B:checked):has(#J:checked):not(:has(#empty:checked)) #show-B-J,
+body:has(#B:checked):has(#K:checked) #show-B-K,
+body:has(#B:checked):has(#NPC:checked) #show-B-NPC,
+body:has(#B:checked):has(#HUD:checked) #show-B-HUD,
+body:has(#B:checked):has(#J:checked):has(#empty:checked) #show-B-empty,
+body:has(#C:checked):has(#J:checked):not(:has(#empty:checked)) #show-C-J,
+body:has(#C:checked):has(#K:checked) #show-C-K,
+body:has(#C:checked):has(#NPC:checked) #show-C-NPC,
+body:has(#C:checked):has(#HUD:checked) #show-C-HUD,
+body:has(#C:checked):has(#J:checked):has(#empty:checked) #show-C-empty{display:block}
+footer{margin-top:13px;font-size:13px;color:#405047}
+footer label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink)}
+body:not(:has(#J:checked)) footer label{display:none}
+@media(max-width:812px){nav{display:grid;grid-template-columns:1fr}span{padding:7px 2px;font-size:clamp(10px,3.2vw,14px)}h1{font-size:18px}}
+</style></head>
+<body>
+<header><h1>仙门 · 界面对照</h1><a href="HUD.png" target="_blank" rel="noopener">并排对比三版血条 ↗</a></header>
+<nav>
+<fieldset aria-label="风格"><label><input type="radio" id="A" name="plan" checked="checked"/><span>A　竹庭</span></label>
+<label><input type="radio" id="B" name="plan"/><span>B　灯影</span></label>
+<label><input type="radio" id="C" name="plan"/><span>C　青岚</span></label></fieldset>
+<fieldset aria-label="界面"><label><input type="radio" id="J" name="page" checked="checked"/><span>J 个人</span></label>
+<label><input type="radio" id="K" name="page"/><span>K 宗门</span></label>
+<label><input type="radio" id="NPC" name="page"/><span>NPC 人物</span></label>
+<label><input type="radio" id="HUD" name="page"/><span>HUD 血条</span></label></fieldset>
+</nav>
+<main>
+<figure id="show-A-J"><a href="A-J.png" target="_blank" rel="noopener"><img alt="竹庭 · J 个人" width="1920" height="1080" src="A-J.png"/></a><label for="empty" title="卸下长生佩" style="left:47.14%;top:39.91%;width:8.54%;height:17.04%"></label>
+<label for="empty" title="卸下长生佩" style="left:35.42%;top:89.81%;width:6.67%;height:6.30%"></label></figure>
+<figure id="show-A-K"><a href="A-K.png" target="_blank" rel="noopener"><img alt="竹庭 · K 宗门" width="1920" height="1080" src="A-K.png"/></a></figure>
+<figure id="show-A-NPC"><a href="A-NPC.png" target="_blank" rel="noopener"><img alt="竹庭 · NPC 人物" width="1920" height="1080" src="A-NPC.png"/></a></figure>
+<figure id="show-A-HUD"><a href="A-HUD.png" target="_blank" rel="noopener"><img alt="竹庭 · HUD 血条" width="1920" height="1080" src="A-HUD.png"/></a></figure>
+<figure id="show-A-empty"><a href="A-empty.png" target="_blank" rel="noopener"><img alt="竹庭 · J 已卸下" width="1920" height="1080" src="A-empty.png"/></a><label for="empty" title="戴回长生佩" style="left:47.14%;top:39.91%;width:8.54%;height:17.04%"></label>
+<label for="empty" title="戴回长生佩" style="left:35.42%;top:89.81%;width:6.67%;height:6.30%"></label></figure>
+<figure id="show-B-J"><a href="B-J.png" target="_blank" rel="noopener"><img alt="灯影 · J 个人" width="1920" height="1080" src="B-J.png"/></a><label for="empty" title="卸下长生佩" style="left:84.27%;top:45.83%;width:8.39%;height:17.50%"></label>
+<label for="empty" title="卸下长生佩" style="left:84.53%;top:86.39%;width:10.52%;height:7.41%"></label></figure>
+<figure id="show-B-K"><a href="B-K.png" target="_blank" rel="noopener"><img alt="灯影 · K 宗门" width="1920" height="1080" src="B-K.png"/></a></figure>
+<figure id="show-B-NPC"><a href="B-NPC.png" target="_blank" rel="noopener"><img alt="灯影 · NPC 人物" width="1920" height="1080" src="B-NPC.png"/></a></figure>
+<figure id="show-B-HUD"><a href="B-HUD.png" target="_blank" rel="noopener"><img alt="灯影 · HUD 血条" width="1920" height="1080" src="B-HUD.png"/></a></figure>
+<figure id="show-B-empty"><a href="B-empty.png" target="_blank" rel="noopener"><img alt="灯影 · J 已卸下" width="1920" height="1080" src="B-empty.png"/></a><label for="empty" title="戴回长生佩" style="left:84.27%;top:45.83%;width:8.39%;height:17.50%"></label>
+<label for="empty" title="戴回长生佩" style="left:84.53%;top:86.39%;width:10.52%;height:7.41%"></label></figure>
+<figure id="show-C-J"><a href="C-J.png" target="_blank" rel="noopener"><img alt="青岚 · J 个人" width="1920" height="1080" src="C-J.png"/></a><label for="empty" title="卸下长生佩" style="left:68.33%;top:74.63%;width:8.23%;height:20.65%"></label>
+<label for="empty" title="卸下长生佩" style="left:85.00%;top:62.13%;width:10.42%;height:7.87%"></label></figure>
+<figure id="show-C-K"><a href="C-K.png" target="_blank" rel="noopener"><img alt="青岚 · K 宗门" width="1920" height="1080" src="C-K.png"/></a></figure>
+<figure id="show-C-NPC"><a href="C-NPC.png" target="_blank" rel="noopener"><img alt="青岚 · NPC 人物" width="1920" height="1080" src="C-NPC.png"/></a></figure>
+<figure id="show-C-HUD"><a href="C-HUD.png" target="_blank" rel="noopener"><img alt="青岚 · HUD 血条" width="1920" height="1080" src="C-HUD.png"/></a></figure>
+<figure id="show-C-empty"><a href="C-empty.png" target="_blank" rel="noopener"><img alt="青岚 · J 已卸下" width="1920" height="1080" src="C-empty.png"/></a><label for="empty" title="戴回长生佩" style="left:68.33%;top:74.63%;width:8.23%;height:20.65%"></label>
+<label for="empty" title="戴回长生佩" style="left:85.00%;top:62.13%;width:10.42%;height:7.87%"></label></figure>
+</main>
+<footer><label><input type="checkbox" id="empty"/>卸下长生佩　·　也可点佩饰切换</label>
+<div>点击画面其他位置查看原图。各页为概念稿，佩饰状态仅在 J 页演示。</div></footer>
+</body></html>

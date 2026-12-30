@@ -1,0 +1,249 @@
+{
+  "caves": {
+    "caveCarverProbability": 0.0,
+    "cheeseCaveDepthOffset": 1.5625,
+    "cheeseCaveProbability": 0.0,
+    "deepCaveCarverProbability": 0.0,
+    "entranceCaveProbability": 0.0,
+    "largeOreVeins": true,
+    "legacyCarverDistribution": false,
+    "noodleCaveProbability": 0.0,
+    "ravineCarverProbability": 0.0,
+    "spaghettiCaveProbability": 0.0
+  },
+  "climate": {
+    "biomeEdgeShape": {
+      "type": "SIMPLEX",
+      "gain": 0.5,
+      "lacunarity": 2.65,
+      "octaves": 2,
+      "scale": 24,
+      "strength": 14
+    },
+    "biomeShape": {
+      "biomeSize": 2000,
+      "biomeWarpScale": 150,
+      "biomeWarpStrength": 80,
+      "macroNoiseSize": 8
+    },
+    "moisture": {
+      "bias": 0.0,
+      "falloff": 1,
+      "max": 0.25396115,
+      "min": 0.2586502,
+      "scale": 6,
+      "seedOffset": 0
+    },
+    "swampMaxHeight": 12,
+    "temperature": {
+      "bias": 0.05,
+      "falloff": 2,
+      "max": 0.60899067,
+      "min": 0.61234,
+      "scale": 6,
+      "seedOffset": 0
+    }
+  },
+  "fakeWaterBiomes": {
+    "badlandsBelowSeaLevelOceanBiomes": true,
+    "enableFakeWaterBiomes": false,
+    "heightOffset": 0.0,
+    "steppeBelowSeaLevelRiverBiomes": true
+  },
+  "filters": {
+    "erosion": {
+      "depositeRate": 0.5,
+      "dropletLifetime": 12,
+      "dropletVelocity": 0.7,
+      "dropletVolume": 0.7,
+      "dropletsPerChunk": 135,
+      "erosionRate": 0.5,
+      "legacyMinCapacity": false
+    },
+    "smoothing": {
+      "iterations": 1,
+      "smoothingRadius": 1.8,
+      "smoothingRate": 0.9
+    }
+  },
+  "island": {
+    "beachCoverage": 0.3,
+    "beachWidth": 0.15,
+    "coastNoise": {
+      "gain": 0.5,
+      "lacunarity": 2.0,
+      "octaves": 5
+    },
+    "enableArchipelago": false,
+    "islandBaseScale": 0.3,
+    "islandDensity": 0.5,
+    "islandHeight": 0.5,
+    "islandHorizontalScale": 1.0,
+    "islandSize": 200.0,
+    "islandVerticalScale": 1.0,
+    "mountainChance": 0.3,
+    "offshoreDepth": 0.5,
+    "volcanoChance": 0.1
+  },
+  "miscellaneous": {
+    "customBiomeFeatures": true,
+    "erosionDecorator": false,
+    "mountainBiomeUsage": 0.4,
+    "naturalSnowDecorator": true,
+    "oreCompatibleStoneOnly": true,
+    "plainStoneErosion": false,
+    "settingsVersion": 2,
+    "smoothLayerDecorator": true,
+    "snowLine": {
+      "enabled": false,
+      "height": 140,
+      "variation": 12
+    },
+    "strata": {
+      "maxDepth": 1.5,
+      "maxLayers": 30,
+      "minDepth": 0.1,
+      "minLayers": 10
+    },
+    "strataDecorator": true,
+    "strataRegionSize": 600,
+    "vanillaLavaLakes": false,
+    "vanillaLavaSprings": false,
+    "vanillaSprings": true,
+    "volcanoBiomeUsage": 0.4
+  },
+  "rivers": {
+    "branchRivers": {
+      "bankWidth": 50,
+      "bedDepth": 10,
+      "bedWidth": 20,
+      "fade": 0.975,
+      "maxBankHeight": 1,
+      "minBankHeight": 0
+    },
+    "lakes": {
+      "chance": 1.0,
+      "depth": 20,
+      "maxBankHeight": 1,
+      "maxStartDistance": 0.03,
+      "minBankHeight": 1,
+      "minStartDistance": 0.0,
+      "sizeMax": 500,
+      "sizeMin": 100
+    },
+    "mainRivers": {
+      "bankWidth": 50,
+      "bedDepth": 10,
+      "bedWidth": 20,
+      "fade": 0.75,
+      "maxBankHeight": 1,
+      "minBankHeight": 0
+    },
+    "riverCount": 30,
+    "seedOffset": 0,
+    "wetlands": {
+      "chance": 0.0,
+      "sizeMax": 225,
+      "sizeMin": 175
+    }
+  },
+  "structures": {
+    "structures": {}
+  },
+  "surface": {
+    "erosion": {
+      "dirtMin": 95,
+      "dirtSteepness": 0.475,
+      "dirtVariance": 40,
+      "rockMin": 1024,
+      "rockSteepness": 0.65,
+      "rockVariance": 30,
+      "screeSteepness": 0.4
+    }
+  },
+  "terrain": {
+    "badlands": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    },
+    "dales": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    },
+    "general": {
+      "fancyMountains": true,
+      "globalHorizontalScale": 5.0,
+      "globalVerticalScale": 1.0,
+      "terrainRegionSize": 141,
+      "terrainSeedOffset": 0
+    },
+    "hills": {
+      "baseScale": 0.81606114,
+      "horizontalScale": 5.346354,
+      "verticalScale": 1.7089765,
+      "weight": 8.38755
+    },
+    "mountains": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    },
+    "plains": {
+      "baseScale": 1.013002,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 5.286066
+    },
+    "plateau": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    },
+    "steppe": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    },
+    "torridonian": {
+      "baseScale": 1.0,
+      "horizontalScale": 2.8209558,
+      "verticalScale": 3.8793454,
+      "weight": 0.0
+    },
+    "volcano": {
+      "baseScale": 1.0,
+      "horizontalScale": 1.0,
+      "verticalScale": 1.0,
+      "weight": 0.0
+    }
+  },
+  "world": {
+    "continent": {
+      "continentJitter": 0.7,
+      "continentScale": 10000,
+      "continentType": "SINGLE"
+    },
+    "controlPoints": {
+      "beach": 0.327,
+      "coast": 0.448,
+      "deepOcean": 0.1,
+      "inland": 0.502,
+      "shallowOcean": 0.25
+    },
+    "properties": {
+      "altitudeCoolingFollowsHeight": true,
+      "generationFixes": true,
+      "generationVersion": 1,
+      "seaLevel": 63,
+      "spawnType": "CONTINENT_CENTER",
+      "worldHeight": 320
+    }
+  }
+}

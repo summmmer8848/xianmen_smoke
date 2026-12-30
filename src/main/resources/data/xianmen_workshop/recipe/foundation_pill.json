@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_workshop:pill"
+    },
+    {
+      "item": "xianmen_cultivation:vein_crystal"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:foundation_pill"
+  }
+}

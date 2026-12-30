@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "xianmen_workshop:block/furnace",
+    "top": "xianmen_workshop:block/furnace_top",
+    "bottom": "minecraft:block/deepslate_tiles"
+  }
+}

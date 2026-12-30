@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "model": "xianmen:models/block/court/garden_zhiwu_inf_shitou_2.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "xianmen:block/court/zhiwu_inf_stone_aa"
+  },
+  "ambientocclusion": false
+}

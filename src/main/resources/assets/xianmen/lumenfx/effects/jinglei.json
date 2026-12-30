@@ -1,0 +1,155 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": true
+  },
+  "materials": {
+    "shadow": {
+      "fragment_shader": "lumenfx:core/color",
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false
+    },
+    "glow": {
+      "fragment_shader": "lumenfx:core/color",
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false
+    }
+  },
+  "emitters": [
+    {
+      "name": "storm_cloud",
+      "renderer": "sprite",
+      "material": "shadow",
+      "loop": false,
+      "local_space": false,
+      "duration": 1,
+      "rate": 0,
+      "max_particles": 9,
+      "bursts": [
+        { "time": 0, "count": 9 }
+      ],
+      "lifetime": { "min": 0.52, "max": 0.87 },
+      "width": 0.39,
+      "height": 0.38,
+      "shape": {
+        "type": "sphere",
+        "size": [0.53, 0.14, 0.53],
+        "surface": true
+      },
+      "drag": 2.8,
+      "color": [
+        0.088,
+        0.018,
+        0.19,
+        {
+          "keys": [
+            { "time": 0, "value": 0 },
+            { "time": 0.13, "value": 0.46 },
+            { "time": 1, "value": 0 }
+          ]
+        }
+      ],
+      "start_direction": [0, 1, 0],
+      "start_speed": 0.85,
+      "size_over_life": {
+        "keys": [
+          { "time": 0, "value": 0.48 },
+          { "time": 0.28, "value": 1.12 },
+          { "time": 1, "value": 1.4 }
+        ]
+      },
+      "sort_order": -2
+    },
+    {
+      "name": "flash",
+      "rotation": 0.785,
+      "renderer": "sprite",
+      "material": "glow",
+      "loop": false,
+      "local_space": false,
+      "duration": 1,
+      "rate": 0,
+      "max_particles": 2,
+      "bursts": [
+        { "time": 0, "count": 2 }
+      ],
+      "lifetime": { "min": 0.14, "max": 0.21 },
+      "width": 0.47,
+      "height": 0.47,
+      "shape": {
+        "type": "point"
+      },
+      "drag": 2.8,
+      "color": [
+        0.94,
+        0.8,
+        1,
+        {
+          "keys": [
+            { "time": 0, "value": 0.94 },
+            { "time": 0.32, "value": 0.8 },
+            { "time": 1, "value": 0 }
+          ]
+        }
+      ],
+      "size_over_life": {
+        "keys": [
+          { "time": 0, "value": 0.26 },
+          { "time": 0.23, "value": 1 },
+          { "time": 1, "value": 0.08 }
+        ]
+      },
+      "sort_order": 2
+    },
+    {
+      "name": "arc_spray",
+      "renderer": "sprite",
+      "material": "glow",
+      "loop": false,
+      "local_space": false,
+      "duration": 1,
+      "rate": 0,
+      "max_particles": 24,
+      "bursts": [
+        { "time": 0, "count": 24 }
+      ],
+      "lifetime": { "min": 0.26, "max": 0.61 },
+      "width": { "min": 0.044, "max": 0.11 },
+      "height": { "min": 0.15, "max": 0.24 },
+      "shape": {
+        "type": "sphere",
+        "size": [0.56, 0.19, 0.56],
+        "surface": true
+      },
+      "drag": 2.8,
+      "color": [
+        0.64,
+        0.22,
+        1,
+        {
+          "keys": [
+            { "time": 0, "value": 0.83 },
+            { "time": 0.52, "value": 0.73 },
+            { "time": 1, "value": 0 }
+          ]
+        }
+      ],
+      "start_direction": [0, 1, 0],
+      "start_speed": { "min": 2, "max": 5 },
+      "force_over_life": [0, -7, 0],
+      "rotation": { "min": -0.78, "max": 0.78 },
+      "angular_velocity": { "min": -2, "max": 2 },
+      "size_over_life": {
+        "keys": [
+          { "time": 0, "value": 1 },
+          { "time": 0.7, "value": 0.62 },
+          { "time": 1, "value": 0 }
+        ]
+      }
+    }
+  ]
+}

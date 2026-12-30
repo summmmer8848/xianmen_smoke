@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "model": "xianmen:models/block/court/garden_hanart_mod_shuanpan.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "xianmen:block/court/hanart_mod_shuanpan"
+  },
+  "ambientocclusion": false
+}

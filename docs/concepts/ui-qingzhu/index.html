@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仙门 · 清竹</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#243a33;background:#f8f6ee;font:14px/1.6 MiSans,"Microsoft YaHei",sans-serif}
+header,footer,nav,#controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer{justify-content:space-between;padding:10px 2vw}
+strong{font:normal 20px FZYaSong-M-GBK,STSong,serif}
+button,a{background:none;cursor:pointer;font:inherit;text-decoration:none;color:inherit;border:0;padding:7px 11px}
+button:hover,a:hover,button[aria-pressed=true]{box-shadow:inset 0 -2px #ac4026;color:#a33622}
+button:focus-visible,a:focus-visible{outline:3px solid #b5762d}
+main{display:grid;place-items:center;min-height:calc(100vh - 122px);background:#d7dfd9}
+#stage{width:min(100%,1920px,calc((100vh - 122px)*16/9));position:relative;aspect-ratio:16/9}
+#stage.wide{width:min(100%,1920px);aspect-ratio:1920/754}
+img,#hits{position:absolute;width:100%;height:100%;inset:0;display:block}
+#hits button{position:absolute;font-size:0;padding:0;color:transparent}
+#hits button:hover{box-shadow:inset 0 -2px #b77a39;background:#ffe5ad11}
+#hits button:focus-visible{outline-color:#bc7a30;outline-offset:2px}
+#hits .sector:hover{box-shadow:none;background:transparent}
+#stage.wheel{touch-action:manipulation}
+#stage.wheel #picture{user-select:none}
+#hits .trait::before{content:"";position:absolute;inset:-53.125% 0}
+#hits .trait:hover{background:transparent;box-shadow:none}
+#hits .trait:hover::after{content:"";position:absolute;inset:100% 34% auto;border-bottom:2px solid #9a6c39}
+footer{color:#40554e}
+#tip{flex:1;text-align:center;min-width:260px}
+@media(max-width:1160px){header,footer,nav{justify-content:center;gap:3px}main{min-height:0}#stage{width:100%}body{font-size:12px}strong{display:none}#tip{flex-basis:100%}}
+</style>
+<header>
+<strong>仙门　·　清竹</strong><nav id="nav" aria-label="查看概念图"></nav>
+<a href="../ui-dengzhu/HUD.png" target="_blank" rel="noopener">三款血条 ↗</a>
+</header>
+<main><div id="stage">
+<img id="picture" src="J.png" alt="人物道途">
+<div id="hits"></div>
+</div></main>
+<footer><span>离线概念稿 · 数值与卡池为示例</span>
+<span id="tip" aria-live="polite"></span><div id="controls"></div>
+<a id="original" target="_blank" rel="noopener">查看原图 ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const pages={J:'J · 个人',manual:'功法',moves:'招式',wheel:'轮盘',break:'突破',draw:'抽词条',grades:'五级纹样',K:'K · 宗门',NPC:'春禾',legacy:'轮回传承'};
+const traits=['灵根亲和','逆天改命','福星高照','双修奇才','金身道胎','早起鸟'];
+const effects=['灵气上限 +5%，回灵 +10%','寿元 +12，最终伤害 +10%','宝箱额外掉落 +20%','双修时突破所需修为 −10%，修炼速度 +10%','寿元 +8，肉身减伤 +3%，最终伤害 +6%','白天修炼速度 +10%，清晨回复 2 点寿元'];
+const inherit=['招式经验','功法经验','修为'];
+let page, lock=-1, spent=false, confirmed=0, empty=false, legacy=2;
+const tabs={};
+function ids(set){
+  return [0,1,2].map(i=>set===0||i===set-2?i:i+3);
+}
+function button(container,label,action){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=label;
+  b.onclick=()=>{b.blur();action()};
+  container.append(b);return b;
+}
+function hit(label,x,y,w,h,action,kind=''){
+  const b=button(el('hits'),label,action);
+  b.className=kind;
+  b.style.cssText='left:'+x/19.2+'%;top:'+y/10.8+'%;width:'+w/19.2+'%;height:'+h/10.8+'%';
+  b.title=label;
+}
+const personal=['J','manual','moves','break'];
+const books=['听泉经','长生箓','庚金剑诀','行云步'];
+const skills=['飞剑','春回','焚心','凝霜','金钟','惊雷','点星刺','涧月回潮刀'];
+const phases=['就绪','不足','仪式中','成功','中断'];
+const shots=['break','break-lack','break-active','break-success','break-stop'];
+let book=0,toggled=false,spell=0,phase=0,aim=0,chosen=-1,holding=false;
+const suffix=i=>i===0?'':'-'+(i+1);
+function selectBook(i){
+  if(i!==book)toggled=false;
+  book=i;render();
+}
+function selectSpell(i){spell=i;render()}
+function setPhase(i){phase=i;render()}
+function show(key){
+  if(key==='wheel')aim=spell;
+  holding=false;page=key;render();
+}
+function wheelFile(){return aim<0?'wheel-idle':'wheel'+suffix(aim)}
+function wheelText(){return '战斗轮盘，'+(aim<0?'中心留空':skills[aim])}
+function pointAt(i){
+  if(i===aim)return;
+  aim=i;
+  const img=el('picture');
+  img.alt=wheelText();el('original').href=img.src=wheelFile()+'.png';
+}
+function closeWheel(action){
+  if(page!=='wheel')return;
+  if(action==='pick'&&aim>=0)chosen=spell=aim;
+  if(action==='clear')chosen=-1;
+  show('moves');
+  el('tip').textContent=(action==='cancel'?'已取消。':action==='clear'?'已清除。':'')+
+    (chosen<0?'未选招式。':'已选「'+skills[chosen]+'」。')+'　按住 C 可重选，图册不施法。';
+}
+function sector(e){
+  const r=el('stage').getBoundingClientRect();
+  const dx=(e.clientX-r.left)/r.width*1920-960,dy=(e.clientY-r.top)/r.height*1080-540;
+  return Math.hypot(dx,dy)<=128?-1:(Math.floor(Math.atan2(dx,-dy)*4/Math.PI+.5)+8)%8;
+}
+el('stage').onpointermove=e=>{if(page==='wheel')pointAt(sector(e))};
+el('stage').onclick=e=>{
+  if(page!=='wheel'||holding||e.target.closest('button'))return;
+  pointAt(sector(e));closeWheel('pick');
+};
+el('stage').oncontextmenu=e=>{
+  if(page==='wheel'){e.preventDefault();closeWheel('clear')}
+};
+document.addEventListener('keyup',e=>{
+  if(holding&&e.key.toLowerCase()==='c')closeWheel('pick');
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&holding)closeWheel('cancel');
+});
+function restart(){lock=-1;spent=false;show('draw')}
+function choose(i){
+  if(i<0||i>2)return;
+  if(page==='legacy')legacy=i;
+  else if(page==='draw'&&!spent)lock=lock===i?-1:i;
+  else return;
+  render();
+}
+function reroll(){
+  if(page!=='draw'||spent)return;
+  spent=true;render();
+}
+function confirmPick(){
+  if(page==='legacy'){restart();return}
+  if(page!=='draw')return;
+  confirmed=spent?lock+2:0;
+  show('J');
+}
+function render(){
+  const tools=el('controls'),tip=el('tip'),img=el('picture');
+  el('hits').replaceChildren();tools.replaceChildren();
+  for(const key in tabs)tabs[key].setAttribute('aria-pressed',String(page===key));
+  let file=page, description=pages[page];
+  if(page==='manual'){
+    const equipped=books.map((_,i)=>(i%2===0)!==(i===book&&toggled));
+    file='manual'+suffix(book)+(toggled?'-toggle':'');
+    const label=(equipped[book]?'卸下':'装备')+books[book];
+    description+='，'+books[book]+(equipped[book]?'已装备':'未装备');
+    tip.textContent='点击书目或用 ← → 翻阅。每卷独立演示装卸，换卷时恢复示例配装。';
+    books.forEach((s,i)=>hit('查看'+s,78,228+i*135,467,116,()=>selectBook(i)));
+    hit('上一卷',780,866,76,82,()=>selectBook((book+3)%4));
+    hit('下一卷',1064,866,76,82,()=>selectBook((book+1)%4));
+    let slot=0;
+    equipped.forEach((yes,i)=>{
+      if(yes)hit('已装备 · '+books[i],1373+77*slot++,616,68,110,()=>selectBook(i));
+    });
+    const toggle=()=>{toggled=!toggled;render()};
+    hit(label,1372,902,212,62,toggle);
+    button(tools,label,toggle);
+  }else if(page==='moves'){
+    file='moves'+suffix(spell);
+    description+='，第 1 页第 '+(spell+1)+' 位，'+skills[spell];
+    tip.textContent='点击招式或对应位置查看详情。按住 C 移向招式，松开选定。仅预览第 1 页。';
+    skills.forEach((s,i)=>{
+      const a=i*Math.PI/4;
+      hit(s,78,218+i*86,464,80,()=>selectSpell(i));
+      hit('第 '+(i+1)+' 位 · '+s,888+239*Math.sin(a),469-239*Math.cos(a),144,143,()=>selectSpell(i));
+    });
+    hit('预览战斗轮盘',1371,899,216,69,()=>show('wheel'));
+    button(tools,'预览轮盘',()=>show('wheel'));
+  }else if(page==='wheel'){
+    description=wheelText();file=wheelFile();
+    tip.textContent='移向招式，点击或松开 C 选定。中心保留原选择，右键清除，Esc 取消。';
+    skills.forEach((s,i)=>{
+      const a=i*Math.PI/4;
+      hit('选定'+s,890+222*Math.sin(a),472-222*Math.cos(a),140,140,()=>{
+        pointAt(i);if(!holding)closeWheel('pick');
+      },'sector');
+    });
+    button(tools,'返回招式',()=>closeWheel('cancel'));
+  }else if(page==='break'){
+    description+='，凝道基 · '+phases[phase];file=shots[phase];
+    tip.textContent=[
+      '点击「开始突破」查看静立中的进度。练气和武道使用独立示例数值。',
+      '还差 48 点修为和 2 枚灵脉结晶。点「就绪」查看备齐后的界面。',
+      '点击白鹤查看成功，或点击「中断仪式」查看返还和冷却。',
+      '洞府境初入已开启自然静修。点「返回属性」回到原人物示例。',
+      '600 点修为保留 540 点，材料返还，冷却 5 分钟。'
+    ][phase];
+    phases.forEach((s,i)=>button(tools,s,()=>setPhase(i)).setAttribute('aria-pressed',String(i===phase)));
+    if(phase===0)hit('开始突破',846,928,228,64,()=>setPhase(2));
+    if(phase===2){
+      hit('查看突破成功',704,220,512,512,()=>setPhase(3));
+      hit('中断仪式',859,927,202,65,()=>setPhase(4));
+    }
+    if(phase===3)hit('返回属性',846,928,228,64,()=>{phase=0;show('J')});
+  }else if(page==='J'){
+    file='J'+(confirmed?'-'+confirmed:'')+(empty?'-empty':'');
+    const result=ids(confirmed);
+    const label=(empty?'佩戴':'卸下')+'长生佩';
+    description+='，'+result.map(i=>traits[i]).join('、')+(empty?'，长生佩已卸下':'');
+    tip.textContent='当前词条　'+result.map(i=>traits[i]).join(' · ')+'　　点击词条查看效果';
+    result.forEach((i,j)=>hit(traits[i]+' · '+effects[i],78+195*j,351,172,32,()=>{
+      tip.textContent=traits[i]+'　'+effects[i];
+    },'trait'));
+    const toggle=()=>{empty=!empty;render()};
+    hit(label,1570,198,85,126,toggle);
+    hit(label,1750,347,94,49,toggle);
+    hit('查看命格',307,955,159,61,()=>show('draw'));
+    button(tools,label,toggle);
+  }else if(page==='draw'||page==='legacy'){
+    const passing=page==='legacy';
+    const active=passing?legacy:lock;
+    const labels=passing?inherit:ids(spent?lock+2:0).map(i=>traits[i]);
+    file=(passing?'legacy':spent?'rolled':'draw')+(active<0?'':'-'+(active+1));
+    description+='，'+labels.join('、');
+    if(passing||!spent)labels.forEach((name,i)=>{
+      const action=passing?'选择':i===lock?'解锁':'锁定';
+      hit(action+name,288+i*465,active===i?211:237,414,active===i?558:522,()=>choose(i));
+    });
+    if(!passing&&!spent)hit('重抽一次',700,896,221,65,reroll);
+    hit(passing?'确认继承':'确认三个词条',passing?823:963,900,274,60,confirmPick);
+    hit('返回人物页',1715,45,124,55,()=>show('J'));
+    if(passing)tip.textContent='选择传承后按 Enter 进入三词条抽取。';
+    else {
+      tip.textContent=spent?'重抽已用完。按 Enter 将这三项带回人物页。':
+        (lock<0?'可点一张卡锁定，不锁则全部重抽。':'已锁定「'+traits[lock]+'」。再点解锁，点另一张换锁。')+'　R 重抽　Enter 确认';
+      button(tools,'重新演示',restart);
+    }
+  }else if(page==='grades'){
+    tip.textContent='上排放大展示边框与底纹，下排为人物页原尺寸。';
+    button(tools,'返回人物页',()=>show('J'));
+  }else if(page==='K'){
+    tip.textContent='点击值守门人「春禾」查看工单。';
+    hit('查看春禾',1280,261,570,104,()=>show('NPC'));
+  }else{
+    tip.textContent='春禾正在照料灵田。';button(tools,'返回宗门',()=>show('K'));
+  }
+  if(personal.includes(page)){
+    personal.forEach((key,i)=>hit(pages[key],676+147*i,27,127,74,()=>show(key)));
+    if(page!=='J')hit('返回人物页',1740,31,112,67,()=>show('J'));
+  }
+  el('stage').className=page==='grades'?'wide':page==='wheel'?'wheel':'';
+  img.alt=description;el('original').href=img.src=file+'.png';
+}
+for(const key in pages)tabs[key]=button(el('nav'),pages[key],()=>show(key));
+document.addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat)return;
+  const k=ev.key.toLowerCase();
+  if(k==='c'&&page==='moves'){
+    show('wheel');holding=true;pointAt(-1);ev.preventDefault();
+  }else if(page==='wheel'&&k==='escape')closeWheel('cancel');
+  else if(page==='manual'&&(k==='arrowleft'||k==='arrowright')){
+    selectBook((book+(k==='arrowleft'?3:1))%4);ev.preventDefault();
+  }else if((page==='moves'||page==='wheel')&&/^[1-8]$/.test(k)){
+    if(page==='wheel')pointAt(+k-1);else selectSpell(+k-1);
+  }else if(page==='wheel'&&k==='enter'&&!['A','BUTTON'].includes(ev.target.tagName))closeWheel('pick');
+  else if(k==='j'||k==='k')show(k.toUpperCase());
+  else if(k==='escape')show(page==='NPC'?'K':'J');
+  else if(page==='draw'||page==='legacy'){
+    if(k==='r')reroll();
+    else if(/^[1-3]$/.test(k))choose(Number(k)-1);
+    else if(page==='legacy'&&(k==='arrowleft'||k==='arrowright'))choose((legacy+(k==='arrowleft'?2:1))%3);
+    else if(k==='enter'&&!['A','BUTTON'].includes(ev.target.tagName))confirmPick();
+    else return;
+    ev.preventDefault();
+  }
+});
+const initial=location.hash.slice(1);
+show(Object.hasOwn(pages,initial)?initial:'J');
+</script>
+</html>

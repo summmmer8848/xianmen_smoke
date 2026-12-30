@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "xianmen:item/cactus_flower",
+    "bloom": "xianmen:item/cactus_flower",
+    "whorl": "xianmen:block/cactus_whorl"
+  },
+  "elements": [
+    {
+      "from":[2,0,8], "to":[14,14,8],
+      "rotation":{"origin":[8,0,8],"axis":"y","angle":45,"rescale":true},
+      "faces":{"north":{"uv":[0,0,16,16],"texture":"#bloom"},"south":{"uv":[16,0,0,16],"texture":"#bloom"}}
+    },
+    {
+      "from":[2,0,8], "to":[14,14,8],
+      "rotation":{"origin":[8,0,8],"axis":"y","angle":-45,"rescale":true},
+      "faces":{"north":{"uv":[0,0,16,16],"texture":"#bloom"},"south":{"uv":[16,0,0,16],"texture":"#bloom"}}
+    },
+    {
+      "from":[1,4,1], "to":[15,4,15],
+      "faces":{"up":{"uv":[0,0,16,16],"texture":"#whorl"},"down":{"uv":[0,0,16,16],"texture":"#whorl"}}
+    },
+    {
+      "from":[3,6,3], "to":[13,6,13],
+      "rotation":{"origin":[8,6,8],"axis":"y","angle":22.5},
+      "faces":{"up":{"uv":[0,0,16,16],"texture":"#whorl"},"down":{"uv":[0,0,16,16],"texture":"#whorl"}}
+    }
+  ]
+}

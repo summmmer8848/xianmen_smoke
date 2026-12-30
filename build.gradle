@@ -1,0 +1,118 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'xianmen,xianmen_farming,xianmen_cultivation,xianmen_residents,xianmen_workshop,xianmen_sect'
+        }
+    }
+    mods {
+        // One source set is one mod file. Its descriptor declares all six mod IDs.
+        "${project.mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+// Exercise the real save format without launching a game or putting test classes in the mod jar.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+
+// The original suite is a Java main with assertions, independent of a game instance.
+tasks.register('checkProgression', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'cn.xianmen.tests.Check'
+    enableAssertions = true
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+tasks.named('test') {
+    // Java assertion suites run through Check.main (checkProgression), not JUnit.
+    exclude 'cn/xianmen/cultivation/DuelChecks.class'
+    // The atlas fixtures are nested classes of the assertion suite run by checkProgression.
+    exclude 'cn/xianmen/cultivation/GlaiveChecks.class', 'cn/xianmen/cultivation/EntryChecks.class', 'cn/xianmen/tests/Check.class', 'cn/xianmen/core/InkMapCheck.class', 'cn/xianmen/core/InkMapCheck$*.class'
+    dependsOn 'checkProgression'
+}
+
+apply from: 'tools/linghe.gradle'
+
+processResources {
+    filteringCharset = 'UTF-8'
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+tasks.configureEach {
+    if (name in ['runClient', 'runServer', 'runGameTestServer']) {
+        dependsOn 'processResources', 'classes'
+    }
+}
+
+def managedGeckoLib = file('libs/modmind/geckolib-neoforge-1.21.1-4.9.6.jar')
+def packOverlay = fileTree('pack') {
+    if (managedGeckoLib.isFile()) exclude "mods/${managedGeckoLib.name}"
+}
+
+dependencies {
+    runtimeOnly packOverlay.matching { include 'mods/*.jar' }
+// MODMIND DEPENDENCIES START
+    implementation files('libs/modmind/entity_model_features-3.3.16-1.21-neoforge.jar')
+    implementation files('libs/modmind/entity_texture_features-7.2.10-1.21-neoforge.jar')
+    implementation files('libs/modmind/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar')
+    implementation files('libs/modmind/lithostitched-1.8.1-neoforge-21.1.jar')
+    implementation files('libs/modmind/mezz_config-1.21.1-neoforge-0.7.4-standalone.jar')
+    implementation files('libs/modmind/delightlib-26.05.18-1.21-neoforge.jar')
+    implementation files('libs/modmind/FarmersDelight-1.21.1-1.3.4.jar')
+    implementation files('libs/modmind/puzzleslib-v21.1.66-mc1.21.1+neoforge.jar')
+    implementation files('libs/modmind/balm-neoforge-1.21.1-21.0.68.jar')
+    implementation files('libs/modmind/particlefxlib-0.1.5.jar')
+    implementation files('libs/modmind/geckolib-neoforge-1.21.1-4.9.6.jar')
+    implementation files('libs/modmind/lumenfx-neoforge-1.21.1-0.4.8.2.jar')
+    implementation files('libs/modmind/ldlib2-neoforge-1.21.1-2.2.45-all.jar')
+    implementation files('libs/modmind/photon-neoforge-1.21.1-2.2.11-all.jar')
+// MODMIND DEPENDENCIES END
+}
+
+// Client instance overlay. Keep the standalone mod jar free of third-party files.
+tasks.register('clientPack', Zip) {
+    archiveFileName = "xianmen-client-${project.version}-mc1.21.1.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+    from(packOverlay)
+    into('mods') {
+        from(tasks.named('jar'))
+        from('libs/modmind') { include '*.jar' }
+    }
+}
+tasks.named('assemble') { dependsOn 'clientPack' }
+

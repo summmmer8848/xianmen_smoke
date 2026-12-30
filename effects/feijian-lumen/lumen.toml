@@ -1,0 +1,9 @@
+[app]
+entry="main.lmn"
+[window]
+title="Feijian ? 06"
+size=[920,480]
+[runtime]
+mcp=true
+[mcp]
+port=17864

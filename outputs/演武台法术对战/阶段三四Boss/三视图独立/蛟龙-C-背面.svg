@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+      <rect width="720" height="960" fill="#f5f2ea"/>
+      <g stroke="#d7d1c2" stroke-width="1" opacity=".55"><path d="M40 120V910"/><path d="M80 120V910"/><path d="M120 120V910"/><path d="M160 120V910"/><path d="M200 120V910"/><path d="M240 120V910"/><path d="M280 120V910"/><path d="M320 120V910"/><path d="M360 120V910"/><path d="M400 120V910"/><path d="M440 120V910"/><path d="M480 120V910"/><path d="M520 120V910"/><path d="M560 120V910"/><path d="M600 120V910"/><path d="M640 120V910"/><path d="M680 120V910"/><path d="M40 120H680"/><path d="M40 160H680"/><path d="M40 200H680"/><path d="M40 240H680"/><path d="M40 280H680"/><path d="M40 320H680"/><path d="M40 360H680"/><path d="M40 400H680"/><path d="M40 440H680"/><path d="M40 480H680"/><path d="M40 520H680"/><path d="M40 560H680"/><path d="M40 600H680"/><path d="M40 640H680"/><path d="M40 680H680"/><path d="M40 720H680"/><path d="M40 760H680"/><path d="M40 800H680"/><path d="M40 840H680"/><path d="M40 880H680"/></g>
+      <path d="M72 112H648" stroke="#374681" stroke-width="3"/><path d="M72 900H648" stroke="#374681" stroke-width="3"/>
+      <text x="72" y="63" font-family="Noto Serif CJK SC,serif" font-size="32" fill="#162a39">蛟龙 C 版 · 雾隐玉龙</text>
+      <text x="72" y="96" font-family="Noto Sans CJK SC,sans-serif" font-size="16" fill="#5a6670">独立背面视图 · 白玉雾身 · 雾脊与尾部挂点</text>
+      <g transform="translate(0,18)"><g stroke="#263947" stroke-width="5" stroke-linejoin="round">
+ <path fill="#c4d5df" d="M360 220 C290 254 250 338 254 460 C258 580 304 688 360 800 C416 688 462 580 466 460 C470 338 430 254 360 220Z"/>
+ <path fill="#e2ecef" d="M360 268 C315 302 292 372 296 458 C300 560 331 648 360 726 C389 648 420 560 424 458 C428 372 405 302 360 268Z"/>
+ <path fill="#374681" d="M360 278 C335 328 327 390 330 458 C333 525 346 588 360 652 C374 588 387 525 390 458 C393 390 385 328 360 278Z"/>
+ <path fill="#ffffff" d="M320 222 L286 170 L307 258Z M400 222 L434 170 L413 258Z"/>
+ <path fill="#a8b8e1" d="M309 314 L272 264 L288 350Z M411 314 L448 264 L432 350Z"/>
+ <path fill="#374681" d="M336 330 L360 370 L384 330 L380 412 L360 450 L340 412Z"/>
+ <path fill="#a8b8e1" d="M292 706 L253 780 L321 744Z M428 706 L467 780 L399 744Z"/>
+</g>
+<g fill="none" stroke="#374681" stroke-width="9" opacity=".82">{''.join(f'<path d="M{306+i*18} {350+i*54} Q360 {330+i*54} {414-i*18} {350+i*54}"/>' for i in range(7))}</g>
+<g fill="none" stroke="#a8b8e1" stroke-width="4"><path d="M312 214 Q248 302 260 442"/><path d="M408 214 Q472 302 460 442"/></g></g>
+      <g font-family="Noto Sans CJK SC,sans-serif" font-size="17" fill="#263947"><path d="M520 238H600" stroke="#374681"/><text x="610" y="244">角根</text><path d="M520 370H600" stroke="#a8b8e1"/><text x="610" y="376">背鳍</text><path d="M520 554H600" stroke="#374681"/><text x="610" y="560">墨纹中线</text><path d="M520 742H600" stroke="#a8b8e1"/><text x="610" y="748">尾端挂点</text><text x="78" y="170">背面 · 雾脊、角根与水墨拖尾挂点</text></g>
+      <text x="72" y="934" font-family="Noto Sans CJK SC,sans-serif" font-size="14" fill="#68767b">比例基准 · 头顶至雾尾 1.0 · 七段雾脊 · 普通 Blockbench Boss 模型 · YSM 不适用</text>
+    </svg>

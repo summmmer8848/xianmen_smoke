@@ -1,0 +1,1324 @@
+{
+ "0": [
+  {
+   "material": "oak",
+   "box": [
+    46,
+    155,
+    325,
+    545
+   ],
+   "old": 63.24,
+   "new": 63.11,
+   "mae": 0.735,
+   "exact": 0.4283,
+   "corr": 0.99
+  },
+  {
+   "material": "stone",
+   "box": [
+    334,
+    155,
+    612,
+    545
+   ],
+   "old": 85.95,
+   "new": 85.82,
+   "mae": 0.554,
+   "exact": 0.5247,
+   "corr": 0.978
+  },
+  {
+   "material": "deep",
+   "box": [
+    620,
+    155,
+    890,
+    545
+   ],
+   "old": 75.58,
+   "new": 75.58,
+   "mae": 0.461,
+   "exact": 0.3468,
+   "corr": 0.992
+  },
+  {
+   "material": "white",
+   "box": [
+    910,
+    155,
+    1180,
+    545
+   ],
+   "old": 164.14,
+   "new": 164.14,
+   "mae": 0.702,
+   "exact": 0.2421,
+   "corr": 0.984
+  }
+ ],
+ "1": [
+  {
+   "material": "grass",
+   "box": [
+    400,
+    178,
+    835,
+    552
+   ],
+   "old": 89.98,
+   "new": 89.89,
+   "mae": 1.897,
+   "exact": 0.0838,
+   "corr": 0.999
+  },
+  {
+   "material": "sand",
+   "box": [
+    545,
+    265,
+    700,
+    416
+   ],
+   "old": 220.65,
+   "new": 220.5,
+   "mae": 0.947,
+   "exact": 0.1563,
+   "corr": 0.998
+  },
+  {
+   "material": "stone",
+   "box": [
+    160,
+    130,
+    340,
+    580
+   ],
+   "old": 136.51,
+   "new": 136.43,
+   "mae": 2.538,
+   "exact": 0.0806,
+   "corr": 0.992
+  },
+  {
+   "material": "edge",
+   "box": [
+    369,
+    124,
+    871,
+    600
+   ],
+   "old": 84.6,
+   "new": 84.49,
+   "mae": 1.797,
+   "exact": 0.112,
+   "corr": 0.999
+  }
+ ],
+ "2": [
+  {
+   "material": "ice",
+   "box": [
+    105,
+    165,
+    314,
+    360
+   ],
+   "old": 172.11,
+   "new": 171.92,
+   "mae": 1.421,
+   "exact": 0.0706,
+   "corr": 0.991
+  },
+  {
+   "material": "oak leaves",
+   "box": [
+    394,
+    165,
+    635,
+    547
+   ],
+   "old": 20.48,
+   "new": 20.4,
+   "mae": 1.465,
+   "exact": 0.109,
+   "corr": 0.905
+  },
+  {
+   "material": "cracked",
+   "box": [
+    700,
+    165,
+    927,
+    550
+   ],
+   "old": 36.73,
+   "new": 36.61,
+   "mae": 0.431,
+   "exact": 0.5506,
+   "corr": 0.965
+  },
+  {
+   "material": "spruce",
+   "box": [
+    965,
+    165,
+    1200,
+    550
+   ],
+   "old": 14.74,
+   "new": 14.67,
+   "mae": 1.022,
+   "exact": 0.5166,
+   "corr": 0.964
+  }
+ ],
+ "3": [
+  {
+   "material": "terracotta",
+   "box": [
+    37,
+    107,
+    215,
+    285
+   ],
+   "old": 141.98,
+   "new": 142.05,
+   "mae": 2.04,
+   "exact": 0.0547,
+   "corr": 0.999
+  },
+  {
+   "material": "white_terracotta",
+   "box": [
+    243,
+    107,
+    421,
+    285
+   ],
+   "old": 171.23,
+   "new": 171.11,
+   "mae": 1.369,
+   "exact": 0.2081,
+   "corr": 0.999
+  },
+  {
+   "material": "light_gray_terracotta",
+   "box": [
+    448,
+    107,
+    626,
+    285
+   ],
+   "old": 107.14,
+   "new": 107.34,
+   "mae": 1.362,
+   "exact": 0.2103,
+   "corr": 0.998
+  },
+  {
+   "material": "gray_terracotta",
+   "box": [
+    654,
+    107,
+    832,
+    285
+   ],
+   "old": 47.75,
+   "new": 47.78,
+   "mae": 0.416,
+   "exact": 0.3678,
+   "corr": 1.0
+  },
+  {
+   "material": "black_terracotta",
+   "box": [
+    860,
+    107,
+    1038,
+    285
+   ],
+   "old": 36.95,
+   "new": 36.96,
+   "mae": 0.423,
+   "exact": 0.3902,
+   "corr": 1.0
+  },
+  {
+   "material": "brown_terracotta",
+   "box": [
+    1065,
+    107,
+    1243,
+    285
+   ],
+   "old": 107.91,
+   "new": 107.66,
+   "mae": 1.526,
+   "exact": 0.0994,
+   "corr": 1.0
+  },
+  {
+   "material": "red_terracotta",
+   "box": [
+    37,
+    312,
+    215,
+    490
+   ],
+   "old": 103.73,
+   "new": 103.7,
+   "mae": 2.086,
+   "exact": 0.0846,
+   "corr": 0.999
+  },
+  {
+   "material": "orange_terracotta",
+   "box": [
+    243,
+    312,
+    421,
+    490
+   ],
+   "old": 66.22,
+   "new": 66.29,
+   "mae": 0.759,
+   "exact": 0.2218,
+   "corr": 0.998
+  },
+  {
+   "material": "yellow_terracotta",
+   "box": [
+    448,
+    312,
+    626,
+    490
+   ],
+   "old": 91.66,
+   "new": 91.76,
+   "mae": 1.005,
+   "exact": 0.1462,
+   "corr": 0.993
+  },
+  {
+   "material": "lime_terracotta",
+   "box": [
+    654,
+    312,
+    832,
+    490
+   ],
+   "old": 79.41,
+   "new": 79.53,
+   "mae": 0.789,
+   "exact": 0.2242,
+   "corr": 0.995
+  },
+  {
+   "material": "green_terracotta",
+   "box": [
+    860,
+    312,
+    1038,
+    490
+   ],
+   "old": 49.9,
+   "new": 49.91,
+   "mae": 0.718,
+   "exact": 0.2247,
+   "corr": 0.997
+  },
+  {
+   "material": "cyan_terracotta",
+   "box": [
+    1065,
+    312,
+    1243,
+    490
+   ],
+   "old": 122.92,
+   "new": 122.91,
+   "mae": 2.194,
+   "exact": 0.0941,
+   "corr": 0.999
+  },
+  {
+   "material": "light_blue_terracotta",
+   "box": [
+    37,
+    518,
+    215,
+    696
+   ],
+   "old": 107.49,
+   "new": 107.56,
+   "mae": 2.041,
+   "exact": 0.1561,
+   "corr": 0.995
+  },
+  {
+   "material": "blue_terracotta",
+   "box": [
+    243,
+    518,
+    421,
+    696
+   ],
+   "old": 90.77,
+   "new": 90.94,
+   "mae": 1.735,
+   "exact": 0.1692,
+   "corr": 0.998
+  },
+  {
+   "material": "purple_terracotta",
+   "box": [
+    448,
+    518,
+    626,
+    696
+   ],
+   "old": 90.24,
+   "new": 90.26,
+   "mae": 1.679,
+   "exact": 0.1632,
+   "corr": 0.998
+  },
+  {
+   "material": "magenta_terracotta",
+   "box": [
+    654,
+    518,
+    832,
+    696
+   ],
+   "old": 109.97,
+   "new": 110.14,
+   "mae": 1.71,
+   "exact": 0.1958,
+   "corr": 0.995
+  },
+  {
+   "material": "pink_terracotta",
+   "box": [
+    860,
+    518,
+    1038,
+    696
+   ],
+   "old": 109.93,
+   "new": 110.14,
+   "mae": 1.81,
+   "exact": 0.1822,
+   "corr": 0.995
+  },
+  {
+   "material": "tuff",
+   "box": [
+    1065,
+    518,
+    1243,
+    696
+   ],
+   "old": 106.14,
+   "new": 106.24,
+   "mae": 2.282,
+   "exact": 0.1271,
+   "corr": 0.995
+  }
+ ],
+ "4": [
+  {
+   "material": "oak_planks",
+   "box": [
+    37,
+    107,
+    215,
+    285
+   ],
+   "old": 134.42,
+   "new": 136.04,
+   "mae": 2.768,
+   "exact": 0.0141,
+   "corr": 0.999
+  },
+  {
+   "material": "spruce_planks",
+   "box": [
+    243,
+    107,
+    421,
+    285
+   ],
+   "old": 61.75,
+   "new": 62.17,
+   "mae": 1.952,
+   "exact": 0.0705,
+   "corr": 0.999
+  },
+  {
+   "material": "dark_oak_planks",
+   "box": [
+    448,
+    107,
+    626,
+    285
+   ],
+   "old": 42.6,
+   "new": 43.29,
+   "mae": 1.536,
+   "exact": 0.1093,
+   "corr": 0.998
+  },
+  {
+   "material": "birch_planks",
+   "box": [
+    654,
+    107,
+    832,
+    285
+   ],
+   "old": 115.18,
+   "new": 115.85,
+   "mae": 2.309,
+   "exact": 0.0097,
+   "corr": 0.979
+  },
+  {
+   "material": "acacia_planks",
+   "box": [
+    860,
+    107,
+    1038,
+    285
+   ],
+   "old": 93.74,
+   "new": 94.36,
+   "mae": 1.814,
+   "exact": 0.0226,
+   "corr": 0.997
+  },
+  {
+   "material": "mangrove_planks",
+   "box": [
+    1065,
+    107,
+    1243,
+    285
+   ],
+   "old": 110.52,
+   "new": 111.56,
+   "mae": 2.24,
+   "exact": 0.0206,
+   "corr": 0.999
+  },
+  {
+   "material": "jungle_planks",
+   "box": [
+    37,
+    312,
+    215,
+    490
+   ],
+   "old": 115.96,
+   "new": 116.86,
+   "mae": 2.648,
+   "exact": 0.0293,
+   "corr": 0.999
+  },
+  {
+   "material": "cherry_planks",
+   "box": [
+    243,
+    312,
+    421,
+    490
+   ],
+   "old": 102.15,
+   "new": 103.15,
+   "mae": 2.338,
+   "exact": 0.0125,
+   "corr": 0.99
+  },
+  {
+   "material": "stone_bricks",
+   "box": [
+    448,
+    312,
+    626,
+    490
+   ],
+   "old": 102.61,
+   "new": 103.74,
+   "mae": 2.826,
+   "exact": 0.0026,
+   "corr": 0.923
+  },
+  {
+   "material": "cracked_stone_bricks",
+   "box": [
+    654,
+    312,
+    832,
+    490
+   ],
+   "old": 99.09,
+   "new": 100.1,
+   "mae": 2.97,
+   "exact": 0.0043,
+   "corr": 0.917
+  },
+  {
+   "material": "mossy_stone_bricks",
+   "box": [
+    860,
+    312,
+    1038,
+    490
+   ],
+   "old": 94.57,
+   "new": 95.33,
+   "mae": 2.914,
+   "exact": 0.0051,
+   "corr": 0.969
+  },
+  {
+   "material": "mud_bricks",
+   "box": [
+    1065,
+    312,
+    1243,
+    490
+   ],
+   "old": 133.65,
+   "new": 134.6,
+   "mae": 3.234,
+   "exact": 0.0235,
+   "corr": 0.997
+  },
+  {
+   "material": "smooth_stone",
+   "box": [
+    37,
+    518,
+    215,
+    696
+   ],
+   "old": 86.16,
+   "new": 86.98,
+   "mae": 2.099,
+   "exact": 0.0455,
+   "corr": 0.998
+  },
+  {
+   "material": "smooth_stone_slab[type=double]",
+   "box": [
+    243,
+    518,
+    421,
+    696
+   ],
+   "old": 78.51,
+   "new": 79.28,
+   "mae": 1.808,
+   "exact": 0.0721,
+   "corr": 0.998
+  },
+  {
+   "material": "deepslate_bricks",
+   "box": [
+    448,
+    518,
+    626,
+    696
+   ],
+   "old": 106.64,
+   "new": 107.75,
+   "mae": 2.233,
+   "exact": 0.0176,
+   "corr": 0.995
+  },
+  {
+   "material": "cracked_deepslate_bricks",
+   "box": [
+    654,
+    518,
+    832,
+    696
+   ],
+   "old": 107.18,
+   "new": 108.21,
+   "mae": 2.264,
+   "exact": 0.0127,
+   "corr": 0.995
+  },
+  {
+   "material": "grass_block",
+   "box": [
+    860,
+    518,
+    1038,
+    696
+   ],
+   "old": 87.98,
+   "new": 88.91,
+   "mae": 1.892,
+   "exact": 0.024,
+   "corr": 0.998
+  },
+  {
+   "material": "podzol",
+   "box": [
+    1065,
+    518,
+    1243,
+    696
+   ],
+   "old": 93.5,
+   "new": 94.47,
+   "mae": 2.227,
+   "exact": 0.017,
+   "corr": 0.997
+  }
+ ],
+ "5": [
+  {
+   "material": "ice",
+   "box": [
+    37,
+    66,
+    215,
+    244
+   ],
+   "old": 116.37,
+   "new": 116.3,
+   "mae": 1.498,
+   "exact": 0.1393,
+   "corr": 0.997
+  },
+  {
+   "material": "packed_ice",
+   "box": [
+    243,
+    66,
+    421,
+    244
+   ],
+   "old": 142.76,
+   "new": 142.72,
+   "mae": 1.051,
+   "exact": 0.2047,
+   "corr": 0.995
+  },
+  {
+   "material": "blue_ice",
+   "box": [
+    448,
+    66,
+    626,
+    244
+   ],
+   "old": 168.42,
+   "new": 168.48,
+   "mae": 1.193,
+   "exact": 0.1862,
+   "corr": 0.997
+  },
+  {
+   "material": "snow_block",
+   "box": [
+    654,
+    66,
+    832,
+    244
+   ],
+   "old": 221.85,
+   "new": 221.92,
+   "mae": 0.711,
+   "exact": 0.3196,
+   "corr": 0.999
+  },
+  {
+   "material": "powder_snow",
+   "box": [
+    860,
+    66,
+    1038,
+    244
+   ],
+   "old": 216.17,
+   "new": 216.21,
+   "mae": 0.849,
+   "exact": 0.2372,
+   "corr": 0.999
+  },
+  {
+   "material": "sand",
+   "box": [
+    1065,
+    66,
+    1243,
+    244
+   ],
+   "old": 155.5,
+   "new": 155.51,
+   "mae": 1.348,
+   "exact": 0.2388,
+   "corr": 0.999
+  },
+  {
+   "material": "grass_block",
+   "box": [
+    37,
+    271,
+    215,
+    449
+   ],
+   "old": 63.86,
+   "new": 63.87,
+   "mae": 1.502,
+   "exact": 0.1339,
+   "corr": 0.995
+  },
+  {
+   "material": "grass_block",
+   "box": [
+    243,
+    271,
+    421,
+    449
+   ],
+   "old": 54.9,
+   "new": 54.91,
+   "mae": 1.175,
+   "exact": 0.1478,
+   "corr": 0.96
+  },
+  {
+   "material": "podzol",
+   "box": [
+    448,
+    271,
+    626,
+    449
+   ],
+   "old": 75.31,
+   "new": 75.38,
+   "mae": 2.782,
+   "exact": 0.0678,
+   "corr": 0.973
+  },
+  {
+   "material": "mycelium",
+   "box": [
+    654,
+    271,
+    832,
+    449
+   ],
+   "old": 99.05,
+   "new": 99.16,
+   "mae": 2.528,
+   "exact": 0.0525,
+   "corr": 0.983
+  },
+  {
+   "material": "dirt_path",
+   "box": [
+    860,
+    271,
+    1038,
+    449
+   ],
+   "old": 79.01,
+   "new": 79.22,
+   "mae": 3.294,
+   "exact": 0.0618,
+   "corr": 0.973
+  },
+  {
+   "material": "farmland[moisture=7]",
+   "box": [
+    1065,
+    271,
+    1243,
+    449
+   ],
+   "old": 73.29,
+   "new": 73.27,
+   "mae": 1.496,
+   "exact": 0.1619,
+   "corr": 0.996
+  },
+  {
+   "material": "farmland[moisture=0]",
+   "box": [
+    37,
+    477,
+    215,
+    655
+   ],
+   "old": 95.06,
+   "new": 95.13,
+   "mae": 1.9,
+   "exact": 0.1033,
+   "corr": 0.994
+  },
+  {
+   "material": "stone",
+   "box": [
+    243,
+    477,
+    421,
+    655
+   ],
+   "old": 111.17,
+   "new": 111.02,
+   "mae": 2.57,
+   "exact": 0.071,
+   "corr": 0.976
+  },
+  {
+   "material": "smooth_stone",
+   "box": [
+    448,
+    477,
+    626,
+    655
+   ],
+   "old": 67.92,
+   "new": 67.8,
+   "mae": 1.304,
+   "exact": 0.1926,
+   "corr": 0.997
+  },
+  {
+   "material": "stone_bricks",
+   "box": [
+    654,
+    477,
+    832,
+    655
+   ],
+   "old": 132.77,
+   "new": 132.83,
+   "mae": 3.296,
+   "exact": 0.0951,
+   "corr": 0.946
+  },
+  {
+   "material": "mud_bricks",
+   "box": [
+    860,
+    477,
+    1038,
+    655
+   ],
+   "old": 114.5,
+   "new": 114.51,
+   "mae": 3.114,
+   "exact": 0.0799,
+   "corr": 0.977
+  },
+  {
+   "material": "cracked_stone_bricks",
+   "box": [
+    1065,
+    477,
+    1243,
+    655
+   ],
+   "old": 109.84,
+   "new": 109.79,
+   "mae": 2.617,
+   "exact": 0.0982,
+   "corr": 0.99
+  }
+ ],
+ "6": [
+  {
+   "material": "oak_leaves[persistent=true]",
+   "box": [
+    37,
+    107,
+    215,
+    285
+   ],
+   "old": 107.53,
+   "new": 114.07,
+   "mae": 8.02,
+   "exact": 0.0024,
+   "corr": 0.994
+  },
+  {
+   "material": "birch_leaves[persistent=true]",
+   "box": [
+    243,
+    107,
+    421,
+    285
+   ],
+   "old": 94.51,
+   "new": 75.44,
+   "mae": 21.907,
+   "exact": 0.0022,
+   "corr": 0.938
+  },
+  {
+   "material": "spruce_leaves[persistent=true]",
+   "box": [
+    448,
+    107,
+    626,
+    285
+   ],
+   "old": 54.1,
+   "new": 55.52,
+   "mae": 7.343,
+   "exact": 0.0071,
+   "corr": 0.966
+  },
+  {
+   "material": "acacia_leaves[persistent=true]",
+   "box": [
+    654,
+    107,
+    832,
+    285
+   ],
+   "old": 50.5,
+   "new": 39.46,
+   "mae": 12.987,
+   "exact": 0.0014,
+   "corr": 0.957
+  },
+  {
+   "material": "dark_oak_leaves[persistent=true]",
+   "box": [
+    860,
+    107,
+    1038,
+    285
+   ],
+   "old": 62.99,
+   "new": 48.41,
+   "mae": 17.078,
+   "exact": 0.0003,
+   "corr": 0.933
+  },
+  {
+   "material": "cherry_leaves[persistent=true]",
+   "box": [
+    1065,
+    107,
+    1243,
+    285
+   ],
+   "old": 175.3,
+   "new": 160.99,
+   "mae": 21.783,
+   "exact": 0.0001,
+   "corr": 0.924
+  },
+  {
+   "material": "jungle_leaves[persistent=true]",
+   "box": [
+    37,
+    312,
+    215,
+    490
+   ],
+   "old": 90.31,
+   "new": 83.95,
+   "mae": 9.331,
+   "exact": 0.0012,
+   "corr": 0.991
+  },
+  {
+   "material": "mangrove_leaves[persistent=true]",
+   "box": [
+    243,
+    312,
+    421,
+    490
+   ],
+   "old": 33.07,
+   "new": 25.2,
+   "mae": 8.764,
+   "exact": 0.005,
+   "corr": 0.887
+  },
+  {
+   "material": "flowering_azalea_leaves[persistent=true]",
+   "box": [
+    448,
+    312,
+    626,
+    490
+   ],
+   "old": 40.37,
+   "new": 35.15,
+   "mae": 10.406,
+   "exact": 0.0014,
+   "corr": 0.861
+  },
+  {
+   "material": "oak_leaves[persistent=true]",
+   "box": [
+    654,
+    312,
+    832,
+    490
+   ],
+   "old": 41.18,
+   "new": 42.15,
+   "mae": 6.708,
+   "exact": 0.0112,
+   "corr": 0.902
+  },
+  {
+   "material": "birch_leaves[persistent=true]",
+   "box": [
+    860,
+    312,
+    1038,
+    490
+   ],
+   "old": 80.01,
+   "new": 65.68,
+   "mae": 18.073,
+   "exact": 0.0011,
+   "corr": 0.876
+  },
+  {
+   "material": "spruce_leaves[persistent=true]",
+   "box": [
+    1065,
+    312,
+    1243,
+    490
+   ],
+   "old": 103.48,
+   "new": 106.67,
+   "mae": 7.0,
+   "exact": 0.0025,
+   "corr": 0.992
+  },
+  {
+   "material": "acacia_leaves[persistent=true]",
+   "box": [
+    37,
+    518,
+    215,
+    696
+   ],
+   "old": 83.15,
+   "new": 83.57,
+   "mae": 7.155,
+   "exact": 0.0052,
+   "corr": 0.991
+  },
+  {
+   "material": "dark_oak_leaves[persistent=true]",
+   "box": [
+    243,
+    518,
+    421,
+    696
+   ],
+   "old": 80.85,
+   "new": 77.73,
+   "mae": 9.026,
+   "exact": 0.0022,
+   "corr": 0.987
+  },
+  {
+   "material": "cherry_leaves[persistent=true]",
+   "box": [
+    448,
+    518,
+    626,
+    696
+   ],
+   "old": 125.37,
+   "new": 119.64,
+   "mae": 14.793,
+   "exact": 0.001,
+   "corr": 0.928
+  },
+  {
+   "material": "jungle_leaves[persistent=true]",
+   "box": [
+    654,
+    518,
+    832,
+    696
+   ],
+   "old": 71.0,
+   "new": 70.14,
+   "mae": 6.825,
+   "exact": 0.0061,
+   "corr": 0.992
+  },
+  {
+   "material": "mangrove_leaves[persistent=true]",
+   "box": [
+    860,
+    518,
+    1038,
+    696
+   ],
+   "old": 70.9,
+   "new": 69.97,
+   "mae": 7.262,
+   "exact": 0.006,
+   "corr": 0.991
+  },
+  {
+   "material": "flowering_azalea_leaves[persistent=true]",
+   "box": [
+    1065,
+    518,
+    1243,
+    696
+   ],
+   "old": 86.83,
+   "new": 88.05,
+   "mae": 8.567,
+   "exact": 0.0012,
+   "corr": 0.985
+  }
+ ],
+ "7": [
+  {
+   "material": "vines",
+   "box": [
+    100,
+    100,
+    1100,
+    265
+   ],
+   "old": 87.55,
+   "new": 89.56,
+   "mae": 3.39,
+   "exact": 0.0077,
+   "corr": 0.988
+  },
+  {
+   "material": "short",
+   "box": [
+    90,
+    325,
+    625,
+    435
+   ],
+   "old": 76.04,
+   "new": 77.57,
+   "mae": 5.86,
+   "exact": 0.007,
+   "corr": 0.92
+  },
+  {
+   "material": "tall",
+   "box": [
+    680,
+    374,
+    1180,
+    448
+   ],
+   "old": 61.7,
+   "new": 62.93,
+   "mae": 8.611,
+   "exact": 0.0054,
+   "corr": 0.863
+  },
+  {
+   "material": "lily",
+   "box": [
+    0,
+    440,
+    1280,
+    595
+   ],
+   "old": 74.03,
+   "new": 73.67,
+   "mae": 5.162,
+   "exact": 0.0081,
+   "corr": 0.96
+  }
+ ],
+ "8": [
+  {
+   "material": "leaf silhouettes",
+   "box": [
+    112,
+    24,
+    1098,
+    584
+   ],
+   "old": 107.2,
+   "new": 107.37,
+   "mae": 3.646,
+   "exact": 0.0827,
+   "corr": 0.988
+  }
+ ],
+ "9": [
+  {
+   "material": "boat",
+   "box": [
+    20,
+    350,
+    315,
+    514
+   ],
+   "old": 100.13,
+   "new": 100.1,
+   "mae": 1.276,
+   "exact": 0.2517,
+   "corr": 0.999
+  },
+  {
+   "material": "chest boat",
+   "box": [
+    318,
+    350,
+    630,
+    514
+   ],
+   "old": 89.37,
+   "new": 89.36,
+   "mae": 1.648,
+   "exact": 0.2191,
+   "corr": 0.997
+  },
+  {
+   "material": "raft",
+   "box": [
+    645,
+    350,
+    944,
+    514
+   ],
+   "old": 100.36,
+   "new": 100.22,
+   "mae": 2.855,
+   "exact": 0.1424,
+   "corr": 0.99
+  },
+  {
+   "material": "chest raft",
+   "box": [
+    945,
+    350,
+    1260,
+    514
+   ],
+   "old": 107.0,
+   "new": 106.79,
+   "mae": 2.915,
+   "exact": 0.1382,
+   "corr": 0.988
+  }
+ ]
+}

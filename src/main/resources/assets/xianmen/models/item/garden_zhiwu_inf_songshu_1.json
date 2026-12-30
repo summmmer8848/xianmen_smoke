@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_zhiwu_inf_songshu_1",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.328,
+        0
+      ],
+      "scale": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    }
+  }
+}

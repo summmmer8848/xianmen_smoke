@@ -1,0 +1,1621 @@
+{
+  "origin": [
+    -224,
+    68,
+    -224
+  ],
+  "parts": [
+    {
+      "id": "q01",
+      "label": "西府主院",
+      "source": "0648418d",
+      "origin": [
+        -195,
+        97,
+        -91
+      ],
+      "size": [
+        119,
+        53,
+        193
+      ],
+      "blocks": 60557,
+      "lanterns": 24,
+      "file": "01-西府主院.litematic"
+    },
+    {
+      "id": "q02",
+      "label": "望楼",
+      "source": "05ff79ef",
+      "origin": [
+        -183,
+        102,
+        -120
+      ],
+      "size": [
+        21,
+        66,
+        21
+      ],
+      "blocks": 10764,
+      "lanterns": 0,
+      "file": "02-望楼.litematic"
+    },
+    {
+      "id": "q03",
+      "label": "池书宅",
+      "source": "e3cbdd31",
+      "origin": [
+        -199,
+        100,
+        114
+      ],
+      "size": [
+        123,
+        21,
+        62
+      ],
+      "blocks": 30573,
+      "lanterns": 23,
+      "file": "03-池书宅.litematic"
+    },
+    {
+      "id": "q04",
+      "label": "府学",
+      "source": "15295ca2",
+      "origin": [
+        -124,
+        101,
+        -189
+      ],
+      "size": [
+        80,
+        23,
+        62
+      ],
+      "blocks": 22155,
+      "lanterns": 2,
+      "file": "04-府学.litematic"
+    },
+    {
+      "id": "q05",
+      "label": "水巷别院",
+      "source": "9f3952f0",
+      "origin": [
+        -204,
+        98,
+        -177
+      ],
+      "size": [
+        76,
+        20,
+        52
+      ],
+      "blocks": 22619,
+      "lanterns": 0,
+      "file": "05-水巷别院.litematic"
+    },
+    {
+      "id": "q06",
+      "label": "北镖局",
+      "source": "2cb80475",
+      "origin": [
+        -37,
+        86,
+        -179
+      ],
+      "size": [
+        29,
+        20,
+        43
+      ],
+      "blocks": 4765,
+      "lanterns": 0,
+      "file": "06-北镖局.litematic"
+    },
+    {
+      "id": "q07",
+      "label": "竹驿",
+      "source": "11329491",
+      "origin": [
+        10,
+        86,
+        -179
+      ],
+      "size": [
+        23,
+        25,
+        25
+      ],
+      "blocks": 5929,
+      "lanterns": 25,
+      "file": "07-竹驿.litematic"
+    },
+    {
+      "id": "q08",
+      "label": "商队客栈",
+      "source": "b0e797e3",
+      "origin": [
+        -50,
+        86,
+        -124
+      ],
+      "size": [
+        42,
+        30,
+        30
+      ],
+      "blocks": 7312,
+      "lanterns": 27,
+      "file": "08-商队客栈.litematic"
+    },
+    {
+      "id": "q09",
+      "label": "巡防",
+      "source": "dc41d1bf",
+      "origin": [
+        37,
+        85,
+        -179
+      ],
+      "size": [
+        33,
+        31,
+        35
+      ],
+      "blocks": 6227,
+      "lanterns": 0,
+      "file": "09-巡防.litematic"
+    },
+    {
+      "id": "q10",
+      "label": "铁铺",
+      "source": "a65ecb2b",
+      "origin": [
+        10,
+        86,
+        -148
+      ],
+      "size": [
+        21,
+        18,
+        26
+      ],
+      "blocks": 2502,
+      "lanterns": 5,
+      "file": "10-铁铺.litematic"
+    },
+    {
+      "id": "q11",
+      "label": "修具",
+      "source": "ff75d9e1",
+      "origin": [
+        37,
+        85,
+        -139
+      ],
+      "size": [
+        27,
+        21,
+        27
+      ],
+      "blocks": 3585,
+      "lanterns": 0,
+      "file": "11-修具.litematic"
+    },
+    {
+      "id": "q12",
+      "label": "听雨酒楼",
+      "source": "f7b80478",
+      "origin": [
+        11,
+        86,
+        -85
+      ],
+      "size": [
+        49,
+        52,
+        41
+      ],
+      "blocks": 17660,
+      "lanterns": 50,
+      "file": "12-听雨酒楼.litematic"
+    },
+    {
+      "id": "q13",
+      "label": "酿坊",
+      "source": "15a7c818",
+      "origin": [
+        65,
+        81,
+        -82
+      ],
+      "size": [
+        21,
+        14,
+        34
+      ],
+      "blocks": 3806,
+      "lanterns": 2,
+      "file": "13-酿坊.litematic"
+    },
+    {
+      "id": "q14",
+      "label": "票号",
+      "source": "39da68ea",
+      "origin": [
+        -35,
+        85,
+        -91
+      ],
+      "size": [
+        27,
+        28,
+        38
+      ],
+      "blocks": 7118,
+      "lanterns": 11,
+      "file": "14-票号.litematic"
+    },
+    {
+      "id": "q15",
+      "label": "药铺",
+      "source": "c3f877ce",
+      "origin": [
+        -66,
+        90,
+        -88
+      ],
+      "size": [
+        23,
+        30,
+        29
+      ],
+      "blocks": 5115,
+      "lanterns": 19,
+      "file": "15-药铺.litematic"
+    },
+    {
+      "id": "q16",
+      "label": "曲茶楼",
+      "source": "98b7f45a",
+      "origin": [
+        -65,
+        86,
+        -49
+      ],
+      "size": [
+        27,
+        27,
+        27
+      ],
+      "blocks": 2777,
+      "lanterns": 4,
+      "file": "16-曲茶楼.litematic"
+    },
+    {
+      "id": "q17",
+      "label": "布棚",
+      "source": "176e0235",
+      "origin": [
+        -35,
+        86,
+        -50
+      ],
+      "size": [
+        26,
+        9,
+        14
+      ],
+      "blocks": 714,
+      "lanterns": 0,
+      "file": "17-布棚.litematic"
+    },
+    {
+      "id": "q18",
+      "label": "汤铺",
+      "source": "b0eb085b",
+      "origin": [
+        35,
+        86,
+        -39
+      ],
+      "size": [
+        23,
+        20,
+        26
+      ],
+      "blocks": 2292,
+      "lanterns": 3,
+      "file": "18-汤铺.litematic"
+    },
+    {
+      "id": "q19",
+      "label": "钟鼓楼",
+      "source": "9bb71c60",
+      "origin": [
+        61,
+        81,
+        -33
+      ],
+      "size": [
+        35,
+        39,
+        35
+      ],
+      "blocks": 5668,
+      "lanterns": 0,
+      "file": "19-钟鼓楼.litematic"
+    },
+    {
+      "id": "q20",
+      "label": "东廊桥",
+      "source": "0e6ac487",
+      "origin": [
+        118,
+        75,
+        3
+      ],
+      "size": [
+        51,
+        20,
+        11
+      ],
+      "blocks": 1971,
+      "lanterns": 0,
+      "file": "20-东廊桥.litematic"
+    },
+    {
+      "id": "q21",
+      "label": "菜市桥",
+      "source": "325f9de4",
+      "origin": [
+        132,
+        75,
+        -84
+      ],
+      "size": [
+        27,
+        6,
+        7
+      ],
+      "blocks": 332,
+      "lanterns": 0,
+      "file": "21-菜市桥.litematic"
+    },
+    {
+      "id": "q22",
+      "label": "菜园",
+      "source": "858ac2ab",
+      "origin": [
+        165,
+        75,
+        -116
+      ],
+      "size": [
+        34,
+        14,
+        53
+      ],
+      "blocks": 3529,
+      "lanterns": 2,
+      "file": "22-菜园.litematic"
+    },
+    {
+      "id": "q23",
+      "label": "粮庄",
+      "source": "12f4ee95",
+      "origin": [
+        73,
+        77,
+        -174
+      ],
+      "size": [
+        63,
+        31,
+        63
+      ],
+      "blocks": 15064,
+      "lanterns": 5,
+      "file": "23-粮庄.litematic"
+    },
+    {
+      "id": "q24",
+      "label": "竹里院",
+      "source": "08def673",
+      "origin": [
+        -49,
+        86,
+        20
+      ],
+      "size": [
+        39,
+        16,
+        36
+      ],
+      "blocks": 3825,
+      "lanterns": 0,
+      "file": "24-竹里院.litematic"
+    },
+    {
+      "id": "q25",
+      "label": "织造会",
+      "source": "34f2f40b",
+      "origin": [
+        13,
+        86,
+        21
+      ],
+      "size": [
+        27,
+        22,
+        43
+      ],
+      "blocks": 4261,
+      "lanterns": 0,
+      "file": "25-织造会.litematic"
+    },
+    {
+      "id": "q26",
+      "label": "南铺",
+      "source": "d88f0a62",
+      "origin": [
+        44,
+        85,
+        19
+      ],
+      "size": [
+        19,
+        20,
+        39
+      ],
+      "blocks": 2717,
+      "lanterns": 0,
+      "file": "26-南铺.litematic"
+    },
+    {
+      "id": "q27",
+      "label": "绸铺",
+      "source": "09c10a8e",
+      "origin": [
+        67,
+        81,
+        23
+      ],
+      "size": [
+        21,
+        20,
+        27
+      ],
+      "blocks": 2493,
+      "lanterns": 0,
+      "file": "27-绸铺.litematic"
+    },
+    {
+      "id": "q28",
+      "label": "染布行",
+      "source": "8e79c320",
+      "origin": [
+        99,
+        76,
+        20
+      ],
+      "size": [
+        25,
+        20,
+        27
+      ],
+      "blocks": 3341,
+      "lanterns": 0,
+      "file": "28-染布行.litematic"
+    },
+    {
+      "id": "q29",
+      "label": "工匠宅",
+      "source": "f0e08938",
+      "origin": [
+        67,
+        78,
+        57
+      ],
+      "size": [
+        16,
+        27,
+        42
+      ],
+      "blocks": 3720,
+      "lanterns": 26,
+      "file": "29-工匠宅.litematic"
+    },
+    {
+      "id": "q30",
+      "label": "里坊院",
+      "source": "5cf04fd0",
+      "origin": [
+        -120,
+        102,
+        -119
+      ],
+      "size": [
+        31,
+        19,
+        23
+      ],
+      "blocks": 2409,
+      "lanterns": 0,
+      "file": "30-里坊院.litematic"
+    },
+    {
+      "id": "q31",
+      "label": "书院",
+      "source": "18bfbac1",
+      "origin": [
+        -66,
+        86,
+        115
+      ],
+      "size": [
+        52,
+        24,
+        57
+      ],
+      "blocks": 8253,
+      "lanterns": 0,
+      "file": "31-书院.litematic"
+    },
+    {
+      "id": "q32",
+      "label": "荷塘",
+      "source": "b79c14ad",
+      "origin": [
+        157,
+        69,
+        19
+      ],
+      "size": [
+        46,
+        15,
+        36
+      ],
+      "blocks": 11498,
+      "lanterns": 0,
+      "file": "32-荷塘.litematic"
+    },
+    {
+      "id": "q33",
+      "label": "井亭",
+      "source": "b69b6900",
+      "origin": [
+        161,
+        75,
+        -149
+      ],
+      "size": [
+        26,
+        17,
+        26
+      ],
+      "blocks": 1743,
+      "lanterns": 0,
+      "file": "33-井亭.litematic"
+    },
+    {
+      "id": "q34",
+      "label": "听曲亭",
+      "source": "3b173f48",
+      "origin": [
+        104,
+        76,
+        51
+      ],
+      "size": [
+        21,
+        24,
+        21
+      ],
+      "blocks": 3176,
+      "lanterns": 8,
+      "file": "34-听曲亭.litematic"
+    },
+    {
+      "id": "q35",
+      "label": "河楼",
+      "source": "c7c90696",
+      "origin": [
+        101,
+        74,
+        -49
+      ],
+      "size": [
+        31,
+        35,
+        31
+      ],
+      "blocks": 5379,
+      "lanterns": 24,
+      "file": "35-河楼.litematic"
+    },
+    {
+      "id": "q36",
+      "label": "东巡楼",
+      "source": "4a72fc3b",
+      "origin": [
+        156,
+        75,
+        -53
+      ],
+      "size": [
+        37,
+        50,
+        45
+      ],
+      "blocks": 13615,
+      "lanterns": 0,
+      "file": "36-东巡楼.litematic"
+    },
+    {
+      "id": "q37",
+      "label": "南市楼",
+      "source": "b59c41f5",
+      "origin": [
+        53,
+        83,
+        113
+      ],
+      "size": [
+        31,
+        27,
+        31
+      ],
+      "blocks": 3752,
+      "lanterns": 0,
+      "file": "37-南市楼.litematic"
+    },
+    {
+      "id": "q38",
+      "label": "彩铺",
+      "source": "d50e5c1a",
+      "origin": [
+        9,
+        86,
+        104
+      ],
+      "size": [
+        34,
+        22,
+        38
+      ],
+      "blocks": 3497,
+      "lanterns": 0,
+      "file": "38-彩铺.litematic"
+    },
+    {
+      "id": "q39",
+      "label": "会馆",
+      "source": "765f06dd",
+      "origin": [
+        8,
+        86,
+        156
+      ],
+      "size": [
+        23,
+        32,
+        35
+      ],
+      "blocks": 5748,
+      "lanterns": 0,
+      "file": "39-会馆.litematic"
+    },
+    {
+      "id": "q40",
+      "label": "坊楼",
+      "source": "4b34c164",
+      "origin": [
+        45,
+        84,
+        154
+      ],
+      "size": [
+        27,
+        32,
+        33
+      ],
+      "blocks": 5731,
+      "lanterns": 0,
+      "file": "40-坊楼.litematic"
+    },
+    {
+      "id": "q41",
+      "label": "祠堂",
+      "source": "d058e0ec",
+      "origin": [
+        -50,
+        86,
+        68
+      ],
+      "size": [
+        41,
+        26,
+        33
+      ],
+      "blocks": 5245,
+      "lanterns": 0,
+      "file": "41-祠堂.litematic"
+    },
+    {
+      "id": "q42",
+      "label": "临江竹园",
+      "source": "8477dcaa",
+      "origin": [
+        87,
+        70,
+        76
+      ],
+      "size": [
+        106,
+        26,
+        112
+      ],
+      "blocks": 107340,
+      "lanterns": 43,
+      "file": "42-临江竹园.litematic"
+    },
+    {
+      "id": "q43",
+      "label": "竹里院",
+      "source": "08def673",
+      "origin": [
+        152,
+        75,
+        -190
+      ],
+      "size": [
+        39,
+        16,
+        36
+      ],
+      "blocks": 3825,
+      "lanterns": 0,
+      "file": "43-竹里院.litematic"
+    },
+    {
+      "id": "q44",
+      "label": "绸铺",
+      "source": "09c10a8e",
+      "origin": [
+        -157,
+        102,
+        -119
+      ],
+      "size": [
+        27,
+        20,
+        21
+      ],
+      "blocks": 2493,
+      "lanterns": 0,
+      "file": "44-绸铺.litematic"
+    },
+    {
+      "id": "q45",
+      "label": "绸铺",
+      "source": "09c10a8e",
+      "origin": [
+        -78,
+        97,
+        -122
+      ],
+      "size": [
+        21,
+        20,
+        27
+      ],
+      "blocks": 2493,
+      "lanterns": 0,
+      "file": "45-绸铺.litematic"
+    },
+    {
+      "id": "q46",
+      "label": "染布行",
+      "source": "8e79c320",
+      "origin": [
+        90,
+        77,
+        -79
+      ],
+      "size": [
+        25,
+        20,
+        27
+      ],
+      "blocks": 3341,
+      "lanterns": 0,
+      "file": "46-染布行.litematic"
+    },
+    {
+      "id": "q47",
+      "label": "绸铺",
+      "source": "09c10a8e",
+      "origin": [
+        109,
+        75,
+        -108
+      ],
+      "size": [
+        27,
+        20,
+        21
+      ],
+      "blocks": 2493,
+      "lanterns": 0,
+      "file": "47-绸铺.litematic"
+    },
+    {
+      "id": "q48",
+      "label": "南铺",
+      "source": "d88f0a62",
+      "origin": [
+        10,
+        86,
+        -108
+      ],
+      "size": [
+        39,
+        20,
+        19
+      ],
+      "blocks": 2718,
+      "lanterns": 0,
+      "file": "48-南铺.litematic"
+    },
+    {
+      "id": "q49",
+      "label": "布棚",
+      "source": "176e0235",
+      "origin": [
+        55,
+        83,
+        -105
+      ],
+      "size": [
+        26,
+        9,
+        14
+      ],
+      "blocks": 714,
+      "lanterns": 0,
+      "file": "49-布棚.litematic"
+    },
+    {
+      "id": "q50",
+      "label": "绸铺",
+      "source": "09c10a8e",
+      "origin": [
+        12,
+        86,
+        70
+      ],
+      "size": [
+        21,
+        20,
+        27
+      ],
+      "blocks": 2493,
+      "lanterns": 0,
+      "file": "50-绸铺.litematic"
+    },
+    {
+      "id": "q51",
+      "label": "南铺",
+      "source": "d88f0a62",
+      "origin": [
+        -72,
+        94,
+        20
+      ],
+      "size": [
+        19,
+        20,
+        39
+      ],
+      "blocks": 2717,
+      "lanterns": 0,
+      "file": "51-南铺.litematic"
+    },
+    {
+      "id": "q52",
+      "label": "南铺",
+      "source": "d88f0a62",
+      "origin": [
+        -72,
+        94,
+        63
+      ],
+      "size": [
+        19,
+        20,
+        39
+      ],
+      "blocks": 2717,
+      "lanterns": 0,
+      "file": "52-南铺.litematic"
+    },
+    {
+      "id": "q53",
+      "label": "工匠宅",
+      "source": "f0e08938",
+      "origin": [
+        -64,
+        83,
+        176
+      ],
+      "size": [
+        42,
+        27,
+        16
+      ],
+      "blocks": 3720,
+      "lanterns": 26,
+      "file": "53-工匠宅.litematic"
+    },
+    {
+      "id": "q54",
+      "label": "布棚",
+      "source": "176e0235",
+      "origin": [
+        -101,
+        101,
+        180
+      ],
+      "size": [
+        26,
+        9,
+        14
+      ],
+      "blocks": 714,
+      "lanterns": 0,
+      "file": "54-布棚.litematic"
+    },
+    {
+      "id": "q55",
+      "label": "布棚",
+      "source": "176e0235",
+      "origin": [
+        -131,
+        102,
+        180
+      ],
+      "size": [
+        26,
+        9,
+        14
+      ],
+      "blocks": 714,
+      "lanterns": 0,
+      "file": "55-布棚.litematic"
+    },
+    {
+      "id": "q56",
+      "label": "布棚",
+      "source": "176e0235",
+      "origin": [
+        -161,
+        102,
+        180
+      ],
+      "size": [
+        26,
+        9,
+        14
+      ],
+      "blocks": 714,
+      "lanterns": 0,
+      "file": "56-布棚.litematic"
+    },
+    {
+      "id": "q57",
+      "label": "听曲亭",
+      "source": "3b173f48",
+      "origin": [
+        84,
+        79,
+        -108
+      ],
+      "size": [
+        21,
+        24,
+        21
+      ],
+      "blocks": 3176,
+      "lanterns": 8,
+      "file": "57-听曲亭.litematic"
+    },
+    {
+      "id": "q58",
+      "label": "竹驿",
+      "source": "11329491",
+      "origin": [
+        38,
+        85,
+        70
+      ],
+      "size": [
+        23,
+        25,
+        25
+      ],
+      "blocks": 5929,
+      "lanterns": 25,
+      "file": "58-竹驿.litematic"
+    },
+    {
+      "id": "q59",
+      "label": "演武场",
+      "source": "city",
+      "origin": [
+        -32,
+        86,
+        -32
+      ],
+      "size": [
+        64,
+        12,
+        48
+      ],
+      "blocks": 5860,
+      "lanterns": 0,
+      "file": "59-演武场.litematic"
+    },
+    {
+      "id": "q60",
+      "label": "南门",
+      "source": "city",
+      "origin": [
+        -11,
+        87,
+        189
+      ],
+      "size": [
+        23,
+        30,
+        23
+      ],
+      "blocks": 8822,
+      "lanterns": 0,
+      "file": "60-南门.litematic"
+    },
+    {
+      "id": "q61",
+      "label": "北门",
+      "source": "city",
+      "origin": [
+        -11,
+        87,
+        -211
+      ],
+      "size": [
+        23,
+        30,
+        23
+      ],
+      "blocks": 8762,
+      "lanterns": 0,
+      "file": "61-北门.litematic"
+    },
+    {
+      "id": "q62",
+      "label": "东门",
+      "source": "city",
+      "origin": [
+        201,
+        76,
+        -2
+      ],
+      "size": [
+        23,
+        30,
+        23
+      ],
+      "blocks": 8778,
+      "lanterns": 0,
+      "file": "62-东门.litematic"
+    },
+    {
+      "id": "q63",
+      "label": "西北角楼",
+      "source": "city",
+      "origin": [
+        -204,
+        103,
+        -193
+      ],
+      "size": [
+        15,
+        30,
+        15
+      ],
+      "blocks": 3840,
+      "lanterns": 0,
+      "file": "63-西北角楼.litematic"
+    },
+    {
+      "id": "q64",
+      "label": "西南角楼",
+      "source": "city",
+      "origin": [
+        -204,
+        103,
+        179
+      ],
+      "size": [
+        15,
+        30,
+        15
+      ],
+      "blocks": 3842,
+      "lanterns": 0,
+      "file": "64-西南角楼.litematic"
+    },
+    {
+      "id": "q65",
+      "label": "东北角楼",
+      "source": "city",
+      "origin": [
+        190,
+        76,
+        -193
+      ],
+      "size": [
+        15,
+        30,
+        15
+      ],
+      "blocks": 3847,
+      "lanterns": 0,
+      "file": "65-东北角楼.litematic"
+    },
+    {
+      "id": "q66",
+      "label": "东南角楼",
+      "source": "city",
+      "origin": [
+        190,
+        76,
+        179
+      ],
+      "size": [
+        15,
+        30,
+        15
+      ],
+      "blocks": 3921,
+      "lanterns": 0,
+      "file": "66-东南角楼.litematic"
+    },
+    {
+      "id": "q67",
+      "label": "北水门",
+      "source": "city",
+      "origin": [
+        134,
+        72,
+        -206
+      ],
+      "size": [
+        23,
+        18,
+        9
+      ],
+      "blocks": 1850,
+      "lanterns": 4,
+      "file": "67-北水门.litematic"
+    },
+    {
+      "id": "q68",
+      "label": "东水门",
+      "source": "city",
+      "origin": [
+        210,
+        72,
+        54
+      ],
+      "size": [
+        9,
+        18,
+        23
+      ],
+      "blocks": 1853,
+      "lanterns": 4,
+      "file": "68-东水门.litematic"
+    }
+  ],
+  "counts": {
+    "stone_bricks": 145720,
+    "smooth_stone": 8386,
+    "polished_diorite": 1796,
+    "polished_andesite": 32343,
+    "stone_brick_stairs": 291,
+    "deepslate_bricks": 1020,
+    "cut_copper": 84,
+    "spruce_planks": 13099,
+    "chiseled_sandstone": 68,
+    "polished_blackstone": 20,
+    "mangrove_planks": 2926,
+    "oak_slab": 11656,
+    "oak_planks": 1632,
+    "spruce_log": 8685,
+    "oak_fence_gate": 1287,
+    "oak_fence": 331,
+    "spruce_trapdoor": 5662,
+    "oak_trapdoor": 3683,
+    "barrel": 236,
+    "spruce_stairs": 7732,
+    "lantern": 418,
+    "spruce_slab": 8390,
+    "birch_stairs": 980,
+    "stripped_spruce_log": 11411,
+    "hay_block": 120,
+    "dark_oak_stairs": 488,
+    "azalea_leaves": 6475,
+    "garden_hanart_mod_shidenga": 8,
+    "garden_hanart_mod_zhuyi": 98,
+    "stone": 3843538,
+    "water": 10303,
+    "grass_block": 134415,
+    "spruce_leaves": 7521,
+    "oak_leaves": 7406,
+    "cherry_leaves": 4389,
+    "mossy_stone_bricks": 1414,
+    "smooth_stone_slab": 900,
+    "quartz_pillar": 321,
+    "quartz_slab": 3138,
+    "diorite_wall": 241,
+    "stone_slab": 4618,
+    "white_concrete": 10131,
+    "andesite_slab": 5744,
+    "stripped_dark_oak_wood": 525,
+    "quartz_stairs": 223,
+    "polished_deepslate_slab": 43594,
+    "andesite": 17636,
+    "stripped_spruce_wood": 2175,
+    "deepslate_tile_slab": 12470,
+    "oak_wood": 402,
+    "andesite_stairs": 830,
+    "dark_oak_slab": 639,
+    "deepslate_tile_stairs": 21,
+    "birch_trapdoor": 280,
+    "andesite_wall": 83,
+    "iron_bars": 12,
+    "spruce_door": 22,
+    "cobblestone": 2943,
+    "spruce_fence": 1989,
+    "spruce_fence_gate": 1839,
+    "jungle_leaves": 2962,
+    "mossy_cobblestone_wall": 16,
+    "stone_brick_wall": 97,
+    "chiseled_stone_bricks": 318,
+    "polished_deepslate_stairs": 690,
+    "stripped_mangrove_wood": 1700,
+    "mangrove_trapdoor": 978,
+    "mangrove_slab": 1000,
+    "mangrove_fence": 500,
+    "mangrove_fence_gate": 196,
+    "dark_oak_planks": 3190,
+    "deepslate_tiles": 10712,
+    "polished_deepslate": 218,
+    "deepslate_tile_wall": 26,
+    "polished_diorite_stairs": 156,
+    "polished_diorite_slab": 98,
+    "iron_trapdoor": 168,
+    "diorite": 973,
+    "mangrove_door": 168,
+    "chain": 197,
+    "polished_andesite_stairs": 53,
+    "stripped_oak_wood": 450,
+    "oak_stairs": 1556,
+    "stripped_oak_log": 224,
+    "acacia_slab": 398,
+    "jungle_slab": 1128,
+    "acacia_planks": 16,
+    "birch_wood": 35,
+    "mud_brick_wall": 35,
+    "warped_trapdoor": 116,
+    "cracked_stone_bricks": 987,
+    "lily_pad": 263,
+    "brain_coral_fan": 132,
+    "seagrass": 42,
+    "mossy_cobblestone": 988,
+    "moss_block": 929,
+    "poppy": 66,
+    "bamboo": 3366,
+    "short_grass": 1368,
+    "moss_carpet": 147,
+    "large_fern": 26,
+    "cobblestone_slab": 281,
+    "azalea": 55,
+    "cobblestone_stairs": 140,
+    "tall_grass": 802,
+    "white_wool": 8920,
+    "white_concrete_powder": 5664,
+    "tall_seagrass": 2,
+    "stone_brick_slab": 2224,
+    "pink_petals": 20,
+    "lilac": 150,
+    "dandelion": 143,
+    "big_dripleaf_stem": 62,
+    "big_dripleaf": 90,
+    "yellow_carpet": 6,
+    "mossy_cobblestone_stairs": 192,
+    "orange_carpet": 5,
+    "green_carpet": 86,
+    "stone_stairs": 582,
+    "rose_bush": 106,
+    "mossy_cobblestone_slab": 150,
+    "peony": 78,
+    "blue_orchid": 40,
+    "pink_carpet": 52,
+    "cherry_sapling": 20,
+    "flowering_azalea_leaves": 378,
+    "white_carpet": 45,
+    "acacia_trapdoor": 27,
+    "dark_oak_fence": 189,
+    "dirt": 73121,
+    "oak_log": 118,
+    "bamboo_trapdoor": 2541,
+    "scaffolding": 98,
+    "light_gray_glazed_terracotta": 26,
+    "bamboo_slab": 5449,
+    "dead_bush": 4,
+    "jungle_door": 24,
+    "potted_oak_sapling": 8,
+    "jungle_trapdoor": 722,
+    "red_wall_banner": 149,
+    "light_gray_wool": 10,
+    "spruce_button": 17,
+    "lever": 161,
+    "dispenser": 4,
+    "azure_bluet": 32,
+    "potted_cherry_sapling": 43,
+    "potted_blue_orchid": 50,
+    "oak_button": 29,
+    "dark_oak_trapdoor": 1408,
+    "flower_pot": 51,
+    "polished_blackstone_button": 90,
+    "potted_bamboo": 13,
+    "bookshelf": 101,
+    "enchanting_table": 5,
+    "potted_lily_of_the_valley": 25,
+    "potted_cornflower": 2,
+    "chiseled_bookshelf": 8,
+    "potted_acacia_sapling": 2,
+    "brown_wool": 256,
+    "potted_dead_bush": 9,
+    "white_wall_banner": 34,
+    "bell": 10,
+    "chest": 238,
+    "cherry_log": 18,
+    "oxeye_daisy": 26,
+    "sea_lantern": 15,
+    "cornflower": 16,
+    "brown_carpet": 22,
+    "cyan_wool": 4,
+    "potted_oxeye_daisy": 5,
+    "garden_hanart_mod_yuanzhuo": 16,
+    "garden_hanart_mod_qhc_2x": 19,
+    "garden_hanart_mod_beikaomuyi": 84,
+    "gravel": 508,
+    "lectern": 353,
+    "cobbled_deepslate_slab": 10249,
+    "potted_flowering_azalea_bush": 14,
+    "fern": 4,
+    "dark_oak_wall_sign": 2,
+    "white_tulip": 1,
+    "pink_tulip": 2,
+    "cauldron": 8,
+    "sea_pickle": 29,
+    "red_wool": 864,
+    "candle": 1,
+    "orange_tulip": 1,
+    "stripped_dark_oak_log": 522,
+    "spruce_wall_sign": 163,
+    "dark_oak_fence_gate": 64,
+    "red_candle": 7,
+    "dark_oak_leaves": 1,
+    "end_rod": 1,
+    "garden_hanart_mod_fangzhuo": 17,
+    "garden_hanart_mod_bijia": 6,
+    "potted_dark_oak_sapling": 2,
+    "smooth_quartz_stairs": 10,
+    "decorated_pot": 102,
+    "flowering_azalea": 60,
+    "potted_pink_tulip": 9,
+    "mossy_stone_brick_slab": 10,
+    "tuff": 1414,
+    "pointed_dripstone": 7,
+    "terracotta": 3,
+    "jungle_planks": 147,
+    "garden_hanart_mod_madai": 4,
+    "bamboo_block": 6429,
+    "bamboo_stairs": 1164,
+    "bamboo_door": 108,
+    "bamboo_fence": 2294,
+    "stripped_bamboo_block": 970,
+    "bamboo_fence_gate": 775,
+    "bamboo_wall_sign": 244,
+    "stripped_birch_wood": 1040,
+    "stonecutter": 3,
+    "birch_slab": 2262,
+    "blast_furnace": 6,
+    "cyan_bed": 28,
+    "smoker": 5,
+    "crafting_table": 17,
+    "furnace": 21,
+    "loom": 9,
+    "brewing_stand": 17,
+    "bamboo_planks": 2264,
+    "green_wool": 44,
+    "bamboo_sign": 20,
+    "anvil": 27,
+    "fletching_table": 2,
+    "cartography_table": 2,
+    "oak_wall_sign": 13,
+    "wheat": 362,
+    "hopper": 182,
+    "jack_o_lantern": 1,
+    "potted_azure_bluet": 13,
+    "smithing_table": 5,
+    "grindstone": 26,
+    "diorite_stairs": 2,
+    "jukebox": 8,
+    "red_bed": 22,
+    "snow_block": 529,
+    "jungle_stairs": 214,
+    "jungle_fence_gate": 104,
+    "deepslate_brick_slab": 1440,
+    "deepslate_brick_stairs": 4,
+    "garden_hanart_mod_qhc_1": 30,
+    "gold_ore": 4,
+    "iron_ore": 11,
+    "oak_hanging_sign": 8,
+    "light_gray_concrete": 137,
+    "coal_ore": 5,
+    "amethyst_block": 7,
+    "amethyst_cluster": 10,
+    "iron_door": 2,
+    "water_cauldron": 17,
+    "campfire": 9,
+    "garden_hanart_mod_huolu": 4,
+    "cobbled_deepslate_stairs": 61,
+    "observer": 22,
+    "yellow_wool": 137,
+    "polished_andesite_slab": 42,
+    "bamboo_mosaic": 383,
+    "bamboo_button": 22,
+    "cyan_wall_banner": 14,
+    "light_gray_carpet": 65,
+    "cyan_carpet": 6,
+    "garden_hanart_mod_jiutan": 9,
+    "magma_block": 1,
+    "light_gray_stained_glass_pane": 7,
+    "ender_chest": 1,
+    "white_stained_glass_pane": 3,
+    "stone_pressure_plate": 16,
+    "beacon": 4,
+    "quartz_block": 616,
+    "chiseled_quartz_block": 623,
+    "spruce_wood": 33,
+    "mangrove_leaves": 2,
+    "large_amethyst_bud": 4,
+    "cobbled_deepslate_wall": 12,
+    "torch": 2,
+    "comparator": 3,
+    "white_shulker_box": 1,
+    "gray_carpet": 6,
+    "rail": 6,
+    "potted_mangrove_propagule": 2,
+    "cobblestone_wall": 25,
+    "tripwire_hook": 1,
+    "heavy_weighted_pressure_plate": 6,
+    "cobbled_deepslate": 39,
+    "potted_cactus": 4,
+    "repeater": 8,
+    "powered_rail": 3,
+    "daylight_detector": 2,
+    "garden_hanart_mod_shuanpan": 3,
+    "spruce_pressure_plate": 14,
+    "potted_torchflower": 10,
+    "granite": 27,
+    "oak_wall_hanging_sign": 2,
+    "light_gray_wall_banner": 2,
+    "yellow_stained_glass_pane": 40,
+    "piston": 10,
+    "lime_stained_glass_pane": 47,
+    "gray_wool": 75,
+    "black_wool": 3,
+    "mossy_stone_brick_wall": 12,
+    "green_glazed_terracotta": 6,
+    "white_glazed_terracotta": 257,
+    "bamboo_wall_hanging_sign": 60,
+    "birch_planks": 146,
+    "bamboo_mosaic_stairs": 22,
+    "blue_wool": 3,
+    "yellow_wall_banner": 9,
+    "birch_fence_gate": 288,
+    "snow": 67,
+    "farmland": 385,
+    "carrots": 72,
+    "dirt_path": 280,
+    "sweet_berry_bush": 19,
+    "small_dripleaf": 40,
+    "obsidian": 23,
+    "crimson_slab": 4,
+    "crimson_hyphae": 5,
+    "purple_stained_glass": 12,
+    "weeping_vines": 7,
+    "weeping_vines_plant": 21,
+    "sugar_cane": 165,
+    "stone_button": 3,
+    "potted_poppy": 2,
+    "pumpkin": 12,
+    "potted_dandelion": 2,
+    "potted_red_tulip": 2,
+    "tripwire": 3,
+    "cave_vines": 3,
+    "cave_vines_plant": 1,
+    "potted_spruce_sapling": 1,
+    "pink_wall_banner": 4,
+    "soul_sand": 30,
+    "soul_soil": 12,
+    "red_concrete_powder": 211,
+    "oak_door": 28,
+    "garden_hanart_mod_luokuanga": 21,
+    "dark_oak_button": 22,
+    "glowstone": 60,
+    "stripped_cherry_wood": 1538,
+    "cherry_stairs": 980,
+    "cherry_slab": 1410,
+    "cherry_trapdoor": 346,
+    "lily_of_the_valley": 3,
+    "jungle_fence": 8,
+    "stripped_cherry_log": 210,
+    "cherry_planks": 612,
+    "cherry_fence": 116,
+    "cherry_wall_sign": 32,
+    "cherry_fence_gate": 48,
+    "stripped_jungle_wood": 240,
+    "smooth_quartz_slab": 204,
+    "smooth_quartz": 84,
+    "pink_wool": 100,
+    "potted_white_tulip": 7,
+    "pearlescent_froglight": 13,
+    "pink_bed": 4,
+    "pink_stained_glass_pane": 144,
+    "allium": 7,
+    "glass": 1,
+    "lime_glazed_terracotta": 2,
+    "lime_wall_banner": 8,
+    "ochre_froglight": 9,
+    "prismarine_brick_slab": 56,
+    "prismarine_bricks": 353,
+    "prismarine_brick_stairs": 20,
+    "mangrove_stairs": 432,
+    "warped_button": 29,
+    "orange_glazed_terracotta": 23,
+    "lapis_ore": 5,
+    "acacia_stairs": 96,
+    "mangrove_button": 6,
+    "red_stained_glass": 6,
+    "pink_stained_glass": 9,
+    "dragon_head": 1,
+    "potted_azalea_bush": 1,
+    "potted_allium": 1,
+    "lime_carpet": 2,
+    "dark_oak_log": 190,
+    "white_terracotta": 10766,
+    "dark_prismarine": 143,
+    "garden_dda_ba": 3,
+    "garden_zhiwu_inf_meihua": 1,
+    "garden_zhiwu_inf_shitou_2": 1
+  }
+}

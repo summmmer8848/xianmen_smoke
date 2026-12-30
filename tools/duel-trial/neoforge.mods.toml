@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="xmduelcheck"
+version="1.0.0"
+[[dependencies.xmduelcheck]]
+modId="xianmen_cultivation"
+type="required"
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_dda_ba",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -5.074,
+        0
+      ],
+      "scale": [
+        0.1158,
+        0.1158,
+        0.1158
+      ]
+    }
+  }
+}

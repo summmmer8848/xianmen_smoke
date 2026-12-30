@@ -1,0 +1,249 @@
+[
+  {
+    "key": "stall01",
+    "size": [
+      7,
+      5,
+      6
+    ],
+    "blocks": 107,
+    "lamps": 3,
+    "displays": 0,
+    "file": "stall01-v2.litematic",
+    "title": "竹影茶摊",
+    "references": "07 · 11",
+    "origin": [
+      1,
+      1,
+      7
+    ],
+    "goods": []
+  },
+  {
+    "key": "stall02",
+    "size": [
+      7,
+      5,
+      5
+    ],
+    "blocks": 79,
+    "lamps": 1,
+    "displays": 12,
+    "file": "stall02-v2.litematic",
+    "title": "磨刀修器",
+    "references": "08",
+    "origin": [
+      10,
+      1,
+      7
+    ],
+    "goods": [
+      "diamond_pickaxe",
+      "iron_axe",
+      "iron_pickaxe",
+      "iron_shovel"
+    ]
+  },
+  {
+    "key": "stall03",
+    "size": [
+      8,
+      6,
+      5
+    ],
+    "blocks": 68,
+    "lamps": 1,
+    "displays": 14,
+    "file": "stall03-v2.litematic",
+    "title": "炊饼摊",
+    "references": "01 · 02",
+    "origin": [
+      19,
+      1,
+      7
+    ],
+    "goods": [
+      "bread",
+      "cooked_chicken"
+    ]
+  },
+  {
+    "key": "stall04",
+    "size": [
+      7,
+      5,
+      7
+    ],
+    "blocks": 108,
+    "lamps": 2,
+    "displays": 6,
+    "file": "stall04-v2.litematic",
+    "title": "醉仙酒摊",
+    "references": "05",
+    "origin": [
+      28,
+      1,
+      7
+    ],
+    "goods": [
+      "cooked_porkchop",
+      "cooked_rabbit"
+    ]
+  },
+  {
+    "key": "stall05",
+    "size": [
+      7,
+      5,
+      5
+    ],
+    "blocks": 89,
+    "lamps": 2,
+    "displays": 12,
+    "file": "stall05-v2.litematic",
+    "title": "灵草香囊",
+    "references": "04",
+    "origin": [
+      37,
+      1,
+      7
+    ],
+    "goods": [
+      "poppy",
+      "fern",
+      "blue_orchid",
+      "azalea"
+    ]
+  },
+  {
+    "key": "stall06",
+    "size": [
+      6,
+      5,
+      5
+    ],
+    "blocks": 71,
+    "lamps": 1,
+    "displays": 15,
+    "file": "stall06-v2.litematic",
+    "title": "糖画摊",
+    "references": "03",
+    "origin": [
+      1,
+      1,
+      22
+    ],
+    "goods": [
+      "honeycomb",
+      "sugar",
+      "honey_bottle",
+      "cookie",
+      "pumpkin_pie"
+    ]
+  },
+  {
+    "key": "stall07",
+    "size": [
+      7,
+      5,
+      5
+    ],
+    "blocks": 73,
+    "lamps": 2,
+    "displays": 9,
+    "file": "stall07-v2.litematic",
+    "title": "时蔬瓜果",
+    "references": "04 · 09",
+    "origin": [
+      10,
+      1,
+      22
+    ],
+    "goods": [
+      "carrot",
+      "apple",
+      "sweet_berries"
+    ]
+  },
+  {
+    "key": "stall08",
+    "size": [
+      7,
+      6,
+      7
+    ],
+    "blocks": 122,
+    "lamps": 2,
+    "displays": 6,
+    "file": "stall08-v2.litematic",
+    "title": "河鲜鱼摊",
+    "references": "06 · 10",
+    "origin": [
+      19,
+      1,
+      22
+    ],
+    "goods": [
+      "cod",
+      "salmon"
+    ]
+  },
+  {
+    "key": "stall09",
+    "size": [
+      8,
+      6,
+      5
+    ],
+    "blocks": 82,
+    "lamps": 1,
+    "displays": 17,
+    "file": "stall09-v2.litematic",
+    "title": "锦绣油纸伞",
+    "references": "01 · 09",
+    "origin": [
+      28,
+      1,
+      22
+    ],
+    "goods": [
+      "string",
+      "red_dye",
+      "cyan_dye"
+    ]
+  },
+  {
+    "key": "stall10",
+    "size": [
+      7,
+      5,
+      5
+    ],
+    "blocks": 85,
+    "lamps": 2,
+    "displays": 3,
+    "file": "stall10-v2.litematic",
+    "title": "墨香书画",
+    "references": "09 · 08",
+    "origin": [
+      37,
+      1,
+      22
+    ],
+    "goods": [
+      "writable_book"
+    ]
+  },
+  {
+    "key": "street",
+    "size": [
+      47,
+      7,
+      30
+    ],
+    "blocks": 2324,
+    "lamps": 17,
+    "displays": 94,
+    "file": "street-v2.litematic"
+  }
+]

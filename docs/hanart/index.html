@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉艺 64× · 同场景实机对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#202d28;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1350px;margin:auto;padding:26px 3%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}h1{font:600 clamp(22px,3vw,33px) "SimSun",serif;margin:0}small{font-size:13px;letter-spacing:2px;color:#856448}nav{margin:18px 0 12px}button{font:inherit;color:inherit;cursor:pointer;padding:5px 12px;border-radius:5px;border:1px solid #bfc6ba;background:#faf9f5}button[aria-pressed=true]{background:#1c5047;color:#fff;border-color:#1c5047}figure{position:relative;margin:0;aspect-ratio:16/9;background:#283634;overflow:hidden;--cut:50%;touch-action:pan-y;cursor:ew-resize}img{width:100%;height:100%;position:absolute;left:0;top:0;user-select:none;pointer-events:none}#new{clip-path:inset(0 0 0 var(--cut))}i{background:white;position:absolute;left:var(--cut);width:2px;top:0;bottom:0;box-shadow:0 0 5px #0007}i:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);padding:3px 7px;border-radius:22px;background:#fff;color:#283634;font:22px sans-serif}b{position:absolute;top:10px;padding:4px 10px;background:#0e201ede;color:white;border-radius:3px;font-weight:400;font-size:clamp(11px,1.3vw,15px)}#left{left:10px}#right{right:10px}.row{margin-top:12px;justify-content:space-between}input{flex:1;accent-color:#1c5047}p{margin:12px 0 0;color:#52605a}footer{margin-top:14px;padding-top:12px;border-top:1px solid #d6d6ca;color:#52605a;font-size:13px}
+</style>
+<main>
+<header><div><small>INFITE_HanArt　/　1.0.5　/　64×</small><h1>汉艺 · 同场景实机对照</h1></div><div class="row" id="modes"></div></header>
+<nav id="scenes"></nav>
+<figure id="view"><img id="old" alt="旧版实机"><img id="new" alt="新版实机"><b id="left"></b><b id="right">1.21.1 · NeoForge</b><i></i></figure>
+<div class="row"><span>全看新版</span><input type="range" id="split" value="50" min="0" max="100" step=".1" aria-label="切换两个版本的显示范围"><span>全看旧版</span></div>
+<p id="note"></p>
+<footer><a href="helian/index.html">查看当前 Helian 和精美树叶实测</a> · 本页「完整项目」保留切换前的快速树叶截图。<br>两侧均为 1280 × 720 游戏截图。拖动分隔线可对齐砖缝和叶片。水面、云、风动植被及阴影会随帧变化。此页使用同目录下的截图，可离线查看。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),names=['墙面拼接','草地与沙地','冰与树冠','陶瓦与凝灰岩','木板与砖','地表与耕地','九种树叶','藤蔓与睡莲','树叶朝向','船与竹筏','物品展示框'];
+let mode=0,scene=0;
+function buttons(id,names,cb){names.forEach((n,i)=>{let b=document.createElement('button'); b.textContent=n;b.onclick=()=>{cb(i);show()};el(id).append(b)})}
+buttons('modes',['原版对照','MakeUp 光影','移植修复前后','完整项目'],i=>{mode=i;if((i===2&&scene>2)||(i!==0&&scene===10))scene=0})
+buttons('scenes',names,i=>scene=i)
+function show(){
+ for(let [id,i] of [['modes',mode],['scenes',scene]])[...el(id).children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.hidden=id==='scenes'&&((mode===2&&j>2)||(mode!==0&&j===10))})
+ el('right').textContent=mode===3?'1.21.1 · ModMind 完整项目':'1.21.1 · NeoForge';
+ el('left').textContent=mode===2?'1.21.1 · 修复前':'1.20.1 · OptiFine I6';
+ el('old').src=(mode===2?'before':mode?'legacy-shader/fixed':'legacy-base/fixed')+scene+'.png';
+ el('new').src=(mode===3?'full/fixed':mode===1?'modern-shader/fixed':'modern-base/fixed')+scene+'.png';
+ el('note').textContent=['左侧使用 Forge 47.2.18 与原始汉艺，右侧使用 NeoForge 21.1.268 与移植包。两侧关闭光影。物品展示框使用独立安装包。','两侧使用项目的 MakeUp-UltraFast 9.6b 光影，分别由 OptiFine 与 Iris 渲染。','左侧是项目先前的移植版，右侧已启用连续纹理。两侧均关闭光影。','右侧为 ModMind 项目全套模组实测，已开启 MakeUp 光影。项目的移动速度加成会略微扩大飞行视角。'][mode]
+}
+const v=el('view'),s=el('split');s.oninput=()=>v.style.setProperty('--cut',s.value+'%');
+function drag(e){const r=v.getBoundingClientRect();s.value=(e.clientX-r.left)*100/r.width;s.oninput()}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);drag(e)};v.onpointermove=e=>{if(v.hasPointerCapture(e.pointerId))drag(e)};show()
+</script></html>

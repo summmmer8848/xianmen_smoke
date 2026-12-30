@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"xianmen.hanart.mixin","compatibilityLevel":"JAVA_21","client":["VanillaShape","VanillaFace","Canopy","Leaves","Light","Atlas","Tiles","Lily","Water"],"injectors":{"defaultRequire":1}}

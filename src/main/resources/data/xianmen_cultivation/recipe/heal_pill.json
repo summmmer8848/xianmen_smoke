@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "xianmen_farming:herb"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:heal_pill"
+  }
+}

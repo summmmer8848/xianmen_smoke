@@ -1,0 +1,3235 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "scroll": "xianmen:item/cultivation/technique_green",
+    "particle": "#scroll"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        24,
+        -30
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        -12
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        12
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -18,
+        -12
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        18,
+        12
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "Left Lower spindle core",
+      "from": [
+        5.91,
+        1,
+        7.556
+      ],
+      "to": [
+        7.39,
+        2.3,
+        8.444
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Lower spindle front",
+      "from": [
+        6.206,
+        1,
+        8.444
+      ],
+      "to": [
+        7.094,
+        2.3,
+        8.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Lower spindle back",
+      "from": [
+        6.206,
+        1,
+        7.26
+      ],
+      "to": [
+        7.094,
+        2.3,
+        7.556
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Lower collar core",
+      "from": [
+        5.429,
+        2.3,
+        7.2674
+      ],
+      "to": [
+        7.871,
+        2.9,
+        8.7326
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Lower collar front",
+      "from": [
+        5.9174,
+        2.3,
+        8.7326
+      ],
+      "to": [
+        7.3826,
+        2.9,
+        9.221
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Lower collar back",
+      "from": [
+        5.9174,
+        2.3,
+        6.779
+      ],
+      "to": [
+        7.3826,
+        2.9,
+        7.2674
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Outer wrap core",
+      "from": [
+        5.503,
+        2.9,
+        7.3118
+      ],
+      "to": [
+        7.797,
+        7.25,
+        8.6882
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Outer wrap front",
+      "from": [
+        5.9618,
+        2.9,
+        8.6882
+      ],
+      "to": [
+        7.3382,
+        7.25,
+        9.147
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Outer wrap back",
+      "from": [
+        5.9618,
+        2.9,
+        6.853
+      ],
+      "to": [
+        7.3382,
+        7.25,
+        7.3118
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Silk binding core",
+      "from": [
+        5.318,
+        7.25,
+        7.2008
+      ],
+      "to": [
+        7.982,
+        8.7,
+        8.7992
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Silk binding front",
+      "from": [
+        5.8508,
+        7.25,
+        8.7992
+      ],
+      "to": [
+        7.4492,
+        8.7,
+        9.332
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Silk binding back",
+      "from": [
+        5.8508,
+        7.25,
+        6.668
+      ],
+      "to": [
+        7.4492,
+        8.7,
+        7.2008
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper wrap core",
+      "from": [
+        5.503,
+        8.7,
+        7.3118
+      ],
+      "to": [
+        7.797,
+        13.1,
+        8.6882
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper wrap front",
+      "from": [
+        5.9618,
+        8.7,
+        8.6882
+      ],
+      "to": [
+        7.3382,
+        13.1,
+        9.147
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper wrap back",
+      "from": [
+        5.9618,
+        8.7,
+        6.853
+      ],
+      "to": [
+        7.3382,
+        13.1,
+        7.3118
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper collar core",
+      "from": [
+        5.429,
+        13.1,
+        7.2674
+      ],
+      "to": [
+        7.871,
+        13.7,
+        8.7326
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper collar front",
+      "from": [
+        5.9174,
+        13.1,
+        8.7326
+      ],
+      "to": [
+        7.3826,
+        13.7,
+        9.221
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper collar back",
+      "from": [
+        5.9174,
+        13.1,
+        6.779
+      ],
+      "to": [
+        7.3826,
+        13.7,
+        7.2674
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper spindle core",
+      "from": [
+        5.91,
+        13.7,
+        7.556
+      ],
+      "to": [
+        7.39,
+        15,
+        8.444
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper spindle front",
+      "from": [
+        6.206,
+        13.7,
+        8.444
+      ],
+      "to": [
+        7.094,
+        15,
+        8.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Upper spindle back",
+      "from": [
+        6.206,
+        13.7,
+        7.26
+      ],
+      "to": [
+        7.094,
+        15,
+        7.556
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Left Bound paper edge",
+      "from": [
+        7.02,
+        2.9,
+        9.1396
+      ],
+      "to": [
+        7.2568,
+        13.1,
+        9.2136
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower spindle core",
+      "from": [
+        8.61,
+        1,
+        7.556
+      ],
+      "to": [
+        10.09,
+        2.3,
+        8.444
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower spindle front",
+      "from": [
+        8.906,
+        1,
+        8.444
+      ],
+      "to": [
+        9.794,
+        2.3,
+        8.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower spindle back",
+      "from": [
+        8.906,
+        1,
+        7.26
+      ],
+      "to": [
+        9.794,
+        2.3,
+        7.556
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            10.5,
+            2.5,
+            12.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower collar core",
+      "from": [
+        8.129,
+        2.3,
+        7.2674
+      ],
+      "to": [
+        10.571,
+        2.9,
+        8.7326
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower collar front",
+      "from": [
+        8.6174,
+        2.3,
+        8.7326
+      ],
+      "to": [
+        10.0826,
+        2.9,
+        9.221
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Lower collar back",
+      "from": [
+        8.6174,
+        2.3,
+        6.779
+      ],
+      "to": [
+        10.0826,
+        2.9,
+        7.2674
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Outer wrap core",
+      "from": [
+        8.203,
+        2.9,
+        7.3118
+      ],
+      "to": [
+        10.497,
+        7.25,
+        8.6882
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Outer wrap front",
+      "from": [
+        8.6618,
+        2.9,
+        8.6882
+      ],
+      "to": [
+        10.0382,
+        7.25,
+        9.147
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Outer wrap back",
+      "from": [
+        8.6618,
+        2.9,
+        6.853
+      ],
+      "to": [
+        10.0382,
+        7.25,
+        7.3118
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Silk binding core",
+      "from": [
+        8.018,
+        7.25,
+        7.2008
+      ],
+      "to": [
+        10.682,
+        8.7,
+        8.7992
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Silk binding front",
+      "from": [
+        8.5508,
+        7.25,
+        8.7992
+      ],
+      "to": [
+        10.1492,
+        8.7,
+        9.332
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Silk binding back",
+      "from": [
+        8.5508,
+        7.25,
+        6.668
+      ],
+      "to": [
+        10.1492,
+        8.7,
+        7.2008
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper wrap core",
+      "from": [
+        8.203,
+        8.7,
+        7.3118
+      ],
+      "to": [
+        10.497,
+        13.1,
+        8.6882
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper wrap front",
+      "from": [
+        8.6618,
+        8.7,
+        8.6882
+      ],
+      "to": [
+        10.0382,
+        13.1,
+        9.147
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper wrap back",
+      "from": [
+        8.6618,
+        8.7,
+        6.853
+      ],
+      "to": [
+        10.0382,
+        13.1,
+        7.3118
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            10.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper collar core",
+      "from": [
+        8.129,
+        13.1,
+        7.2674
+      ],
+      "to": [
+        10.571,
+        13.7,
+        8.7326
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper collar front",
+      "from": [
+        8.6174,
+        13.1,
+        8.7326
+      ],
+      "to": [
+        10.0826,
+        13.7,
+        9.221
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper collar back",
+      "from": [
+        8.6174,
+        13.1,
+        6.779
+      ],
+      "to": [
+        10.0826,
+        13.7,
+        7.2674
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper spindle core",
+      "from": [
+        8.61,
+        13.7,
+        7.556
+      ],
+      "to": [
+        10.09,
+        15,
+        8.444
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper spindle front",
+      "from": [
+        8.906,
+        13.7,
+        8.444
+      ],
+      "to": [
+        9.794,
+        15,
+        8.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Upper spindle back",
+      "from": [
+        8.906,
+        13.7,
+        7.26
+      ],
+      "to": [
+        9.794,
+        15,
+        7.556
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            4.5,
+            2.5,
+            6.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Right Bound paper edge",
+      "from": [
+        9.72,
+        2.9,
+        9.1396
+      ],
+      "to": [
+        9.9568,
+        13.1,
+        9.2136
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            6.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#scroll"
+        }
+      }
+    },
+    {
+      "name": "Shared silk tie",
+      "from": [
+        6.65,
+        7.4,
+        6.61
+      ],
+      "to": [
+        9.35,
+        8.55,
+        9.39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#scroll"
+        }
+      }
+    }
+  ]
+}

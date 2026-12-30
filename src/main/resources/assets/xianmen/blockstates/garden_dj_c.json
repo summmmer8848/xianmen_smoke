@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "xianmen:block/court/garden_dj_c",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "xianmen:block/court/garden_dj_c",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "xianmen:block/court/garden_dj_c",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "xianmen:block/court/garden_dj_c",
+      "y": 270
+    }
+  }
+}

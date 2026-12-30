@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "xianmen_farming:herb"
+    },
+    {
+      "item": "xianmen_cultivation:low_stone"
+    }
+  ],
+  "result": {
+    "id": "xianmen_workshop:azure_fire"
+  }
+}

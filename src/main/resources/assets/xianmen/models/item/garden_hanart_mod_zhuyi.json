@@ -1,0 +1,124 @@
+{
+  "parent": "xianmen:block/court/garden_hanart_mod_zhuyi",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "ground": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        25,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -1.646,
+        0
+      ],
+      "scale": [
+        0.5442,
+        0.5442,
+        0.5442
+      ]
+    }
+  }
+}

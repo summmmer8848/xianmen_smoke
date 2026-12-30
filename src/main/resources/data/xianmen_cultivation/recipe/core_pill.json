@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "xianmen_cultivation:foundation_pill"
+    },
+    {
+      "item": "xianmen_cultivation:metal"
+    },
+    {
+      "item": "xianmen_cultivation:wood"
+    },
+    {
+      "item": "xianmen_cultivation:water"
+    },
+    {
+      "item": "xianmen_cultivation:fire"
+    },
+    {
+      "item": "xianmen_cultivation:earth"
+    }
+  ],
+  "result": {
+    "id": "xianmen_cultivation:core_pill"
+  }
+}

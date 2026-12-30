@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "xianmen:block/court/garden_hanart_mod_huolu",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "xianmen:block/court/garden_hanart_mod_huolu",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "xianmen:block/court/garden_hanart_mod_huolu",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "xianmen:block/court/garden_hanart_mod_huolu",
+      "y": 270
+    }
+  }
+}
